@@ -147,5 +147,236 @@
     "fork": "EnderWolf50/TiltedPlugin",
     "upstream": "meoiswa/TiltedPlugin",
     "deployFolder": "Tilted"
+  },
+  {
+    "folder": "NoClippy",
+    "project": "NoClippy.csproj",
+    "internalName": "NoClippy",
+    "fork": "EnderWolf50/NoClippy",
+    "upstream": "UnknownX7/NoClippy",
+    "deployFolder": "NoClippy"
+  },
+  {
+    "folder": "YesAlready",
+    "project": "YesAlready/YesAlready.csproj",
+    "internalName": "YesAlready",
+    "fork": "EnderWolf50/YesAlready",
+    "upstream": "PunishXIV/YesAlready",
+    "deployFolder": "YesAlready"
+  },
+  {
+    "folder": "Artisan",
+    "project": "Artisan/Artisan.csproj",
+    "internalName": "Artisan",
+    "fork": "EnderWolf50/Artisan",
+    "upstream": "PunishXIV/Artisan",
+    "deployFolder": "Artisan"
+  },
+  {
+    "folder": "Questionable",
+    "project": "Questionable/Questionable.csproj",
+    "internalName": "Questionable",
+    "fork": "EnderWolf50/Questionable",
+    "upstream": "PunishXIV/Questionable",
+    "deployFolder": "Questionable"
+  },
+  {
+    "folder": "AutoRetainer",
+    "project": "AutoRetainer/AutoRetainer.csproj",
+    "internalName": "AutoRetainer",
+    "fork": "EnderWolf50/AutoRetainer",
+    "upstream": "PunishXIV/AutoRetainer",
+    "deployFolder": "AutoRetainer"
+  },
+  {
+    "folder": "NotificationMaster",
+    "project": "NotificationMaster/NotificationMaster.csproj",
+    "internalName": "NotificationMaster",
+    "fork": "EnderWolf50/NotificationMaster",
+    "upstream": "NightmareXIV/NotificationMaster",
+    "deployFolder": "NotificationMaster"
+  },
+  {
+    "folder": "vfaux",
+    "project": "vfaux/vfaux.csproj",
+    "internalName": "vfaux",
+    "fork": "EnderWolf50/vfaux",
+    "upstream": "awgil/vfaux",
+    "deployFolder": "vfaux"
+  },
+  {
+    "folder": "TextAdvance",
+    "project": "TextAdvance/TextAdvance.csproj",
+    "internalName": "TextAdvance",
+    "fork": "EnderWolf50/TextAdvance",
+    "upstream": "NightmareXIV/TextAdvance",
+    "deployFolder": "TextAdvance"
+  },
+  {
+    "folder": "ChilledLeves",
+    "project": "ChilledLeves/ChilledLeves.csproj",
+    "internalName": "ChilledLeves",
+    "fork": "EnderWolf50/ChilledLeves",
+    "upstream": "LeontopodiumNivale14/ChilledLeves",
+    "deployFolder": "ChilledLeves"
+  },
+  {
+    "folder": "MultiHit",
+    "project": "MultiHit/MultiHit.csproj",
+    "internalName": "MultiHit",
+    "fork": "EnderWolf50/MultiHit",
+    "upstream": "Bluefissure/MultiHit",
+    "deployFolder": "MultiHit"
+  },
+  {
+    "folder": "Lifestream",
+    "project": "Lifestream/Lifestream.csproj",
+    "internalName": "Lifestream",
+    "fork": "EnderWolf50/Lifestream",
+    "upstream": "NightmareXIV/Lifestream",
+    "deployFolder": "Lifestream",
+    "lockedRestore": false
+  },
+  {
+    "folder": "ffxiv-deathrecap",
+    "project": "DeathRecap.csproj",
+    "internalName": "DeathRecap",
+    "fork": "EnderWolf50/ffxiv-deathrecap",
+    "upstream": "Kouzukii/ffxiv-deathrecap",
+    "deployFolder": "DeathRecap"
+  },
+  {
+    "folder": "Gearsetter",
+    "project": "Gearsetter/Gearsetter.csproj",
+    "internalName": "Gearsetter",
+    "fork": "EnderWolf50/Gearsetter",
+    "upstream": "VeraNala/Gearsetter",
+    "deployFolder": "Gearsetter"
+  },
+  {
+    "folder": "ffxiv-priceinsight",
+    "project": "PriceInsight.csproj",
+    "internalName": "PriceInsight",
+    "fork": "EnderWolf50/ffxiv-priceinsight",
+    "upstream": "Kouzukii/ffxiv-priceinsight",
+    "deployFolder": "PriceInsight"
+  },
+  {
+    "folder": "Marketbuddy",
+    "project": "Marketbuddy/Marketbuddy.csproj",
+    "internalName": "Marketbuddy",
+    "fork": "EnderWolf50/Marketbuddy",
+    "upstream": "PunishXIV/Marketbuddy",
+    "deployFolder": "Marketbuddy"
+  },
+  {
+    "folder": "Skippy",
+    "project": "Skippy/Skippy/Skippy.csproj",
+    "internalName": "Skippy",
+    "fork": "EnderWolf50/Skippy",
+    "upstream": "BoxuChan/Skippy",
+    "deployFolder": "Skippy"
+  },
+  {
+    "folder": "EurekaTrackerAutoPopper",
+    "project": "EurekaTrackerAutoPopper/EurekaTrackerAutoPopper.csproj",
+    "internalName": "EurekaTrackerAutoPopper",
+    "fork": "EnderWolf50/EurekaTrackerAutoPopper",
+    "upstream": "Infiziert90/EurekaTrackerAutoPopper",
+    "deployFolder": "EurekaTrackerAutoPopper"
+  },
+  {
+    "folder": "Saucy",
+    "project": "Saucy/Saucy.csproj",
+    "internalName": "Saucy",
+    "fork": "EnderWolf50/Saucy",
+    "upstream": "PunishXIV/Saucy",
+    "deployFolder": "Saucy"
+  },
+  {
+    "folder": "MarketBoardPlugin",
+    "project": "MarketBoardPlugin/MarketBoardPlugin.csproj",
+    "internalName": "MarketBoardPlugin",
+    "fork": "EnderWolf50/MarketBoardPlugin",
+    "upstream": "fmauNeko/MarketBoardPlugin",
+    "deployFolder": "MarketBoardPlugin"
+  },
+  {
+    "folder": "MonsterDex",
+    "project": "DeepDungeonDex/DeepDungeonDex.csproj",
+    "internalName": "DeepDungeonDex",
+    "fork": "EnderWolf50/MonsterDex",
+    "upstream": "wolfcomp/MonsterDex",
+    "deployFolder": "DeepDungeonDex"
+  },
+  {
+    "folder": "NecroLens",
+    "project": "NecroLens/NecroLens.csproj",
+    "internalName": "NecroLens",
+    "fork": "EnderWolf50/NecroLens",
+    "upstream": "Jukkales/NecroLens",
+    "deployFolder": "NecroLens"
+  },
+  {
+    "folder": "BOCCHI",
+    "project": "BOCCHI/BOCCHI.csproj",
+    "internalName": "BOCCHI",
+    "fork": "EnderWolf50/BOCCHI",
+    "upstream": "OhKannaDuh/BOCCHI",
+    "deployFolder": "BOCCHI",
+    "buildProperties": [
+      "RestoreEnablePackagePruning=true"
+    ]
+  },
+  {
+    "folder": "ffxiv_navmesh",
+    "project": "vnavmesh/vnavmesh.csproj",
+    "internalName": "vnavmesh",
+    "fork": "EnderWolf50/ffxiv_navmesh",
+    "upstream": "awgil/ffxiv_navmesh",
+    "deployFolder": "vnavmesh"
+  },
+  {
+    "folder": "SimpleHeels",
+    "project": "SimpleHeels.csproj",
+    "internalName": "SimpleHeels",
+    "fork": "EnderWolf50/SimpleHeels",
+    "upstream": "Caraxi/SimpleHeels",
+    "deployFolder": "SimpleHeels"
+  },
+  {
+    "folder": "SimpleTweaksPlugin",
+    "project": "SimpleTweaksPlugin.csproj",
+    "internalName": "SimpleTweaksPlugin",
+    "fork": "EnderWolf50/SimpleTweaksPlugin",
+    "upstream": "Caraxi/SimpleTweaksPlugin",
+    "deployFolder": "SimpleTweaksPlugin"
+  },
+  {
+    "folder": "Brio",
+    "project": "Brio/Brio.csproj",
+    "internalName": "Brio",
+    "fork": "EnderWolf50/Brio",
+    "upstream": "Etheirys/Brio",
+    "deployFolder": "Brio",
+    "buildProperties": [
+      "PackagerTargetFile=__none__"
+    ]
+  },
+  {
+    "folder": "Glamourer",
+    "project": "Glamourer/Glamourer.csproj",
+    "internalName": "Glamourer",
+    "fork": "EnderWolf50/Glamourer",
+    "upstream": "Ottermandias/Glamourer",
+    "deployFolder": "Glamourer"
+  },
+  {
+    "folder": "CustomizePlus",
+    "project": "CustomizePlus/CustomizePlus.csproj",
+    "internalName": "CustomizePlus",
+    "fork": "EnderWolf50/CustomizePlus",
+    "upstream": "Aether-Tools/CustomizePlus",
+    "deployFolder": "CustomizePlus"
   }
 ]
