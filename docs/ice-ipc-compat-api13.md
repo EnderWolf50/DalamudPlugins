@@ -13,7 +13,7 @@
 	git -C Ices-Cosmic-Exploration status --short --branch
 	```
 
-	預期在 `api13-latest`，約 29 項變更，全部未 commit。`api13/README.md` 記錄移植內容和 7.3 的證據。
+	預期在 `api13-latest`，追蹤你的 fork `origin/api13-latest`，沒有未 commit 的變更。`Ices-Cosmic-Exploration/docs/TW_API13_CHANGES.md` 記錄移植內容和 7.3 的證據。
 
 2. 確認建置環境還能編譯：
 
@@ -104,7 +104,7 @@
 
 	然後在 `/xlplugins` 停用再啟用 ICE。
 2. 再跑一次 IPC 探測。預期剩下的 NotRegistered 只有「已確認的事實」最後一點列出的那些。
-3. 更新 `api13/README.md`：補上新的相容項目，並在「Verified in game」記錄遊戲內確認的結果。
+3. 更新 `Ices-Cosmic-Exploration/docs/TW_API13_CHANGES.md`：在「Changes」補上新的相容項目，並在「Runtime verification」記錄遊戲內確認的結果。
 
 ## 還沒做的其他事
 
@@ -112,5 +112,4 @@
 
 - 0.0.73 的 `Mission Config.yaml` 沒有匯入 1.0，舊的任務選擇沒有帶過來。原檔在 ICE 設定目錄，另有備份 `ICE.bak-20261127`。
 - 繁中介面。
-- `api13/README.md`「Not verified offline」列的項目：7.3 任務紀錄的分數和評級、兩個函式簽章的實際行為、`AtkValues[27]` 的分頁讀取、逾時判斷。
-- 整個 `api13-latest` 分支還沒 commit。
+- `Ices-Cosmic-Exploration/docs/TW_API13_CHANGES.md`「Runtime verification」列為待驗證的項目：7.3 任務紀錄的分數和評級、兩個函式簽章的實際行為、`AtkValues[27]` 的分頁讀取、逾時判斷。

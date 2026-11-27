@@ -14,32 +14,34 @@ A plugin is its own git repository, so a session started inside one loads none o
 
 ## Repositories
 
-Clone a missing one with `git clone --recurse-submodules <upstream> '<folder>'` from this repo's root, and add a row for each new one.
+Each plugin folder is a clone of its fork under EnderWolf50, remote `origin`, with the original repository as remote `upstream`; work is pushed to `origin` only. Add a missing one from this repo's root with `git clone --recurse-submodules https://github.com/<fork> '<folder>'` and `git -C '<folder>' remote add upstream https://github.com/<upstream>`, then run `scripts/link-plugins.ps1`. A new plugin gets a row here, a fork (`gh repo fork <upstream> --clone=false`), and the two docs described in `docs/plugin-fork-docs.md`.
 
-| Folder | Upstream | InternalName | Deploy folder |
-| --- | --- | --- | --- |
-| AdventurerInNeed | https://github.com/Caraxi/AdventurerInNeed | AdventurerInNeed | AdvanturerInNeed |
-| ARealmRecorded | https://github.com/UnknownX7/ARealmRecorded | ARealmRecorded | ARealmRecorded |
-| AutoDuty | https://github.com/erdelf/AutoDuty | AutoDuty | AutoDuty |
-| AutoHook | https://github.com/PunishXIV/AutoHook | AutoHook | AutoHook |
-| BossModReborn | https://github.com/FFXIV-CombatReborn/BossmodReborn | BossModReborn | BossModReborn |
-| Dalamud-VFXEditor | https://github.com/0ceal0t/Dalamud-VFXEditor | VFXEditor | VFXEditor |
-| ffxiv_bossmod | https://github.com/awgil/ffxiv_bossmod | BossMod | BossMod |
-| ffxiv_visland | https://github.com/awgil/ffxiv_visland | visland | visland |
-| GatherBuddyReborn | https://github.com/FFXIV-CombatReborn/GatherBuddyReborn | GatherBuddyReborn | GatherBuddyReborn |
-| Honorific | https://github.com/Caraxi/Honorific | Honorific | Honorific |
-| Hunty | https://github.com/Infiziert90/Hunty | Hunty | Hunty |
-| Ices-Cosmic-Exploration | https://github.com/LeontopodiumNivale14/Ices-Cosmic-Exploration | ICE | ICE |
-| JustBackup | https://github.com/NightmareXIV/JustBackup | JustBackup | JustBackup |
-| RotationSolverReborn | https://github.com/FFXIV-CombatReborn/RotationSolverReborn | RotationSolver | RotationSolver |
-| SortaKinda | https://github.com/MidoriKami/SortaKinda | SortaKinda | SortaKinda |
-| TiltedPlugin | https://github.com/meoiswa/TiltedPlugin | Tilted | Tilted |
+| Folder | Fork (`origin`) | Upstream (`upstream`) | InternalName | Deploy folder |
+| --- | --- | --- | --- | --- |
+| AdventurerInNeed | EnderWolf50/AdventurerInNeed | Caraxi/AdventurerInNeed | AdventurerInNeed | AdvanturerInNeed |
+| ARealmRecorded | EnderWolf50/ARealmRecorded | UnknownX7/ARealmRecorded | ARealmRecorded | ARealmRecorded |
+| AutoDuty | EnderWolf50/AutoDuty | erdelf/AutoDuty | AutoDuty | AutoDuty |
+| AutoHook | EnderWolf50/AutoHook | PunishXIV/AutoHook | AutoHook | AutoHook |
+| BossModReborn | EnderWolf50/BossmodReborn | FFXIV-CombatReborn/BossmodReborn | BossModReborn | BossModReborn |
+| Dalamud-VFXEditor | EnderWolf50/Dalamud-VFXEditor | 0ceal0t/Dalamud-VFXEditor | VFXEditor | VFXEditor |
+| ffxiv_bossmod | EnderWolf50/ffxiv_bossmod | awgil/ffxiv_bossmod | BossMod | BossMod |
+| ffxiv_visland | EnderWolf50/ffxiv_visland | awgil/ffxiv_visland | visland | visland |
+| GatherBuddyReborn | EnderWolf50/GatherBuddyReborn | FFXIV-CombatReborn/GatherBuddyReborn | GatherBuddyReborn | GatherBuddyReborn |
+| Honorific | EnderWolf50/Honorific | Caraxi/Honorific | Honorific | Honorific |
+| Hunty | EnderWolf50/Hunty | Infiziert90/Hunty | Hunty | Hunty |
+| Ices-Cosmic-Exploration | EnderWolf50/Ices-Cosmic-Exploration | LeontopodiumNivale14/Ices-Cosmic-Exploration | ICE | ICE |
+| JustBackup | EnderWolf50/JustBackup | NightmareXIV/JustBackup | JustBackup | JustBackup |
+| RotationSolverReborn | EnderWolf50/RotationSolverReborn | FFXIV-CombatReborn/RotationSolverReborn | RotationSolver | RotationSolver |
+| SortaKinda | EnderWolf50/SortaKinda | MidoriKami/SortaKinda | SortaKinda | SortaKinda |
+| TiltedPlugin | EnderWolf50/TiltedPlugin | meoiswa/TiltedPlugin | Tilted | Tilted |
 
+- `ffxiv_bossmod` is a standalone repository, not a GitHub fork: `BossmodReborn` is itself a fork of `awgil/ffxiv_bossmod`, and an account holds one fork per fork network.
+- `SortaKinda`'s `KamiToolKit` submodule points at the fork `EnderWolf50/KamiToolKit`, branch `api13`, which carries the API 13 `ushort` fix; every other submodule points at its upstream.
 - `Ices-Cosmic-Exploration` also has remote `cycleapple`, and `Dalamud-VFXEditor` has remote `tw` (`cycleapple/Dalamud-VFXEditor-API13`): Traditional Chinese forks to compare against before porting a fix yourself.
 
 ## Branches
 
-The Traditional Chinese client runs game 7.3 on Dalamud API 13, behind the global client, so each plugin is checked out on a local `api13` branch (`api13-latest` in `Ices-Cosmic-Exploration`). It starts at the last upstream revision on API 13 and may carry local commits that exist on no remote; list them with `git log --oneline HEAD --not --remotes` before replacing or rebasing a checkout. Upstream's default branch targets a newer API, so take updates from upstream revisions still on API 13 (`dalamud-plugin-build`, step 3).
+The Traditional Chinese client runs game 7.3 on Dalamud API 13, behind the global client, so each plugin is on an `api13` branch (`api13-latest` in `Ices-Cosmic-Exploration`), the fork's default branch, tracking `origin`. Where it starts on upstream and why (usually the last API 13 revision, sometimes an earlier pin or a backport) is in the plugin's own `docs/TW_API13_CHANGES.md`. Commit and push to `origin` so no work exists only on this machine; `git log --oneline HEAD --not --remotes` lists anything unpushed. Upstream's default branch targets a newer API, so take updates from upstream revisions still on API 13 (`dalamud-plugin-build`, step 3).
 
 ## Deploy
 
