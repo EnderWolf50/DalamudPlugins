@@ -3,8 +3,9 @@
 
 Usage: python scripts/build_plugins.py [folder ...]
 
-Each plugin's packaging project is restored (locked when it has packages.lock.json) and built in
-Release, with any `buildProperties` the plugin lists in plugins.json. The newest latest.zip (or <InternalName>-<version>.zip, staged as .local/packages/<folder>/latest.zip) under the project folder must come from this run and carry
+Each plugin's packaging project is restored and built in Release, both with any `buildProperties` the
+plugin lists in plugins.json. Restore is locked when the project has packages.lock.json, unless the
+plugin sets `"lockedRestore": false`. The newest latest.zip (or <InternalName>-<version>.zip, staged as .local/packages/<folder>/latest.zip) under the project folder must come from this run and carry
 DalamudApiLevel 13. Results land in .local/builds.json (machine-local), keyed by folder, for the
 release and registry scripts.
 """
@@ -41,13 +42,13 @@ def build(plugin: dict, lib_path: str) -> dict:
     started = time.time()
     prop = f"-p:DalamudLibPath={lib_path}"
 
-    restore = ["dotnet", "restore", str(project), prop, "--nologo"]
-    if (project.parent / "packages.lock.json").is_file():
+    extra = [f"-p:{p}" for p in plugin.get("buildProperties", [])]
+    restore = ["dotnet", "restore", str(project), prop, "-p:Configuration=Release", *extra, "--nologo"]
+    if plugin.get("lockedRestore", True) and (project.parent / "packages.lock.json").is_file():
         restore.insert(3, "--locked-mode")
     step = run(restore, repo)
     if step.returncode != 0:
         return result | {"failed": "restore", "errors": errors_of(step.stdout + step.stderr)}
-    extra = [f"-p:{p}" for p in plugin.get("buildProperties", [])]
     step = run(["dotnet", "build", str(project), "-c", "Release", "--no-restore", prop, *extra, "--nologo"], repo)
     if step.returncode != 0:
         return result | {"failed": "build", "errors": errors_of(step.stdout)}
