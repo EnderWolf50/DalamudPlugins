@@ -4,7 +4,7 @@
 Usage: python scripts/build_plugins.py [folder ...]
 
 Each plugin's packaging project is restored (locked when it has packages.lock.json) and built in
-Release, with any `buildProperties` the plugin lists in plugins.json. The newest latest.zip under the project's bin/ must come from this run and carry
+Release, with any `buildProperties` the plugin lists in plugins.json. The newest latest.zip (or <InternalName>-<version>.zip, staged as .local/packages/<folder>/latest.zip) under the project folder must come from this run and carry
 DalamudApiLevel 13. Results land in .local/builds.json (machine-local), keyed by folder, for the
 release and registry scripts.
 """
@@ -14,6 +14,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -51,11 +52,19 @@ def build(plugin: dict, lib_path: str) -> dict:
     if step.returncode != 0:
         return result | {"failed": "build", "errors": errors_of(step.stdout)}
 
-    packages = [p for p in (project.parent / "bin").rglob("latest.zip") if p.parent.name.casefold() == plugin["internalName"].casefold()]
+    name = plugin["internalName"].casefold()
+    packages = [p for p in project.parent.rglob("*.zip")
+                if p.parent.name.casefold() == name and (p.name == "latest.zip" or p.name.casefold().startswith(f"{name}-"))
+                and "obj" not in p.relative_to(project.parent).parts]
     fresh = [p for p in packages if p.stat().st_mtime >= started]
     if not fresh:
-        return result | {"failed": "package", "errors": [f"no latest.zip under {project.parent.name}/bin from this build"]}
+        return result | {"failed": "package", "errors": [f"no latest.zip or {plugin['internalName']}-<version>.zip under {project.parent.name} from this build"]}
     package = max(fresh, key=lambda p: p.stat().st_mtime)
+    if package.name != "latest.zip":
+        staged = ROOT / ".local" / "packages" / plugin["folder"] / "latest.zip"
+        staged.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(package, staged)
+        package = staged
     with zipfile.ZipFile(package) as archive:
         name = next(n for n in archive.namelist() if n.casefold() == f"{plugin['internalName']}.json".casefold())
         manifest = json.loads(archive.read(name).decode("utf-8-sig"))
