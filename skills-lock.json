@@ -1,0 +1,33 @@
+{
+  "version": 2,
+  "skills": {
+    "dalamud-plugin-build": {
+      "source": "EnderWolf50/skills",
+      "commit": "ab1c446717caefff65bba85c87e41134a624d857",
+      "sourceType": "github",
+      "skillPath": "dalamud/dalamud-plugin-build/SKILL.md",
+      "computedHash": "113bf3a115b9a4cb25a0f9aeed284c035f1fdf89b1c9aa5ce7ed2a3400045017"
+    },
+    "dalamud-plugin-integration-auditing": {
+      "source": "EnderWolf50/skills",
+      "commit": "ab1c446717caefff65bba85c87e41134a624d857",
+      "sourceType": "github",
+      "skillPath": "dalamud/dalamud-plugin-integration-auditing/SKILL.md",
+      "computedHash": "94661524dc55f804894311aac158c6086b9237d3a5abd62a39690e556c8f7916"
+    },
+    "dalamud-regional-client-adaptation": {
+      "source": "EnderWolf50/skills",
+      "commit": "ab1c446717caefff65bba85c87e41134a624d857",
+      "sourceType": "github",
+      "skillPath": "dalamud/dalamud-regional-client-adaptation/SKILL.md",
+      "computedHash": "9a8fef05ae1d9100ef30a424c888103925c959ee9a24152ce5e13a4e22407cbb"
+    },
+    "dalamud-traditional-chinese-localization": {
+      "source": "EnderWolf50/skills",
+      "commit": "ab1c446717caefff65bba85c87e41134a624d857",
+      "sourceType": "github",
+      "skillPath": "dalamud/dalamud-traditional-chinese-localization/SKILL.md",
+      "computedHash": "f2b3ab2332eb9a4136d947132e31087b531f7650b4334f9d728acf412e00ebd7"
+    }
+  }
+}
