@@ -35,6 +35,14 @@
     "deployFolder": "AutoHook"
   },
   {
+    "folder": "AutoLeve",
+    "project": "AutoLeve/AutoLeve.csproj",
+    "internalName": "AutoLeve",
+    "fork": "EnderWolf50/AutoLeve",
+    "upstream": null,
+    "deployFolder": "AutoLeve"
+  },
+  {
     "folder": "BossModReborn",
     "project": "BossMod/BossModReborn.csproj",
     "internalName": "BossModReborn",

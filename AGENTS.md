@@ -18,6 +18,7 @@ Each plugin folder is a clone of its fork under EnderWolf50, remote `origin`, wi
 
 `plugins.json` lists every plugin: its folder, the packaging `project`, the `internalName` players see, the `fork` (remote `origin`), the `upstream` (remote `upstream`) and the `deployFolder` under the deploy root. The deploy folder and InternalName can each differ from the folder name, so read them from there.
 
+- `AutoLeve` is EnderWolf50's own plugin, a rewrite of a Daily Routines module, not a fork: its `upstream` in `plugins.json` is `null` and its checkout has no `upstream` remote.
 - `ffxiv_bossmod` is a standalone repository, not a GitHub fork: `BossmodReborn` is itself a fork of `awgil/ffxiv_bossmod`, and an account holds one fork per fork network.
 - `SortaKinda`'s `KamiToolKit` submodule points at the fork `EnderWolf50/KamiToolKit`, branch `api13`, which carries the API 13 `ushort` fix; every other submodule points at its upstream.
 - `Ices-Cosmic-Exploration` also has remote `cycleapple`, and `Dalamud-VFXEditor` has remote `tw` (`cycleapple/Dalamud-VFXEditor-API13`): Traditional Chinese forks to compare against before porting a fix yourself.
