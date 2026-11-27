@@ -31,7 +31,6 @@ Clone a missing one with `git clone --recurse-submodules <upstream> '<folder>'` 
 | Hunty | https://github.com/Infiziert90/Hunty | Hunty | Hunty |
 | Ices-Cosmic-Exploration | https://github.com/LeontopodiumNivale14/Ices-Cosmic-Exploration | ICE | ICE |
 | JustBackup | https://github.com/NightmareXIV/JustBackup | JustBackup | JustBackup |
-| LopClient | https://git.lop-sync.com/huggingway/LopClient | LoporritSync | LoporritSync |
 | RotationSolverReborn | https://github.com/FFXIV-CombatReborn/RotationSolverReborn | RotationSolver | RotationSolver |
 | SortaKinda | https://github.com/MidoriKami/SortaKinda | SortaKinda | SortaKinda |
 | TiltedPlugin | https://github.com/meoiswa/TiltedPlugin | Tilted | Tilted |
@@ -44,4 +43,4 @@ The Traditional Chinese client runs game 7.3 on Dalamud API 13, behind the globa
 
 ## Deploy
 
-Builds deploy to `<deployRoot>\<deploy folder>` through `dalamud-plugin-build`; the deploy folder is the name in the table, which can differ from both the repository and the InternalName. In the deploy root, `.api12\` holds archived API 12 builds and `Loporrit\` is LoporritSync's file cache; neither is a deploy target.
+Builds deploy to `<deployRoot>\<deploy folder>` through `dalamud-plugin-build`; the deploy folder is the name in the table, which can differ from both the repository and the InternalName. In the deploy root, `.api12\` holds archived API 12 builds and `Loporrit\` is LoporritSync's file cache; neither is a deploy target. LoporritSync itself installs from the official Traditional Chinese listing, `https://raw.githubusercontent.com/loporrit/LoporritSync/master/repo_TC.json`, not from a checkout here.
