@@ -1,0 +1,133 @@
+[
+  {
+    "folder": "AdventurerInNeed",
+    "project": "AdventurerInNeed.csproj",
+    "internalName": "AdventurerInNeed",
+    "fork": "EnderWolf50/AdventurerInNeed",
+    "upstream": "Caraxi/AdventurerInNeed",
+    "deployFolder": "AdvanturerInNeed"
+  },
+  {
+    "folder": "ARealmRecorded",
+    "project": "ARealmRecorded.csproj",
+    "internalName": "ARealmRecorded",
+    "fork": "EnderWolf50/ARealmRecorded",
+    "upstream": "UnknownX7/ARealmRecorded",
+    "deployFolder": "ARealmRecorded"
+  },
+  {
+    "folder": "AutoDuty",
+    "project": "AutoDuty/AutoDuty.csproj",
+    "internalName": "AutoDuty",
+    "fork": "EnderWolf50/AutoDuty",
+    "upstream": "erdelf/AutoDuty",
+    "deployFolder": "AutoDuty"
+  },
+  {
+    "folder": "AutoHook",
+    "project": "AutoHook/AutoHook.csproj",
+    "internalName": "AutoHook",
+    "fork": "EnderWolf50/AutoHook",
+    "upstream": "PunishXIV/AutoHook",
+    "deployFolder": "AutoHook"
+  },
+  {
+    "folder": "BossModReborn",
+    "project": "BossMod/BossModReborn.csproj",
+    "internalName": "BossModReborn",
+    "fork": "EnderWolf50/BossmodReborn",
+    "upstream": "FFXIV-CombatReborn/BossmodReborn",
+    "deployFolder": "BossModReborn"
+  },
+  {
+    "folder": "Dalamud-VFXEditor",
+    "project": "VFXEditor/VFXEditor.csproj",
+    "internalName": "VFXEditor",
+    "fork": "EnderWolf50/Dalamud-VFXEditor",
+    "upstream": "0ceal0t/Dalamud-VFXEditor",
+    "deployFolder": "VFXEditor"
+  },
+  {
+    "folder": "ffxiv_bossmod",
+    "project": "BossMod/BossMod.csproj",
+    "internalName": "BossMod",
+    "fork": "EnderWolf50/ffxiv_bossmod",
+    "upstream": "awgil/ffxiv_bossmod",
+    "deployFolder": "BossMod",
+    "buildProperties": [
+      "TreatWarningsAsErrors=false"
+    ]
+  },
+  {
+    "folder": "ffxiv_visland",
+    "project": "ffxiv_visland/visland.csproj",
+    "internalName": "visland",
+    "fork": "EnderWolf50/ffxiv_visland",
+    "upstream": "awgil/ffxiv_visland",
+    "deployFolder": "visland"
+  },
+  {
+    "folder": "GatherBuddyReborn",
+    "project": "GatherBuddy/GatherBuddy.csproj",
+    "internalName": "GatherBuddyReborn",
+    "fork": "EnderWolf50/GatherBuddyReborn",
+    "upstream": "FFXIV-CombatReborn/GatherBuddyReborn",
+    "deployFolder": "GatherBuddyReborn"
+  },
+  {
+    "folder": "Honorific",
+    "project": "Honorific.csproj",
+    "internalName": "Honorific",
+    "fork": "EnderWolf50/Honorific",
+    "upstream": "Caraxi/Honorific",
+    "deployFolder": "Honorific"
+  },
+  {
+    "folder": "Hunty",
+    "project": "Hunty/Hunty.csproj",
+    "internalName": "Hunty",
+    "fork": "EnderWolf50/Hunty",
+    "upstream": "Infiziert90/Hunty",
+    "deployFolder": "Hunty"
+  },
+  {
+    "folder": "Ices-Cosmic-Exploration",
+    "project": "ICE/ICE.csproj",
+    "internalName": "ICE",
+    "fork": "EnderWolf50/Ices-Cosmic-Exploration",
+    "upstream": "LeontopodiumNivale14/Ices-Cosmic-Exploration",
+    "deployFolder": "ICE"
+  },
+  {
+    "folder": "JustBackup",
+    "project": "JustBackup/JustBackup.csproj",
+    "internalName": "JustBackup",
+    "fork": "EnderWolf50/JustBackup",
+    "upstream": "NightmareXIV/JustBackup",
+    "deployFolder": "JustBackup"
+  },
+  {
+    "folder": "RotationSolverReborn",
+    "project": "RotationSolver/RotationSolver.csproj",
+    "internalName": "RotationSolver",
+    "fork": "EnderWolf50/RotationSolverReborn",
+    "upstream": "FFXIV-CombatReborn/RotationSolverReborn",
+    "deployFolder": "RotationSolver"
+  },
+  {
+    "folder": "SortaKinda",
+    "project": "SortaKinda/SortaKinda.csproj",
+    "internalName": "SortaKinda",
+    "fork": "EnderWolf50/SortaKinda",
+    "upstream": "MidoriKami/SortaKinda",
+    "deployFolder": "SortaKinda"
+  },
+  {
+    "folder": "TiltedPlugin",
+    "project": "Tilted/Tilted.csproj",
+    "internalName": "Tilted",
+    "fork": "EnderWolf50/TiltedPlugin",
+    "upstream": "meoiswa/TiltedPlugin",
+    "deployFolder": "Tilted"
+  }
+]

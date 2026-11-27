@@ -1,0 +1,102 @@
+#!/usr/bin/env python
+"""Build every plugin in plugins.json against DALAMUD_HOME and verify its packaged manifest.
+
+Usage: python scripts/build_plugins.py [folder ...]
+
+Each plugin's packaging project is restored (locked when it has packages.lock.json) and built in
+Release, with any `buildProperties` the plugin lists in plugins.json. The newest latest.zip under the project's bin/ must come from this run and carry
+DalamudApiLevel 13. Results land in .local/builds.json (machine-local), keyed by folder, for the
+release and registry scripts.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import time
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+RESULTS = ROOT / ".local" / "builds.json"
+API_LEVEL = 13
+
+
+def run(cmd: list[str], cwd: Path) -> subprocess.CompletedProcess:
+    return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+
+
+def errors_of(output: str) -> list[str]:
+    return sorted({line.strip() for line in output.splitlines() if ": error " in line})[:10]
+
+
+def build(plugin: dict, lib_path: str) -> dict:
+    repo = ROOT / plugin["folder"]
+    project = repo / plugin["project"]
+    result = {"commit": run(["git", "rev-parse", "HEAD"], repo).stdout.strip(), "ok": False}
+    started = time.time()
+    prop = f"-p:DalamudLibPath={lib_path}"
+
+    restore = ["dotnet", "restore", str(project), prop, "--nologo"]
+    if (project.parent / "packages.lock.json").is_file():
+        restore.insert(3, "--locked-mode")
+    step = run(restore, repo)
+    if step.returncode != 0:
+        return result | {"failed": "restore", "errors": errors_of(step.stdout + step.stderr)}
+    extra = [f"-p:{p}" for p in plugin.get("buildProperties", [])]
+    step = run(["dotnet", "build", str(project), "-c", "Release", "--no-restore", prop, *extra, "--nologo"], repo)
+    if step.returncode != 0:
+        return result | {"failed": "build", "errors": errors_of(step.stdout)}
+
+    packages = [p for p in (project.parent / "bin").rglob("latest.zip") if p.parent.name.casefold() == plugin["internalName"].casefold()]
+    fresh = [p for p in packages if p.stat().st_mtime >= started]
+    if not fresh:
+        return result | {"failed": "package", "errors": [f"no latest.zip under {project.parent.name}/bin from this build"]}
+    package = max(fresh, key=lambda p: p.stat().st_mtime)
+    with zipfile.ZipFile(package) as archive:
+        name = next(n for n in archive.namelist() if n.casefold() == f"{plugin['internalName']}.json".casefold())
+        manifest = json.loads(archive.read(name).decode("utf-8-sig"))
+    result |= {
+        "package": package.relative_to(ROOT).as_posix(),
+        "releaseDir": package.parent.parent.relative_to(ROOT).as_posix(),
+        "sha256": hashlib.sha256(package.read_bytes()).hexdigest(),
+        "assemblyVersion": manifest.get("AssemblyVersion"),
+        "dalamudApiLevel": manifest.get("DalamudApiLevel"),
+        "builtAt": time.strftime("%Y-%m-%d", time.localtime(package.stat().st_mtime)),
+        "manifest": manifest,
+    }
+    if manifest.get("DalamudApiLevel") != API_LEVEL:
+        return result | {"failed": "api-level"}
+    return result | {"ok": True}
+
+
+def main() -> int:
+    home = os.environ.get("DALAMUD_HOME")
+    if not home:
+        raise SystemExit("DALAMUD_HOME is not set.")
+    lib_path = home.rstrip("\\/") + os.sep
+    plugins = json.loads((ROOT / "plugins.json").read_text(encoding="utf-8"))
+    wanted = set(sys.argv[1:])
+    if wanted - {p["folder"] for p in plugins}:
+        raise SystemExit(f"Unknown folder(s): {sorted(wanted - {p['folder'] for p in plugins})}")
+
+    results = json.loads(RESULTS.read_text(encoding="utf-8")) if RESULTS.is_file() else {}
+    for plugin in plugins:
+        if wanted and plugin["folder"] not in wanted:
+            continue
+        outcome = build(plugin, lib_path)
+        results[plugin["folder"]] = outcome
+        RESULTS.parent.mkdir(exist_ok=True)
+        RESULTS.write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
+        if outcome["ok"]:
+            print(f"OK    {plugin['folder']:24} {outcome['assemblyVersion']:12} API{outcome['dalamudApiLevel']} {outcome['package']}")
+        else:
+            print(f"FAIL  {plugin['folder']:24} {outcome['failed']}: {'; '.join(outcome.get('errors', []))[:300]}")
+    return 0 if all(results[p["folder"]]["ok"] for p in plugins if not wanted or p["folder"] in wanted) else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

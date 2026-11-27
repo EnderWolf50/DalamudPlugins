@@ -1,0 +1,109 @@
+#!/usr/bin/env python
+"""Publish each built plugin as a GitHub release on its fork, then write repo.json.
+
+Usage: python scripts/publish.py [--dry-run]
+
+Reads plugins.json and .local/builds.json (from build_plugins.py). Each plugin whose build is OK
+gets release `api13-v<AssemblyVersion>` on its fork, targeting the commit its branch has on the
+fork, with the package as asset `latest.zip`; an existing release of that tag has the asset
+replaced. repo.json then lists every published plugin for Dalamud's custom plugin repositories,
+from the packaged manifest with RepoUrl and the download links pointing at the fork.
+"""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+import time
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+BUILDS = ROOT / ".local" / "builds.json"
+REGISTRY = ROOT / "repo.json"
+DRY_RUN = "--dry-run" in sys.argv
+
+
+def sh(cmd: list[str], cwd: Path = ROOT, check: bool = True) -> subprocess.CompletedProcess:
+    result = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if check and result.returncode != 0:
+        raise SystemExit(f"{' '.join(cmd)} failed: {result.stderr.strip() or result.stdout.strip()}")
+    return result
+
+
+def tag_of(build: dict) -> str:
+    return f"api13-v{build['assemblyVersion']}"
+
+
+def download_url(plugin: dict, build: dict) -> str:
+    return f"https://github.com/{plugin['fork']}/releases/download/{tag_of(build)}/latest.zip"
+
+
+def pushed_commit(plugin: dict) -> str:
+    repo = ROOT / plugin["folder"]
+    branch = sh(["git", "branch", "--show-current"], repo).stdout.strip()
+    remote = sh(["git", "ls-remote", "origin", f"refs/heads/{branch}"], repo).stdout.split()
+    if not remote:
+        raise SystemExit(f"{plugin['folder']}: branch {branch} is not on origin; push it first")
+    return remote[0]
+
+
+def release(plugin: dict, build: dict) -> None:
+    repo, tag = plugin["fork"], tag_of(build)
+    package = ROOT / build["package"]
+    asset = f"{package}#latest.zip"
+    exists = sh(["gh", "release", "view", tag, "--repo", repo], check=False).returncode == 0
+    if DRY_RUN:
+        print(f"would {'replace asset on' if exists else 'create'} {repo} {tag}")
+        return
+    if exists:
+        sh(["gh", "release", "upload", tag, str(package), "--repo", repo, "--clobber"])
+    else:
+        notes = (f"Taiwan client build of {build['manifest'].get('Name', plugin['internalName'])} {build['assemblyVersion']} "
+                 f"for Dalamud API {build['dalamudApiLevel']}. See docs/TW_API13_CHANGES.md for the changes from upstream.\n\n"
+                 f"latest.zip SHA-256: {build['sha256']}")
+        sh(["gh", "release", "create", tag, str(package), "--repo", repo, "--target", pushed_commit(plugin),
+            "--title", f"{plugin['internalName']} {build['assemblyVersion']} (API {build['dalamudApiLevel']})", "--notes", notes])
+    print(f"released {repo} {tag}")
+
+
+def entry(plugin: dict, build: dict) -> dict:
+    manifest = {k: v for k, v in build["manifest"].items() if v is not None}
+    link = download_url(plugin, build)
+    return manifest | {
+        "RepoUrl": f"https://github.com/{plugin['fork']}",
+        "DownloadLinkInstall": link,
+        "DownloadLinkUpdate": link,
+        "DownloadLinkTesting": link,
+        "LastUpdate": int(time.mktime(time.strptime(build["builtAt"], "%Y-%m-%d"))),
+    }
+
+
+def reachable(url: str) -> bool:
+    request = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "dalamud-registry-check"})
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            return response.status == 200
+    except OSError:
+        return False
+
+
+def main() -> int:
+    plugins = json.loads((ROOT / "plugins.json").read_text(encoding="utf-8"))
+    builds = json.loads(BUILDS.read_text(encoding="utf-8"))
+    ready = [(p, builds[p["folder"]]) for p in plugins if builds.get(p["folder"], {}).get("ok")]
+    skipped = [p["folder"] for p in plugins if not builds.get(p["folder"], {}).get("ok")]
+    for plugin, build in ready:
+        release(plugin, build)
+    if DRY_RUN:
+        return 0
+    entries = sorted((entry(p, b) for p, b in ready), key=lambda e: e.get("Name", e["InternalName"]).casefold())
+    REGISTRY.write_text(json.dumps(entries, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    broken = [e["InternalName"] for e in entries if not reachable(e["DownloadLinkInstall"])]
+    print(f"repo.json: {len(entries)} plugins; unreachable downloads: {broken or 'none'}; not built: {skipped or 'none'}")
+    return 1 if broken else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
