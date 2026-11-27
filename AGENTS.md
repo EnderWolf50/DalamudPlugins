@@ -35,7 +35,7 @@ The Traditional Chinese client runs game 7.3 on Dalamud API 13, behind the globa
 3. `python scripts/publish.py` creates or refreshes each release and rewrites `repo.json`, then checks every download link.
 4. Commit and push `repo.json` here.
 
-Dalamud offers an update only when `AssemblyVersion` rises. AutoDuty, BossModReborn, BossMod and visland ship `0.0.0.0` from upstream, so a rebuild of those reaches players only after their version is raised.
+Dalamud offers an update only when `AssemblyVersion` rises, so raise a plugin's version before republishing it. AutoDuty, BossModReborn, ffxiv_bossmod and ffxiv_visland leave `Version` at `0.0.0.0` upstream; their version comes from `Version=` in `buildProperties` in `plugins.json`, which is the value to raise.
 
 ## Deploy
 

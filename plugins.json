@@ -21,7 +21,10 @@
     "internalName": "AutoDuty",
     "fork": "EnderWolf50/AutoDuty",
     "upstream": "erdelf/AutoDuty",
-    "deployFolder": "AutoDuty"
+    "deployFolder": "AutoDuty",
+    "buildProperties": [
+      "Version=0.0.0.1"
+    ]
   },
   {
     "folder": "AutoHook",
@@ -37,7 +40,10 @@
     "internalName": "BossModReborn",
     "fork": "EnderWolf50/BossmodReborn",
     "upstream": "FFXIV-CombatReborn/BossmodReborn",
-    "deployFolder": "BossModReborn"
+    "deployFolder": "BossModReborn",
+    "buildProperties": [
+      "Version=0.0.0.1"
+    ]
   },
   {
     "folder": "Dalamud-VFXEditor",
@@ -55,7 +61,8 @@
     "upstream": "awgil/ffxiv_bossmod",
     "deployFolder": "BossMod",
     "buildProperties": [
-      "TreatWarningsAsErrors=false"
+      "TreatWarningsAsErrors=false",
+      "Version=0.0.0.1"
     ]
   },
   {
@@ -64,7 +71,10 @@
     "internalName": "visland",
     "fork": "EnderWolf50/ffxiv_visland",
     "upstream": "awgil/ffxiv_visland",
-    "deployFolder": "visland"
+    "deployFolder": "visland",
+    "buildProperties": [
+      "Version=0.0.0.1"
+    ]
   },
   {
     "folder": "GatherBuddyReborn",
