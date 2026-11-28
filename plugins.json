@@ -483,5 +483,42 @@
     "upstream": "kanyeishere/PocketRecorder",
     "deployFolder": "PocketRecorder",
     "twPatch": 1
+  },
+  {
+    "folder": "InventoryTools",
+    "project": "InventoryTools/InventoryTools.csproj",
+    "internalName": "InventoryTools",
+    "fork": "EnderWolf50/InventoryTools",
+    "upstream": "Critical-Impact/InventoryTools",
+    "deployFolder": "InventoryTools",
+    "buildProperties": [
+      "Version=1.13.1.9",
+      "AssemblyVersion=1.13.1.9",
+      "FileVersion=1.13.1.9"
+    ],
+    "twPatch": 1
+  },
+  {
+    "folder": "AllaganMarket",
+    "project": "AllaganMarket/AllaganMarket.csproj",
+    "internalName": "AllaganMarket",
+    "fork": "EnderWolf50/AllaganMarket",
+    "upstream": "Critical-Impact/AllaganMarket",
+    "deployFolder": "AllaganMarket",
+    "buildProperties": [
+      "Version=1.2.0.5",
+      "AssemblyVersion=1.2.0.5",
+      "FileVersion=1.2.0.5"
+    ],
+    "twPatch": 1
+  },
+  {
+    "folder": "AllaganItemSearch",
+    "project": "AllaganItemSearch/AllaganItemSearch.csproj",
+    "internalName": "AllaganItemSearch",
+    "fork": "EnderWolf50/AllaganItemSearch",
+    "upstream": "Critical-Impact/AllaganItemSearch",
+    "deployFolder": "AllaganItemSearch",
+    "twPatch": 1
   }
 ]

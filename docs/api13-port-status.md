@@ -2,7 +2,7 @@
 
 The plugins installed from cycleapple's DalamudPlugins-TW and DalamudPlugins-TW-API13-Extended repositories, moved onto EnderWolf50 forks of their original upstreams. Each fork's `api13` branch (its default branch) is the last upstream Dalamud API 13 revision plus only what the Taiwan client needs, recorded in that plugin's `docs/TW_API13_CHANGES.md`. The procedure is `docs/api13-port-procedure.md`; targets are `scripts/api13_port_targets.json`.
 
-Excluded by the user: Craftimizer, FPSPlugin, Fungah, Hyperborea, ICECandidate, MissFisher, PingPlugin, Umbra, WrathCombo, ExplorersIcebox, TriadBuddy, VFXEditor, WaymarkPresetPlugin, XivTreasureParty, MiniCactpotSolver. DeepDungeonDex (MonsterDex) was ported, then removed with its fork on 2026-11-29 at the user's request. PocketRecorder's upstream never had an API 13 revision (its first manifest already declares API 15), so its `api13` branch is a backport of upstream `v1.0.5.25` rather than a historical pin; see its `docs/TW_API13_CHANGES.md`.
+Excluded by the user: Craftimizer, FPSPlugin, Fungah, Hyperborea, ICECandidate, MissFisher, PingPlugin, Umbra, WrathCombo, ExplorersIcebox, TriadBuddy, VFXEditor, WaymarkPresetPlugin, MiniCactpotSolver. XivTreasureParty is not ported: `repo.json` lists cycleapple's own release of it unchanged, through `external_plugins.json`. The three Allagan plugins were added on 2026-11-29. DeepDungeonDex (MonsterDex) was ported, then removed with its fork on 2026-11-29 at the user's request. PocketRecorder's upstream never had an API 13 revision (its first manifest already declares API 15), so its `api13` branch is a backport of upstream `v1.0.5.25` rather than a historical pin; see its `docs/TW_API13_CHANGES.md`.
 
 No plugin has been verified in game yet. Every one builds through `scripts/build_plugins.py` and packages as `DalamudApiLevel` 13 (last full build 2026-11-29).
 
@@ -12,6 +12,8 @@ Versions are the published `AssemblyVersion` (upstream version, last component t
 
 | InternalName | Folder | Taiwan changes on top of the base | Version |
 |---|---|---|---|
+| AllaganItemSearch | AllaganItemSearch | None | 1.0.0.201 (1.0.0.2) / 1.0.0.4 |
+| AllaganMarket | AllaganMarket | None. The reference's market price signature (`9c7a9c8`) is left out: it matches nothing in the current Taiwan executable, while upstream 1.2.0.5's pattern matches once | 1.2.0.501 (1.2.0.5) / 1.2.0.9 |
 | Artisan | Artisan | Expedience read as present or absent; Taiwan say-quest phrases | 4.0.4.801 (4.0.4.8) / 4.0.4.28 |
 | AutoRetainer | AutoRetainer | 6 Taiwan game-text matches | 4.5.4.1301 (4.5.4.13) / 4.5.1.30 |
 | BOCCHI | BOCCHI | Taiwan EXP chat pattern | 1.0.1.1 (1.0.1.0) / 1.0.1.2 |
@@ -22,6 +24,7 @@ Versions are the published `AssemblyVersion` (upstream version, last component t
 | EurekaTrackerAutoPopper | EurekaTrackerAutoPopper | None | 1.5.9.501 (1.5.9.5) / 1.5.9.5 |
 | Gearsetter | Gearsetter | LLib submodule URL moved to a GitHub mirror | 4.0.0.1 (4.0) / 4.0.0.1 |
 | Glamourer | Glamourer | Penumbra.GameData on `api13` | 1.5.1.501 (1.5.1.5) / 1.5.0.18 |
+| InventoryTools | InventoryTools | Retainer market listings read from live inventory on the Taiwan client (CriticalCommonLib fork `EnderWolf50/CriticalCommonLib`, branch `api13`) | 1.13.1.901 (1.13.1.9) / 1.13.1.14 |
 | Lifestream | Lifestream | Taiwan worlds public, Bahamut row, no Oceania, 3 menu texts | 2.5.3.601 (2.5.3.6) / 2.5.3.9 |
 | MarketBoardPlugin | MarketBoardPlugin | Taiwan worlds and region, Bahamut by world id | 1.11.0.1 (1.11.0.0) / 1.11.0.0 |
 | Marketbuddy | Marketbuddy | None | 0.2.4.1 (0.2.4.0) / 0.2.4.1 |

@@ -20,7 +20,7 @@ Each plugin folder is a clone of its fork under EnderWolf50, remote `origin`, wi
 
 - `AutoLeve` is EnderWolf50's own plugin, a rewrite of a Daily Routines module, not a fork: its `upstream` in `plugins.json` is `null` and its checkout has no `upstream` remote.
 - `ffxiv_bossmod` is a standalone repository, not a GitHub fork: `BossmodReborn` is itself a fork of `awgil/ffxiv_bossmod`, and an account holds one fork per fork network.
-- `SortaKinda`'s `KamiToolKit` submodule points at the fork `EnderWolf50/KamiToolKit`, branch `api13`, which carries the API 13 `ushort` fix; every other submodule points at its upstream.
+- `SortaKinda`'s `KamiToolKit` submodule points at the fork `EnderWolf50/KamiToolKit`, branch `api13`, which carries the API 13 `ushort` fix, and `InventoryTools`' `CriticalCommonLib` submodule points at the fork `EnderWolf50/CriticalCommonLib`, branch `api13`, which reads Taiwan retainer market listings from live inventory; every other submodule points at its upstream.
 - `Ices-Cosmic-Exploration` also has remote `cycleapple`, and `Dalamud-VFXEditor` has remote `tw` (`cycleapple/Dalamud-VFXEditor-API13`): Traditional Chinese forks to compare against before porting a fix yourself.
 
 ## Branches
@@ -35,6 +35,8 @@ The Traditional Chinese client runs game 7.3 on Dalamud API 13, behind the globa
 2. Commit and push each rebuilt plugin to `origin`.
 3. `python scripts/publish.py` creates or refreshes each release and rewrites `repo.json`, then checks every download link.
 4. Commit and push `repo.json` here.
+
+`external_plugins.json` lists plugins listed as another repository publishes them, neither forked nor built here: `publish.py` copies each one's entry unchanged from that repository's `repo.json`, download links included. `python scripts/publish.py --registry-only` rewrites `repo.json` without touching any release.
 
 A published `AssemblyVersion` is the upstream version with its last component times 100 plus the plugin's `twPatch` in `plugins.json` (upstream 4.0.4.8 at patch 1 publishes as 4.0.4.801). `build_plugins.py` writes it into the packaged manifest only: Dalamud compares and installs by the manifest and never reads the DLL's version, so the DLL and the plugin's own code keep the upstream version. Dalamud offers an update only when `AssemblyVersion` rises, so raise `twPatch` before republishing the same upstream version, and set it back to 1 on moving to a newer upstream release. Where upstream sets its version only in CI from a release tag, `buildProperties` passes the tag at or before the base as `Version`, `AssemblyVersion` and `FileVersion`; ffxiv_bossmod has no release tag at its base, so it stays at upstream's `0.0.0.0`. AutoLeve follows the same rule from its own source version, since it has no upstream.
 

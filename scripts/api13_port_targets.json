@@ -27,5 +27,8 @@
   {"internalName": "TextAdvance", "upstream": "NightmareXIV/TextAdvance", "reference": "cycleapple/TextAdvance", "referenceBranch": "api13-tw"},
   {"internalName": "YesAlready", "upstream": "PunishXIV/YesAlready", "reference": "cycleapple/YesAlready", "referenceBranch": "api13-tw"},
   {"internalName": "vfaux", "upstream": "awgil/vfaux", "reference": "cycleapple/vfaux", "referenceBranch": "api13-tw"},
-  {"internalName": "vnavmesh", "upstream": "awgil/ffxiv_navmesh", "reference": "cycleapple/ffxiv_navmesh", "referenceBranch": "api13-tw"}
+  {"internalName": "vnavmesh", "upstream": "awgil/ffxiv_navmesh", "reference": "cycleapple/ffxiv_navmesh", "referenceBranch": "api13-tw"},
+  {"internalName": "InventoryTools", "upstream": "Critical-Impact/InventoryTools", "reference": "cycleapple/InventoryTools", "referenceBranch": "api13-tw"},
+  {"internalName": "AllaganMarket", "upstream": "Critical-Impact/AllaganMarket", "reference": "cycleapple/AllaganMarket", "referenceBranch": "api13-tw"},
+  {"internalName": "AllaganItemSearch", "upstream": "Critical-Impact/AllaganItemSearch", "reference": "cycleapple/AllaganItemSearch", "referenceBranch": "api13-tw"}
 ]

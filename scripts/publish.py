@@ -1,13 +1,17 @@
 #!/usr/bin/env python
 """Publish each built plugin as a GitHub release on its fork, then write repo.json.
 
-Usage: python scripts/publish.py [--dry-run]
+Usage: python scripts/publish.py [--dry-run] [--registry-only]
 
 Reads plugins.json and .local/builds.json (from build_plugins.py). Each plugin whose build is OK
 gets release `api13-v<AssemblyVersion>` on its fork, targeting the commit its branch has on the
 fork, with the package as asset `latest.zip`; an existing release of that tag has the asset
 replaced. repo.json then lists every published plugin for Dalamud's custom plugin repositories,
 from the packaged manifest with RepoUrl and the download links pointing at the fork.
+
+external_plugins.json lists plugins taken as they are from another repository: each entry's
+InternalName is copied unchanged from the `repo` URL's repo.json, download links included, so it
+is neither forked nor built here. --registry-only skips the releases and only rewrites repo.json.
 """
 
 from __future__ import annotations
@@ -22,7 +26,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BUILDS = ROOT / ".local" / "builds.json"
 REGISTRY = ROOT / "repo.json"
+EXTERNAL = ROOT / "external_plugins.json"
 DRY_RUN = "--dry-run" in sys.argv
+REGISTRY_ONLY = "--registry-only" in sys.argv
 
 
 def sh(cmd: list[str], cwd: Path = ROOT, check: bool = True) -> subprocess.CompletedProcess:
@@ -82,6 +88,21 @@ def entry(plugin: dict, build: dict) -> dict:
     }
 
 
+def external_entries() -> list[dict]:
+    if not EXTERNAL.is_file():
+        return []
+    entries = []
+    for item in json.loads(EXTERNAL.read_text(encoding="utf-8")):
+        request = urllib.request.Request(item["repo"], headers={"User-Agent": "dalamud-registry-check"})
+        with urllib.request.urlopen(request, timeout=30) as response:
+            listing = json.loads(response.read().decode("utf-8-sig"))
+        match = [e for e in listing if e.get("InternalName") == item["internalName"]]
+        if len(match) != 1:
+            raise SystemExit(f"{item['repo']}: expected one {item['internalName']}, found {len(match)}")
+        entries.append(match[0])
+    return entries
+
+
 def reachable(url: str) -> bool:
     request = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "dalamud-registry-check"})
     try:
@@ -96,14 +117,20 @@ def main() -> int:
     builds = json.loads(BUILDS.read_text(encoding="utf-8"))
     ready = [(p, builds[p["folder"]]) for p in plugins if builds.get(p["folder"], {}).get("ok")]
     skipped = [p["folder"] for p in plugins if not builds.get(p["folder"], {}).get("ok")]
-    for plugin, build in ready:
-        release(plugin, build)
+    if not REGISTRY_ONLY:
+        for plugin, build in ready:
+            release(plugin, build)
     if DRY_RUN:
         return 0
-    entries = sorted((entry(p, b) for p, b in ready), key=lambda e: e.get("Name", e["InternalName"]).casefold())
+    built = [entry(p, b) for p, b in ready]
+    external = external_entries()
+    clashes = {e["InternalName"] for e in built} & {e["InternalName"] for e in external}
+    if clashes:
+        raise SystemExit(f"Listed both as built and external: {sorted(clashes)}")
+    entries = sorted(built + external, key=lambda e: e.get("Name", e["InternalName"]).casefold())
     REGISTRY.write_text(json.dumps(entries, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     broken = [e["InternalName"] for e in entries if not reachable(e["DownloadLinkInstall"])]
-    print(f"repo.json: {len(entries)} plugins; unreachable downloads: {broken or 'none'}; not built: {skipped or 'none'}")
+    print(f"repo.json: {len(entries)} plugins ({len(external)} external); unreachable downloads: {broken or 'none'}; not built: {skipped or 'none'}")
     return 1 if broken else 0
 
 
