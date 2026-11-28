@@ -36,7 +36,7 @@ The Traditional Chinese client runs game 7.3 on Dalamud API 13, behind the globa
 3. `python scripts/publish.py` creates or refreshes each release and rewrites `repo.json`, then checks every download link.
 4. Commit and push `repo.json` here.
 
-Dalamud offers an update only when `AssemblyVersion` rises, so raise a plugin's version before republishing it. AutoDuty, BossModReborn, ffxiv_bossmod and ffxiv_visland leave `Version` at `0.0.0.0` upstream; their version comes from `Version=` in `buildProperties` in `plugins.json`, which is the value to raise.
+A published `AssemblyVersion` is the upstream version with its last component times 100 plus the plugin's `twPatch` in `plugins.json` (upstream 4.0.4.8 at patch 1 publishes as 4.0.4.801). `build_plugins.py` writes it into the packaged manifest only: Dalamud compares and installs by the manifest and never reads the DLL's version, so the DLL and the plugin's own code keep the upstream version. Dalamud offers an update only when `AssemblyVersion` rises, so raise `twPatch` before republishing the same upstream version, and set it back to 1 on moving to a newer upstream release. Where upstream sets its version only in CI from a release tag, `buildProperties` passes the tag at or before the base as `Version`, `AssemblyVersion` and `FileVersion`; ffxiv_bossmod has no release tag at its base, so it stays at upstream's `0.0.0.0`. AutoLeve has no `twPatch`: its version is its own.
 
 ## Deploy
 

@@ -60,7 +60,9 @@ def release(plugin: dict, build: dict) -> None:
     if exists:
         sh(["gh", "release", "upload", tag, str(package), "--repo", repo, "--clobber"])
     else:
-        notes = (f"Taiwan client build of {build['manifest'].get('Name', plugin['internalName'])} {build['assemblyVersion']} "
+        upstream = build.get("upstreamVersion", build["assemblyVersion"])
+        origin = f" (upstream {upstream}, Taiwan patch {plugin['twPatch']})" if plugin.get("twPatch") is not None else ""
+        notes = (f"Taiwan client build of {build['manifest'].get('Name', plugin['internalName'])} {build['assemblyVersion']}{origin} "
                  f"for Dalamud API {build['dalamudApiLevel']}. See docs/TW_API13_CHANGES.md for the changes from upstream.\n\n"
                  f"latest.zip SHA-256: {build['sha256']}")
         sh(["gh", "release", "create", tag, str(package), "--repo", repo, "--target", pushed_commit(plugin),

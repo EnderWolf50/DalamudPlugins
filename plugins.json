@@ -5,7 +5,8 @@
     "internalName": "AdventurerInNeed",
     "fork": "EnderWolf50/AdventurerInNeed",
     "upstream": "Caraxi/AdventurerInNeed",
-    "deployFolder": "AdvanturerInNeed"
+    "deployFolder": "AdvanturerInNeed",
+    "twPatch": 1
   },
   {
     "folder": "ARealmRecorded",
@@ -13,7 +14,8 @@
     "internalName": "ARealmRecorded",
     "fork": "EnderWolf50/ARealmRecorded",
     "upstream": "UnknownX7/ARealmRecorded",
-    "deployFolder": "ARealmRecorded"
+    "deployFolder": "ARealmRecorded",
+    "twPatch": 1
   },
   {
     "folder": "AutoDuty",
@@ -23,8 +25,11 @@
     "upstream": "erdelf/AutoDuty",
     "deployFolder": "AutoDuty",
     "buildProperties": [
-      "Version=0.0.0.1"
-    ]
+      "Version=0.0.0.278",
+      "AssemblyVersion=0.0.0.278",
+      "FileVersion=0.0.0.278"
+    ],
+    "twPatch": 1
   },
   {
     "folder": "AutoHook",
@@ -32,7 +37,8 @@
     "internalName": "AutoHook",
     "fork": "EnderWolf50/AutoHook",
     "upstream": "PunishXIV/AutoHook",
-    "deployFolder": "AutoHook"
+    "deployFolder": "AutoHook",
+    "twPatch": 1
   },
   {
     "folder": "AutoLeve",
@@ -50,8 +56,11 @@
     "upstream": "FFXIV-CombatReborn/BossmodReborn",
     "deployFolder": "BossModReborn",
     "buildProperties": [
-      "Version=0.0.0.1"
-    ]
+      "Version=7.3.5.0",
+      "AssemblyVersion=7.3.5.0",
+      "FileVersion=7.3.5.0"
+    ],
+    "twPatch": 1
   },
   {
     "folder": "Dalamud-VFXEditor",
@@ -59,7 +68,8 @@
     "internalName": "VFXEditor",
     "fork": "EnderWolf50/Dalamud-VFXEditor",
     "upstream": "0ceal0t/Dalamud-VFXEditor",
-    "deployFolder": "VFXEditor"
+    "deployFolder": "VFXEditor",
+    "twPatch": 1
   },
   {
     "folder": "ffxiv_bossmod",
@@ -69,9 +79,9 @@
     "upstream": "awgil/ffxiv_bossmod",
     "deployFolder": "BossMod",
     "buildProperties": [
-      "TreatWarningsAsErrors=false",
-      "Version=0.0.0.1"
-    ]
+      "TreatWarningsAsErrors=false"
+    ],
+    "twPatch": 1
   },
   {
     "folder": "ffxiv_visland",
@@ -81,8 +91,11 @@
     "upstream": "awgil/ffxiv_visland",
     "deployFolder": "visland",
     "buildProperties": [
-      "Version=0.0.0.1"
-    ]
+      "Version=0.0.0.137",
+      "AssemblyVersion=0.0.0.137",
+      "FileVersion=0.0.0.137"
+    ],
+    "twPatch": 1
   },
   {
     "folder": "GatherBuddyReborn",
@@ -90,7 +103,8 @@
     "internalName": "GatherBuddyReborn",
     "fork": "EnderWolf50/GatherBuddyReborn",
     "upstream": "FFXIV-CombatReborn/GatherBuddyReborn",
-    "deployFolder": "GatherBuddyReborn"
+    "deployFolder": "GatherBuddyReborn",
+    "twPatch": 1
   },
   {
     "folder": "Honorific",
@@ -98,7 +112,8 @@
     "internalName": "Honorific",
     "fork": "EnderWolf50/Honorific",
     "upstream": "Caraxi/Honorific",
-    "deployFolder": "Honorific"
+    "deployFolder": "Honorific",
+    "twPatch": 1
   },
   {
     "folder": "Hunty",
@@ -106,7 +121,8 @@
     "internalName": "Hunty",
     "fork": "EnderWolf50/Hunty",
     "upstream": "Infiziert90/Hunty",
-    "deployFolder": "Hunty"
+    "deployFolder": "Hunty",
+    "twPatch": 1
   },
   {
     "folder": "Ices-Cosmic-Exploration",
@@ -114,7 +130,8 @@
     "internalName": "ICE",
     "fork": "EnderWolf50/Ices-Cosmic-Exploration",
     "upstream": "LeontopodiumNivale14/Ices-Cosmic-Exploration",
-    "deployFolder": "ICE"
+    "deployFolder": "ICE",
+    "twPatch": 1
   },
   {
     "folder": "JustBackup",
@@ -122,7 +139,8 @@
     "internalName": "JustBackup",
     "fork": "EnderWolf50/JustBackup",
     "upstream": "NightmareXIV/JustBackup",
-    "deployFolder": "JustBackup"
+    "deployFolder": "JustBackup",
+    "twPatch": 1
   },
   {
     "folder": "RotationSolverReborn",
@@ -130,7 +148,13 @@
     "internalName": "RotationSolver",
     "fork": "EnderWolf50/RotationSolverReborn",
     "upstream": "FFXIV-CombatReborn/RotationSolverReborn",
-    "deployFolder": "RotationSolver"
+    "deployFolder": "RotationSolver",
+    "buildProperties": [
+      "Version=7.3.8.29",
+      "AssemblyVersion=7.3.8.29",
+      "FileVersion=7.3.8.29"
+    ],
+    "twPatch": 1
   },
   {
     "folder": "SortaKinda",
@@ -138,7 +162,8 @@
     "internalName": "SortaKinda",
     "fork": "EnderWolf50/SortaKinda",
     "upstream": "MidoriKami/SortaKinda",
-    "deployFolder": "SortaKinda"
+    "deployFolder": "SortaKinda",
+    "twPatch": 1
   },
   {
     "folder": "TiltedPlugin",
@@ -146,7 +171,8 @@
     "internalName": "Tilted",
     "fork": "EnderWolf50/TiltedPlugin",
     "upstream": "meoiswa/TiltedPlugin",
-    "deployFolder": "Tilted"
+    "deployFolder": "Tilted",
+    "twPatch": 1
   },
   {
     "folder": "NoClippy",
@@ -154,7 +180,8 @@
     "internalName": "NoClippy",
     "fork": "EnderWolf50/NoClippy",
     "upstream": "UnknownX7/NoClippy",
-    "deployFolder": "NoClippy"
+    "deployFolder": "NoClippy",
+    "twPatch": 1
   },
   {
     "folder": "YesAlready",
@@ -167,7 +194,8 @@
       "Version=1.13.4.0",
       "AssemblyVersion=1.13.4.0",
       "FileVersion=1.13.4.0"
-    ]
+    ],
+    "twPatch": 1
   },
   {
     "folder": "Artisan",
@@ -175,7 +203,8 @@
     "internalName": "Artisan",
     "fork": "EnderWolf50/Artisan",
     "upstream": "PunishXIV/Artisan",
-    "deployFolder": "Artisan"
+    "deployFolder": "Artisan",
+    "twPatch": 1
   },
   {
     "folder": "Questionable",
@@ -183,7 +212,8 @@
     "internalName": "Questionable",
     "fork": "EnderWolf50/Questionable",
     "upstream": "PunishXIV/Questionable",
-    "deployFolder": "Questionable"
+    "deployFolder": "Questionable",
+    "twPatch": 1
   },
   {
     "folder": "AutoRetainer",
@@ -191,7 +221,8 @@
     "internalName": "AutoRetainer",
     "fork": "EnderWolf50/AutoRetainer",
     "upstream": "PunishXIV/AutoRetainer",
-    "deployFolder": "AutoRetainer"
+    "deployFolder": "AutoRetainer",
+    "twPatch": 1
   },
   {
     "folder": "NotificationMaster",
@@ -199,7 +230,8 @@
     "internalName": "NotificationMaster",
     "fork": "EnderWolf50/NotificationMaster",
     "upstream": "NightmareXIV/NotificationMaster",
-    "deployFolder": "NotificationMaster"
+    "deployFolder": "NotificationMaster",
+    "twPatch": 1
   },
   {
     "folder": "vfaux",
@@ -212,7 +244,8 @@
       "Version=0.0.0.10",
       "AssemblyVersion=0.0.0.10",
       "FileVersion=0.0.0.10"
-    ]
+    ],
+    "twPatch": 1
   },
   {
     "folder": "TextAdvance",
@@ -220,7 +253,8 @@
     "internalName": "TextAdvance",
     "fork": "EnderWolf50/TextAdvance",
     "upstream": "NightmareXIV/TextAdvance",
-    "deployFolder": "TextAdvance"
+    "deployFolder": "TextAdvance",
+    "twPatch": 1
   },
   {
     "folder": "ChilledLeves",
@@ -228,7 +262,8 @@
     "internalName": "ChilledLeves",
     "fork": "EnderWolf50/ChilledLeves",
     "upstream": "LeontopodiumNivale14/ChilledLeves",
-    "deployFolder": "ChilledLeves"
+    "deployFolder": "ChilledLeves",
+    "twPatch": 1
   },
   {
     "folder": "MultiHit",
@@ -236,7 +271,8 @@
     "internalName": "MultiHit",
     "fork": "EnderWolf50/MultiHit",
     "upstream": "Bluefissure/MultiHit",
-    "deployFolder": "MultiHit"
+    "deployFolder": "MultiHit",
+    "twPatch": 1
   },
   {
     "folder": "Lifestream",
@@ -245,7 +281,8 @@
     "fork": "EnderWolf50/Lifestream",
     "upstream": "NightmareXIV/Lifestream",
     "deployFolder": "Lifestream",
-    "lockedRestore": false
+    "lockedRestore": false,
+    "twPatch": 1
   },
   {
     "folder": "ffxiv-deathrecap",
@@ -253,7 +290,8 @@
     "internalName": "DeathRecap",
     "fork": "EnderWolf50/ffxiv-deathrecap",
     "upstream": "Kouzukii/ffxiv-deathrecap",
-    "deployFolder": "DeathRecap"
+    "deployFolder": "DeathRecap",
+    "twPatch": 1
   },
   {
     "folder": "Gearsetter",
@@ -261,7 +299,8 @@
     "internalName": "Gearsetter",
     "fork": "EnderWolf50/Gearsetter",
     "upstream": "VeraNala/Gearsetter",
-    "deployFolder": "Gearsetter"
+    "deployFolder": "Gearsetter",
+    "twPatch": 1
   },
   {
     "folder": "ffxiv-priceinsight",
@@ -269,7 +308,8 @@
     "internalName": "PriceInsight",
     "fork": "EnderWolf50/ffxiv-priceinsight",
     "upstream": "Kouzukii/ffxiv-priceinsight",
-    "deployFolder": "PriceInsight"
+    "deployFolder": "PriceInsight",
+    "twPatch": 1
   },
   {
     "folder": "Marketbuddy",
@@ -277,7 +317,8 @@
     "internalName": "Marketbuddy",
     "fork": "EnderWolf50/Marketbuddy",
     "upstream": "PunishXIV/Marketbuddy",
-    "deployFolder": "Marketbuddy"
+    "deployFolder": "Marketbuddy",
+    "twPatch": 1
   },
   {
     "folder": "Skippy",
@@ -285,7 +326,8 @@
     "internalName": "Skippy",
     "fork": "EnderWolf50/Skippy",
     "upstream": "BoxuChan/Skippy",
-    "deployFolder": "Skippy"
+    "deployFolder": "Skippy",
+    "twPatch": 1
   },
   {
     "folder": "EurekaTrackerAutoPopper",
@@ -293,7 +335,8 @@
     "internalName": "EurekaTrackerAutoPopper",
     "fork": "EnderWolf50/EurekaTrackerAutoPopper",
     "upstream": "Infiziert90/EurekaTrackerAutoPopper",
-    "deployFolder": "EurekaTrackerAutoPopper"
+    "deployFolder": "EurekaTrackerAutoPopper",
+    "twPatch": 1
   },
   {
     "folder": "Saucy",
@@ -301,7 +344,8 @@
     "internalName": "Saucy",
     "fork": "EnderWolf50/Saucy",
     "upstream": "PunishXIV/Saucy",
-    "deployFolder": "Saucy"
+    "deployFolder": "Saucy",
+    "twPatch": 1
   },
   {
     "folder": "MarketBoardPlugin",
@@ -309,7 +353,8 @@
     "internalName": "MarketBoardPlugin",
     "fork": "EnderWolf50/MarketBoardPlugin",
     "upstream": "fmauNeko/MarketBoardPlugin",
-    "deployFolder": "MarketBoardPlugin"
+    "deployFolder": "MarketBoardPlugin",
+    "twPatch": 1
   },
   {
     "folder": "MonsterDex",
@@ -322,7 +367,8 @@
       "Version=2.13.6.0",
       "AssemblyVersion=2.13.6.0",
       "FileVersion=2.13.6.0"
-    ]
+    ],
+    "twPatch": 1
   },
   {
     "folder": "NecroLens",
@@ -335,7 +381,8 @@
       "Version=1.0.8.10",
       "AssemblyVersion=1.0.8.10",
       "FileVersion=1.0.8.10"
-    ]
+    ],
+    "twPatch": 1
   },
   {
     "folder": "BOCCHI",
@@ -349,7 +396,8 @@
       "Version=1.0.1.0",
       "AssemblyVersion=1.0.1.0",
       "FileVersion=1.0.1.0"
-    ]
+    ],
+    "twPatch": 1
   },
   {
     "folder": "ffxiv_navmesh",
@@ -362,7 +410,8 @@
       "Version=1.1.2.1",
       "AssemblyVersion=1.1.2.1",
       "FileVersion=1.1.2.1"
-    ]
+    ],
+    "twPatch": 1
   },
   {
     "folder": "SimpleHeels",
@@ -370,7 +419,8 @@
     "internalName": "SimpleHeels",
     "fork": "EnderWolf50/SimpleHeels",
     "upstream": "Caraxi/SimpleHeels",
-    "deployFolder": "SimpleHeels"
+    "deployFolder": "SimpleHeels",
+    "twPatch": 1
   },
   {
     "folder": "SimpleTweaksPlugin",
@@ -378,7 +428,8 @@
     "internalName": "SimpleTweaksPlugin",
     "fork": "EnderWolf50/SimpleTweaksPlugin",
     "upstream": "Caraxi/SimpleTweaksPlugin",
-    "deployFolder": "SimpleTweaksPlugin"
+    "deployFolder": "SimpleTweaksPlugin",
+    "twPatch": 1
   },
   {
     "folder": "Brio",
@@ -392,7 +443,8 @@
       "Version=0.6.1.1",
       "AssemblyVersion=0.6.1.1",
       "FileVersion=0.6.1.1"
-    ]
+    ],
+    "twPatch": 1
   },
   {
     "folder": "Glamourer",
@@ -405,7 +457,8 @@
       "Version=1.5.1.5",
       "AssemblyVersion=1.5.1.5",
       "FileVersion=1.5.1.5"
-    ]
+    ],
+    "twPatch": 1
   },
   {
     "folder": "CustomizePlus",
@@ -418,7 +471,8 @@
       "Version=2.0.9.1",
       "AssemblyVersion=2.0.9.1",
       "FileVersion=2.0.9.1"
-    ]
+    ],
+    "twPatch": 1
   },
   {
     "folder": "Penumbra",
@@ -431,7 +485,8 @@
       "Version=1.5.1.8",
       "AssemblyVersion=1.5.1.8",
       "FileVersion=1.5.1.8"
-    ]
+    ],
+    "twPatch": 1
   },
   {
     "folder": "PocketRecorder",
@@ -439,6 +494,7 @@
     "internalName": "PocketRecorder",
     "fork": "EnderWolf50/PocketRecorder",
     "upstream": "kanyeishere/PocketRecorder",
-    "deployFolder": "PocketRecorder"
+    "deployFolder": "PocketRecorder",
+    "twPatch": 1
   }
 ]
