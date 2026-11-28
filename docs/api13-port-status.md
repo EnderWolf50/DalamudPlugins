@@ -12,36 +12,36 @@ Versions are the packaged `AssemblyVersion` and, after the slash, the version cy
 
 | InternalName | Folder | Taiwan changes on top of the base | Version |
 |---|---|---|---|
-| Artisan | Artisan | Expedience read as present or absent | 4.0.4.8 / 4.0.4.28 |
+| Artisan | Artisan | Expedience read as present or absent; Taiwan say-quest phrases; workshop part names with a full-width colon | 4.0.4.8 / 4.0.4.28 |
 | AutoRetainer | AutoRetainer | 6 Taiwan game-text matches | 4.5.4.13 / 4.5.1.30 |
-| BOCCHI | BOCCHI | Taiwan EXP chat pattern | 0.0.0.1 / 1.0.1.2 |
-| Brio | Brio | None | 0.0.0.1 / 0.5.2.3 |
+| BOCCHI | BOCCHI | Taiwan EXP chat pattern | 1.0.1.0 / 1.0.1.2 |
+| Brio | Brio | None | 0.6.1.1 / 0.5.2.3 |
 | ChilledLeves | ChilledLeves | None (base stepped back past a net10 ECommons bump) | 1.0.1.18 / 1.0.1.22 |
-| CustomizePlus | CustomizePlus | Penumbra.GameData on `api13-customizeplus` | 2.0.0.0 / 2.0.7.31 |
+| CustomizePlus | CustomizePlus | Penumbra.GameData on `api13-customizeplus` | 2.0.9.1 / 2.0.7.31 |
 | DeathRecap | ffxiv-deathrecap | None | 1.13.2.1 / 1.13.2.3 |
-| DeepDungeonDex | MonsterDex | None | 10.0.0.0 / 2.13.6.2 |
+| DeepDungeonDex | MonsterDex | None | 2.13.6.0 / 2.13.6.2 |
 | EurekaTrackerAutoPopper | EurekaTrackerAutoPopper | None | 1.5.9.5 / 1.5.9.5 |
 | Gearsetter | Gearsetter | LLib submodule URL moved to a GitHub mirror | 4.0 / 4.0.0.1 |
-| Glamourer | Glamourer | Penumbra.GameData on `api13` | 9.0.0.1 / 1.5.0.18 |
+| Glamourer | Glamourer | Penumbra.GameData on `api13` | 1.5.1.5 / 1.5.0.18 |
 | Lifestream | Lifestream | Taiwan worlds public, Bahamut row, no Oceania, 3 menu texts | 2.5.3.6 / 2.5.3.9 |
 | MarketBoardPlugin | MarketBoardPlugin | Taiwan worlds and region, Bahamut by world id | 1.11.0.0 / 1.11.0.0 |
 | Marketbuddy | Marketbuddy | None | 0.2.4.0 / 0.2.4.1 |
 | MultiHit | MultiHit | None | 0.0.4.0 / 0.0.4.1 |
-| NecroLens | NecroLens | Pomander lookup falls back to `Name` | 0.0.0.0 / 1.0.8.13 |
+| NecroLens | NecroLens | Pomander lookup falls back to `Name` | 1.0.8.10 / 1.0.8.13 |
 | NoClippy | NoClippy | None | 0.5.0.19 / 0.5.0.20 |
 | NotificationMaster | NotificationMaster | None | 2.1.1.11 / 2.1.1.13 |
-| Penumbra | Penumbra | Penumbra.GameData on `api13`, Taiwan shader fix, trusted registry, packager on | 9.0.0.1 / 1.5.1.26 |
+| Penumbra | Penumbra | Penumbra.GameData on `api13`, Taiwan shader fix, trusted registry, packager on | 1.5.1.8 / 1.5.1.26 |
 | PocketRecorder | PocketRecorder | Backport from API 15: .NET 9 and API 13 project, OmenTools removed (4 of its signatures miss on the Taiwan client) with its uses replaced by Dalamud and ClientStructs services. Rebuilding on a clean machine first needs `scripts/Prepare-NativeRecorderDeps.ps1` and the native MSBuild step in that doc | 1.0.5.25 / 1.0.5.23 |
-| PriceInsight | ffxiv-priceinsight | None (items Universalis excludes show no price) | 2.11.3.0 / 2.11.3.5 |
+| PriceInsight | ffxiv-priceinsight | Universalis overview fallback for items the aggregated endpoint drops (consolidated dyes), 繁中服 region label | 2.11.3.0 / 2.11.3.5 |
 | Questionable | Questionable | None | 13.68.129.2 / 13.68.129.8 |
 | Saucy | Saucy | Taiwan Out on a Limb payout pattern | 1.4.2.7 / 1.4.2.9 |
 | SimpleHeels | SimpleHeels | Taiwan worlds in the world pickers | 0.11.0.19 / 0.10.7.5 |
 | SimpleTweaksPlugin | SimpleTweaksPlugin | 2 Taiwan chat patterns | 1.10.12.6 / 1.10.11.2 |
 | Skippy | Skippy | Build references `DalamudLibPath` | 1.2.2.6 / 1.2.2.9 |
 | TextAdvance | TextAdvance | None | 3.2.4.7 / 3.2.4.8 |
-| vfaux | vfaux | None | 0.0.0.0 / 0.0.0.11 |
-| vnavmesh | ffxiv_navmesh | None | 0.0.0.0 / 1.1.2.5 |
-| YesAlready | YesAlready | Taiwan collect and party-join dialogs | 0.0.0.0 / 0.0.0.1 |
+| vfaux | vfaux | None | 0.0.0.10 / 0.0.0.11 |
+| vnavmesh | ffxiv_navmesh | None | 1.1.2.1 / 1.1.2.5 |
+| YesAlready | YesAlready | Taiwan collect and party-join dialogs | 1.13.4.0 / 0.0.0.1 |
 
 ## Shared Penumbra.GameData fork
 
@@ -49,10 +49,10 @@ EnderWolf50/Penumbra.GameData carries two Taiwan-only commits: player and retain
 
 ## Open decisions
 
-1. Publishing versions. Several packages carry upstream placeholders (0.0.0.0, 0.0.0.1, 2.0.0.0) because upstream sets the version in CI, and most are below cycleapple's. Either set `Version=` in `buildProperties` to each upstream tag and reinstall from this registry, or raise every version above cycleapple's.
+1. Publishing versions: settled. Every package carries its upstream release version. Where upstream sets it only in CI (Brio, BOCCHI, Customize+, DeepDungeonDex, Glamourer, NecroLens, Penumbra, vfaux, vnavmesh, YesAlready), `plugins.json` passes the release tag at or before the base as `Version`, `AssemblyVersion` and `FileVersion`. Many stay below cycleapple's numbers, so installing from this registry means removing the cycleapple build first. Dalamud reads `AssemblyVersion` as a `System.Version`, so a suffix such as `-patch.1` cannot go there.
 2. Optional reference changes left out as not Taiwan-specific: Artisan hotbar null guard (`a5ba2e7`), NotificationMaster HTTP test button and basic auth, TextAdvance Taiwan coffer names, ChilledLeves vnavmesh readiness guard, PriceInsight fallback statistics, Brio cutscene-parent detach (`6d4e3bd`).
 3. vnavmesh Sinus Ardorum: cycleapple's `fe561b7` gates the custom Cosmoliner links on construction phase 9 and widens the vertical tolerance for the Taiwan layout; upstream throws when a link endpoint has no nearby polygon. Test navigation there first; port `fe561b7` if the mesh fails.
-4. Skippy's build-reference change and Penumbra's trusted-registry and packager commits: keep or drop.
+4. Settled, kept: Skippy's build-reference change and Penumbra's trusted-registry and packager commits. Also settled: SimpleTweaksPlugin's one missing signature (the Addon Debug window's addon-text logging toggle, `Debugging/AddonDebug.cs`) stays unfixed.
 
 ## In-game checks
 
