@@ -162,7 +162,12 @@
     "internalName": "YesAlready",
     "fork": "EnderWolf50/YesAlready",
     "upstream": "PunishXIV/YesAlready",
-    "deployFolder": "YesAlready"
+    "deployFolder": "YesAlready",
+    "buildProperties": [
+      "Version=1.13.4.0",
+      "AssemblyVersion=1.13.4.0",
+      "FileVersion=1.13.4.0"
+    ]
   },
   {
     "folder": "Artisan",
@@ -202,7 +207,12 @@
     "internalName": "vfaux",
     "fork": "EnderWolf50/vfaux",
     "upstream": "awgil/vfaux",
-    "deployFolder": "vfaux"
+    "deployFolder": "vfaux",
+    "buildProperties": [
+      "Version=0.0.0.10",
+      "AssemblyVersion=0.0.0.10",
+      "FileVersion=0.0.0.10"
+    ]
   },
   {
     "folder": "TextAdvance",
@@ -307,7 +317,12 @@
     "internalName": "DeepDungeonDex",
     "fork": "EnderWolf50/MonsterDex",
     "upstream": "wolfcomp/MonsterDex",
-    "deployFolder": "DeepDungeonDex"
+    "deployFolder": "DeepDungeonDex",
+    "buildProperties": [
+      "Version=2.13.6.0",
+      "AssemblyVersion=2.13.6.0",
+      "FileVersion=2.13.6.0"
+    ]
   },
   {
     "folder": "NecroLens",
@@ -315,7 +330,12 @@
     "internalName": "NecroLens",
     "fork": "EnderWolf50/NecroLens",
     "upstream": "Jukkales/NecroLens",
-    "deployFolder": "NecroLens"
+    "deployFolder": "NecroLens",
+    "buildProperties": [
+      "Version=1.0.8.10",
+      "AssemblyVersion=1.0.8.10",
+      "FileVersion=1.0.8.10"
+    ]
   },
   {
     "folder": "BOCCHI",
@@ -325,7 +345,10 @@
     "upstream": "OhKannaDuh/BOCCHI",
     "deployFolder": "BOCCHI",
     "buildProperties": [
-      "RestoreEnablePackagePruning=true"
+      "RestoreEnablePackagePruning=true",
+      "Version=1.0.1.0",
+      "AssemblyVersion=1.0.1.0",
+      "FileVersion=1.0.1.0"
     ]
   },
   {
@@ -334,7 +357,12 @@
     "internalName": "vnavmesh",
     "fork": "EnderWolf50/ffxiv_navmesh",
     "upstream": "awgil/ffxiv_navmesh",
-    "deployFolder": "vnavmesh"
+    "deployFolder": "vnavmesh",
+    "buildProperties": [
+      "Version=1.1.2.1",
+      "AssemblyVersion=1.1.2.1",
+      "FileVersion=1.1.2.1"
+    ]
   },
   {
     "folder": "SimpleHeels",
@@ -360,7 +388,10 @@
     "upstream": "Etheirys/Brio",
     "deployFolder": "Brio",
     "buildProperties": [
-      "PackagerTargetFile=__none__"
+      "PackagerTargetFile=__none__",
+      "Version=0.6.1.1",
+      "AssemblyVersion=0.6.1.1",
+      "FileVersion=0.6.1.1"
     ]
   },
   {
@@ -369,7 +400,12 @@
     "internalName": "Glamourer",
     "fork": "EnderWolf50/Glamourer",
     "upstream": "Ottermandias/Glamourer",
-    "deployFolder": "Glamourer"
+    "deployFolder": "Glamourer",
+    "buildProperties": [
+      "Version=1.5.1.5",
+      "AssemblyVersion=1.5.1.5",
+      "FileVersion=1.5.1.5"
+    ]
   },
   {
     "folder": "CustomizePlus",
@@ -377,7 +413,12 @@
     "internalName": "CustomizePlus",
     "fork": "EnderWolf50/CustomizePlus",
     "upstream": "Aether-Tools/CustomizePlus",
-    "deployFolder": "CustomizePlus"
+    "deployFolder": "CustomizePlus",
+    "buildProperties": [
+      "Version=2.0.9.1",
+      "AssemblyVersion=2.0.9.1",
+      "FileVersion=2.0.9.1"
+    ]
   },
   {
     "folder": "Penumbra",
@@ -385,7 +426,12 @@
     "internalName": "Penumbra",
     "fork": "EnderWolf50/Penumbra",
     "upstream": "xivdev/Penumbra",
-    "deployFolder": "Penumbra"
+    "deployFolder": "Penumbra",
+    "buildProperties": [
+      "Version=1.5.1.8",
+      "AssemblyVersion=1.5.1.8",
+      "FileVersion=1.5.1.8"
+    ]
   },
   {
     "folder": "PocketRecorder",
