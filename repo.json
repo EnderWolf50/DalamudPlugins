@@ -129,7 +129,7 @@
     "Author": "EnderWolf50",
     "Name": "AutoLeve",
     "InternalName": "AutoLeve",
-    "AssemblyVersion": "0.1.3.0",
+    "AssemblyVersion": "0.1.3.1",
     "Description": "選定理符發行人、委託人與理符任務後，自動重複「接取 → 交貨 → 完成」直到受理限額用完或交貨道具不足。成品需自行準備。\nPick a levemete, a client and a leve, then repeat accept -> hand over -> complete until allowances or items run out. Crafting the items is up to you.\n\nBased on the AutoLeveQuests module of Daily Routines (AtmoOmen, AGPL-3.0).",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/EnderWolf50/AutoLeve",
@@ -146,9 +146,9 @@
     "Punchline": "自動批次完成生產理符 / Batch-complete tradecraft leves",
     "Changelog": "",
     "AcceptsFeedback": true,
-    "DownloadLinkInstall": "https://github.com/EnderWolf50/AutoLeve/releases/download/api13-v0.1.3.0/latest.zip",
-    "DownloadLinkUpdate": "https://github.com/EnderWolf50/AutoLeve/releases/download/api13-v0.1.3.0/latest.zip",
-    "DownloadLinkTesting": "https://github.com/EnderWolf50/AutoLeve/releases/download/api13-v0.1.3.0/latest.zip",
+    "DownloadLinkInstall": "https://github.com/EnderWolf50/AutoLeve/releases/download/api13-v0.1.3.1/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/EnderWolf50/AutoLeve/releases/download/api13-v0.1.3.1/latest.zip",
+    "DownloadLinkTesting": "https://github.com/EnderWolf50/AutoLeve/releases/download/api13-v0.1.3.1/latest.zip",
     "LastUpdate": 1795881600
   },
   {
@@ -664,35 +664,6 @@
     "DownloadLinkInstall": "https://github.com/EnderWolf50/Marketbuddy/releases/download/api13-v0.2.4.1/latest.zip",
     "DownloadLinkUpdate": "https://github.com/EnderWolf50/Marketbuddy/releases/download/api13-v0.2.4.1/latest.zip",
     "DownloadLinkTesting": "https://github.com/EnderWolf50/Marketbuddy/releases/download/api13-v0.2.4.1/latest.zip",
-    "LastUpdate": 1795881600
-  },
-  {
-    "Author": "WildWolf",
-    "Name": "MonsterDex",
-    "InternalName": "DeepDungeonDex",
-    "AssemblyVersion": "2.13.6.1",
-    "Description": "A live bestiary.\nShows target mob aggro type, a subjective threat level, status vulnerabilities, and a general overview of notable mechanics.\nThreat level is meant to be taken with a grain of salt, is aimed towards solo players, and assumes a general familiarity with deep dungeon mechanics and the class being played.\nInformation is accurate to the best of my knowledge based on crowdsourced information, but I could use your help! Please open an issue on the GitHub if you'd like to correct inaccurate or untested data.\nOriginally DeepDungeonDex",
-    "ApplicableVersion": "any",
-    "RepoUrl": "https://github.com/EnderWolf50/MonsterDex",
-    "Tags": [
-      "deep dungeon",
-      "achievements",
-      "battle",
-      "combat",
-      "monsters",
-      "enemies"
-    ],
-    "DalamudApiLevel": 13,
-    "LoadRequiredState": 0,
-    "LoadSync": false,
-    "CanUnloadAsync": false,
-    "LoadPriority": 0,
-    "Punchline": "Live monster data.",
-    "Changelog": "",
-    "AcceptsFeedback": false,
-    "DownloadLinkInstall": "https://github.com/EnderWolf50/MonsterDex/releases/download/api13-v2.13.6.1/latest.zip",
-    "DownloadLinkUpdate": "https://github.com/EnderWolf50/MonsterDex/releases/download/api13-v2.13.6.1/latest.zip",
-    "DownloadLinkTesting": "https://github.com/EnderWolf50/MonsterDex/releases/download/api13-v2.13.6.1/latest.zip",
     "LastUpdate": 1795881600
   },
   {

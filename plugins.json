@@ -46,7 +46,8 @@
     "internalName": "AutoLeve",
     "fork": "EnderWolf50/AutoLeve",
     "upstream": null,
-    "deployFolder": "AutoLeve"
+    "deployFolder": "AutoLeve",
+    "twPatch": 1
   },
   {
     "folder": "BossModReborn",
@@ -354,20 +355,6 @@
     "fork": "EnderWolf50/MarketBoardPlugin",
     "upstream": "fmauNeko/MarketBoardPlugin",
     "deployFolder": "MarketBoardPlugin",
-    "twPatch": 1
-  },
-  {
-    "folder": "MonsterDex",
-    "project": "DeepDungeonDex/DeepDungeonDex.csproj",
-    "internalName": "DeepDungeonDex",
-    "fork": "EnderWolf50/MonsterDex",
-    "upstream": "wolfcomp/MonsterDex",
-    "deployFolder": "DeepDungeonDex",
-    "buildProperties": [
-      "Version=2.13.6.0",
-      "AssemblyVersion=2.13.6.0",
-      "FileVersion=2.13.6.0"
-    ],
     "twPatch": 1
   },
   {
