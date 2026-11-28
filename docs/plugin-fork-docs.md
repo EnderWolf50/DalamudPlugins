@@ -23,7 +23,7 @@ These sections, in this order. A section with nothing to say reads `None.` or `N
 1. `# <Plugin> Taiwan API 13 maintenance`
 2. `## Lineage`: the upstream repository; the base revision as a full SHA plus its tag or commit date; the evidence for where the base sits on API 13 (usually the next upstream commit moving `Dalamud.NET.Sdk`, `DalamudApiLevel` or `DalamudPackager`, since some projects switch API through the packager alone); any other remote compared against.
 3. `## Changes`: one bullet per change from the base, ``- `path`: what changed and why``, covering committed and uncommitted work alike. A plugin with none reads `None. The branch is the upstream base unchanged.`
-4. `## Build and package`: the build command and the package facts last verified (`DalamudApiLevel`, `AssemblyVersion`, date).
+4. `## Build and package`: the build command and the package facts last verified (`DalamudApiLevel`, the DLL's upstream `AssemblyVersion` and the published one that `scripts/build_plugins.py` stamps into the manifest, date).
 5. `## Runtime verification`: what was confirmed in game and when, then what is still pending.
 6. `## Rebase policy`: how to take a newer upstream revision without leaving API 13.
 

@@ -43,7 +43,7 @@ Leave the home repo's `plugins.json`, `repo.json` and releases to the coordinato
 
 - Base: full SHA, tag or date, the transition commit, and every step back with its evidence.
 - Ported fixes: file and reason for each. Skipped reference changes: counts per bucket, naming each feature or behaviour change.
-- Build: project path, packaged `DalamudApiLevel` and `AssemblyVersion`, `latest.zip` path and SHA-256, and the `AssemblyVersion` the reference fork ships (from its project or manifest at its branch tip). Do not change the version yourself.
+- Build: project path, packaged `DalamudApiLevel` and `AssemblyVersion`, `latest.zip` path and SHA-256, and the `AssemblyVersion` the reference fork ships (from its project or manifest at its branch tip). Do not change the version yourself: the source keeps upstream's version, and `scripts/build_plugins.py` stamps the published one into the packaged manifest from the plugin's `twPatch` (`AGENTS.md`, Registry). Record both, the DLL's and the published.
 - Signature scan: totals, and each missing pattern with its usage and whether it is mandatory.
 - The `plugins.json` fields: `folder`, `project`, `internalName`, `fork`, `upstream`, `deployFolder` (default the InternalName), and `buildProperties` if the build needed any.
 - Pending in-game checks, and any decision only the user can make.
