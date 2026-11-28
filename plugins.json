@@ -386,5 +386,13 @@
     "fork": "EnderWolf50/Penumbra",
     "upstream": "xivdev/Penumbra",
     "deployFolder": "Penumbra"
+  },
+  {
+    "folder": "PocketRecorder",
+    "project": "PocketRecorder.csproj",
+    "internalName": "PocketRecorder",
+    "fork": "EnderWolf50/PocketRecorder",
+    "upstream": "kanyeishere/PocketRecorder",
+    "deployFolder": "PocketRecorder"
   }
 ]

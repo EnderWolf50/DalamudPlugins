@@ -2,7 +2,7 @@
 
 The plugins installed from cycleapple's DalamudPlugins-TW and DalamudPlugins-TW-API13-Extended repositories, moved onto EnderWolf50 forks of their original upstreams. Each fork's `api13` branch (its default branch) is the last upstream Dalamud API 13 revision plus only what the Taiwan client needs, recorded in that plugin's `docs/TW_API13_CHANGES.md`. The procedure is `docs/api13-port-procedure.md`; targets are `scripts/api13_port_targets.json`.
 
-Excluded by the user: Craftimizer, FPSPlugin, Fungah, Hyperborea, ICECandidate, MissFisher, PingPlugin, Umbra, WrathCombo, ExplorersIcebox, TriadBuddy, VFXEditor, WaymarkPresetPlugin, XivTreasureParty, MiniCactpotSolver. Not ported: PocketRecorder, whose upstream never had an API 13 revision (its first commit already targets net10).
+Excluded by the user: Craftimizer, FPSPlugin, Fungah, Hyperborea, ICECandidate, MissFisher, PingPlugin, Umbra, WrathCombo, ExplorersIcebox, TriadBuddy, VFXEditor, WaymarkPresetPlugin, XivTreasureParty, MiniCactpotSolver. PocketRecorder's upstream never had an API 13 revision (its first manifest already declares API 15), so its `api13` branch is a backport of upstream `v1.0.5.25` rather than a historical pin; see its `docs/TW_API13_CHANGES.md`.
 
 No plugin has been verified in game yet. Every one builds through `scripts/build_plugins.py` and packages as `DalamudApiLevel` 13 (2026-11-27).
 
@@ -31,6 +31,7 @@ Versions are the packaged `AssemblyVersion` and, after the slash, the version cy
 | NoClippy | NoClippy | None | 0.5.0.19 / 0.5.0.20 |
 | NotificationMaster | NotificationMaster | None | 2.1.1.11 / 2.1.1.13 |
 | Penumbra | Penumbra | Penumbra.GameData on `api13`, Taiwan shader fix, trusted registry, packager on | 9.0.0.1 / 1.5.1.26 |
+| PocketRecorder | PocketRecorder | Backport from API 15: .NET 9 and API 13 project, OmenTools removed (4 of its signatures miss on the Taiwan client) with its uses replaced by Dalamud and ClientStructs services. Rebuilding on a clean machine first needs `scripts/Prepare-NativeRecorderDeps.ps1` and the native MSBuild step in that doc | 1.0.5.25 / 1.0.5.23 |
 | PriceInsight | ffxiv-priceinsight | None (items Universalis excludes show no price) | 2.11.3.0 / 2.11.3.5 |
 | Questionable | Questionable | None | 13.68.129.2 / 13.68.129.8 |
 | Saucy | Saucy | Taiwan Out on a Limb payout pattern | 1.4.2.7 / 1.4.2.9 |
@@ -49,10 +50,9 @@ EnderWolf50/Penumbra.GameData carries two Taiwan-only commits: player and retain
 ## Open decisions
 
 1. Publishing versions. Several packages carry upstream placeholders (0.0.0.0, 0.0.0.1, 2.0.0.0) because upstream sets the version in CI, and most are below cycleapple's. Either set `Version=` in `buildProperties` to each upstream tag and reinstall from this registry, or raise every version above cycleapple's.
-2. PocketRecorder: exclude, base a fork on cycleapple's port, or backport upstream.
-3. Optional reference changes left out as not Taiwan-specific: Artisan hotbar null guard (`a5ba2e7`), NotificationMaster HTTP test button and basic auth, TextAdvance Taiwan coffer names, ChilledLeves vnavmesh readiness guard, PriceInsight fallback statistics, Brio cutscene-parent detach (`6d4e3bd`).
-4. vnavmesh Sinus Ardorum: cycleapple's `fe561b7` gates the custom Cosmoliner links on construction phase 9 and widens the vertical tolerance for the Taiwan layout; upstream throws when a link endpoint has no nearby polygon. Test navigation there first; port `fe561b7` if the mesh fails.
-5. Skippy's build-reference change and Penumbra's trusted-registry and packager commits: keep or drop.
+2. Optional reference changes left out as not Taiwan-specific: Artisan hotbar null guard (`a5ba2e7`), NotificationMaster HTTP test button and basic auth, TextAdvance Taiwan coffer names, ChilledLeves vnavmesh readiness guard, PriceInsight fallback statistics, Brio cutscene-parent detach (`6d4e3bd`).
+3. vnavmesh Sinus Ardorum: cycleapple's `fe561b7` gates the custom Cosmoliner links on construction phase 9 and widens the vertical tolerance for the Taiwan layout; upstream throws when a link endpoint has no nearby polygon. Test navigation there first; port `fe561b7` if the mesh fails.
+4. Skippy's build-reference change and Penumbra's trusted-registry and packager commits: keep or drop.
 
 ## In-game checks
 
