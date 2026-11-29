@@ -42,4 +42,4 @@ A published `AssemblyVersion` is the upstream version with its last component ti
 
 ## Deploy
 
-Builds deploy to `<deployRoot>\<deploy folder>` through `dalamud-plugin-build`; the deploy folder is each plugin's `deployFolder` in `plugins.json`. In the deploy root, `.api12\` holds archived API 12 builds and `Loporrit\` is LoporritSync's file cache; neither is a deploy target. LoporritSync is listed in `repo.json` as an external plugin from the official Traditional Chinese listing, `https://raw.githubusercontent.com/loporrit/LoporritSync/master/repo_TC.json`, not built from a checkout here.
+Builds deploy to `<deployRoot>\<deploy folder>` through `dalamud-plugin-build`; the deploy folder is each plugin's `deployFolder` in `plugins.json`. In the deploy root, `.api12\` holds archived API 12 builds and `Loporrit\` is LoporritSync's file cache; neither is a deploy target. LoporritSync itself installs from the official Traditional Chinese listing, `https://raw.githubusercontent.com/loporrit/LoporritSync/master/repo_TC.json`, not from a checkout here.
