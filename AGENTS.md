@@ -21,11 +21,12 @@ Each plugin folder is a clone of its fork under EnderWolf50, remote `origin`, wi
 - `AutoLeve` is EnderWolf50's own plugin, a rewrite of a Daily Routines module, not a fork: its `upstream` in `plugins.json` is `null` and its checkout has no `upstream` remote.
 - `ffxiv_bossmod` is a standalone repository, not a GitHub fork: `BossmodReborn` is itself a fork of `awgil/ffxiv_bossmod`, and an account holds one fork per fork network.
 - `SortaKinda`'s `KamiToolKit` submodule points at the fork `EnderWolf50/KamiToolKit`, branch `api13`, which carries the API 13 `ushort` fix, and `InventoryTools`' `CriticalCommonLib` submodule points at the fork `EnderWolf50/CriticalCommonLib`, branch `api13`, which reads Taiwan retainer market listings from live inventory; every other submodule points at its upstream.
+- `Ices-Cosmic-Exploration` publishes ICE 0.0.73.39 from `api13`; its branch `api13-latest`, the ICE 1.0.0.7 backport, is kept but not published, because its built-in fishing presets use AutoHook formats AutoHook's `api13` cannot import.
 - `Ices-Cosmic-Exploration` also has remote `cycleapple`, and `Dalamud-VFXEditor` has remote `tw` (`cycleapple/Dalamud-VFXEditor-API13`): Traditional Chinese forks to compare against before porting a fix yourself.
 
 ## Branches
 
-The Traditional Chinese client runs game 7.3 on Dalamud API 13, behind the global client, so each plugin is on an `api13` branch (`api13-latest` in `Ices-Cosmic-Exploration`), the fork's default branch, tracking `origin`. Where it starts on upstream and why (usually the last API 13 revision, sometimes an earlier pin or a backport) is in the plugin's own `docs/TW_API13_CHANGES.md`. Commit and push to `origin` so no work exists only on this machine; `git log --oneline HEAD --not --remotes` lists anything unpushed. Upstream's default branch targets a newer API, so take updates from upstream revisions still on API 13 (`dalamud-plugin-build`, step 3).
+The Traditional Chinese client runs game 7.3 on Dalamud API 13, behind the global client, so each plugin is on an `api13` branch, the fork's default branch, tracking `origin`. Where it starts on upstream and why (usually the last API 13 revision, sometimes an earlier pin or a backport) is in the plugin's own `docs/TW_API13_CHANGES.md`. Commit and push to `origin` so no work exists only on this machine; `git log --oneline HEAD --not --remotes` lists anything unpushed. Upstream's default branch targets a newer API, so take updates from upstream revisions still on API 13 (`dalamud-plugin-build`, step 3).
 
 ## Registry
 

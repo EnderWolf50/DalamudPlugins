@@ -1,5 +1,7 @@
 # 修正 ICE 與 Artisan、AutoHook 的 IPC 落差（API 13）
 
+> 2026-11-30 起，registry 改從 `api13` 分支發布 ICE 0.0.73.39，`api13-latest` 不再發布。這份計畫只在要恢復 1.0.0.7 回移植版時才適用，而且還缺 `AH6_` 預設格式的支援（AutoHook `api13` 讀不了）。
+
 目標：讓 `api13-latest` 分支的 ICE 1.0.0.7 在台服 7.3 上正確驅動你安裝的 Artisan 和 AutoHook。
 目前 ICE 會載入、會跑任務，但有三組 IPC 呼叫靜默失敗。ICE 用 `SafeWrapper.AnyException` 包住這些呼叫，所以不會報錯，只會沒有效果。
 
