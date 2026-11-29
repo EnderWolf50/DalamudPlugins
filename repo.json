@@ -421,6 +421,28 @@
     "LastUpdate": 1795881600
   },
   {
+    "Name": "Daily Routines (API 13)",
+    "InternalName": "DailyRoutines",
+    "AssemblyVersion": "1.9.3.3",
+    "Author": "AtmoOmen",
+    "Punchline": "帮忙解决一些日常重复性劳动",
+    "Description": "海量自动化/易用性游戏系统优化模块合集，帮你从一些无意义的重复性工作中解放出来。",
+    "ApplicableVersion": "any",
+    "LoadPriority": 10000,
+    "Tags": [
+      "Daily",
+      "Auto",
+      "日常",
+      "自动"
+    ],
+    "DalamudApiLevel": 13,
+    "AcceptsFeedback": true,
+    "RepoUrl": "https://github.com/Dalamud-DailyRoutines/DailyRoutines",
+    "IconUrl": "https://raw.githubusercontent.com/Dalamud-DailyRoutines/DailyRoutines/main/Resources/icon.png",
+    "DownloadLinkInstall": "https://github.com/AtmoOmen/DalamudPlugins/releases/download/DR-1.9.3.3/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/AtmoOmen/DalamudPlugins/releases/download/DR-1.9.3.3/latest.zip"
+  },
+  {
     "Author": "Kouzukii",
     "Name": "Death Recap",
     "InternalName": "DeathRecap",
@@ -702,6 +724,30 @@
     "DownloadLinkUpdate": "https://github.com/EnderWolf50/Lifestream/releases/download/api13-v2.5.3.601/latest.zip",
     "DownloadLinkTesting": "https://github.com/EnderWolf50/Lifestream/releases/download/api13-v2.5.3.601/latest.zip",
     "LastUpdate": 1795881600
+  },
+  {
+    "Author": "Huggingway",
+    "Name": "Loporrit Sync",
+    "InternalName": "LoporritSync",
+    "AssemblyVersion": "1.13.0.0",
+    "TestingAssemblyVersion": "1.13.0.0",
+    "Description": "This plugin will synchronize your Penumbra mods and current Glamourer state with other paired clients automatically.",
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://github.com/loporrit/MareClient",
+    "Tags": [
+      "customization"
+    ],
+    "DalamudApiLevel": 13,
+    "TestingDalamudApiLevel": 13,
+    "LoadPriority": 0,
+    "IconUrl": "https://plugin.lop-sync.com/images/icon.png",
+    "Punchline": "Social modding for everyone!",
+    "IsHide": false,
+    "IsTestingExclusive": false,
+    "CanUnloadAsync": true,
+    "DownloadLinkInstall": "https://plugin.lop-sync.com/download/LoporritSync-v1.13.0.0.zip",
+    "DownloadLinkTesting": "https://plugin.lop-sync.com/download/LoporritSync-v1.13.0.0.zip",
+    "DownloadLinkUpdate": "https://plugin.lop-sync.com/download/LoporritSync-v1.13.0.0.zip"
   },
   {
     "Author": "fmauNeko",

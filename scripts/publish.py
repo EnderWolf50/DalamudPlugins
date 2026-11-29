@@ -11,7 +11,8 @@ from the packaged manifest with RepoUrl and the download links pointing at the f
 
 external_plugins.json lists plugins taken as they are from another repository: each entry's
 InternalName is copied unchanged from the `repo` URL's repo.json, download links included, so it
-is neither forked nor built here. --registry-only skips the releases and only rewrites repo.json.
+is neither forked nor built here. Only the API 13 entry counts, since one listing can carry the
+same InternalName once per API level. --registry-only skips the releases and only rewrites repo.json.
 """
 
 from __future__ import annotations
@@ -29,6 +30,7 @@ REGISTRY = ROOT / "repo.json"
 EXTERNAL = ROOT / "external_plugins.json"
 DRY_RUN = "--dry-run" in sys.argv
 REGISTRY_ONLY = "--registry-only" in sys.argv
+API_LEVEL = 13
 
 
 def sh(cmd: list[str], cwd: Path = ROOT, check: bool = True) -> subprocess.CompletedProcess:
@@ -96,9 +98,9 @@ def external_entries() -> list[dict]:
         request = urllib.request.Request(item["repo"], headers={"User-Agent": "dalamud-registry-check"})
         with urllib.request.urlopen(request, timeout=30) as response:
             listing = json.loads(response.read().decode("utf-8-sig"))
-        match = [e for e in listing if e.get("InternalName") == item["internalName"]]
+        match = [e for e in listing if e.get("InternalName") == item["internalName"] and e.get("DalamudApiLevel") == API_LEVEL]
         if len(match) != 1:
-            raise SystemExit(f"{item['repo']}: expected one {item['internalName']}, found {len(match)}")
+            raise SystemExit(f"{item['repo']}: expected one API {API_LEVEL} {item['internalName']}, found {len(match)}")
         entries.append(match[0])
     return entries
 
