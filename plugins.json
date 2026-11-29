@@ -273,7 +273,7 @@
     "fork": "EnderWolf50/MultiHit",
     "upstream": "Bluefissure/MultiHit",
     "deployFolder": "MultiHit",
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "Lifestream",
@@ -301,7 +301,7 @@
     "fork": "EnderWolf50/Gearsetter",
     "upstream": "VeraNala/Gearsetter",
     "deployFolder": "Gearsetter",
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "ffxiv-priceinsight",
@@ -310,7 +310,7 @@
     "fork": "EnderWolf50/ffxiv-priceinsight",
     "upstream": "Kouzukii/ffxiv-priceinsight",
     "deployFolder": "PriceInsight",
-    "twPatch": 1
+    "twPatch": 6
   },
   {
     "folder": "Marketbuddy",
@@ -319,7 +319,7 @@
     "fork": "EnderWolf50/Marketbuddy",
     "upstream": "PunishXIV/Marketbuddy",
     "deployFolder": "Marketbuddy",
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "Skippy",
@@ -384,7 +384,7 @@
       "AssemblyVersion=1.0.1.0",
       "FileVersion=1.0.1.0"
     ],
-    "twPatch": 1
+    "twPatch": 3
   },
   {
     "folder": "ffxiv_navmesh",
