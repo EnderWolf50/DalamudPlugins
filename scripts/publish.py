@@ -13,11 +13,6 @@ external_plugins.json lists plugins taken as they are from another repository: e
 InternalName is copied unchanged from the `repo` URL's repo.json, download links included, so it
 is neither forked nor built here. Only the API 13 entry counts, since one listing can carry the
 same InternalName once per API level. --registry-only skips the releases and only rewrites repo.json.
-
-shadow_repos.json lists other repositories that publish the same InternalNames, so a player may still
-have their build installed. Dalamud keeps only the highest version folder of a plugin at startup and
-deletes the rest, so a build of ours at or below theirs is deleted on the next restart whenever theirs
-is still on disk. Every such plugin is printed as a warning; raise its `twPatch`, or its base, above theirs.
 """
 
 from __future__ import annotations
@@ -33,7 +28,6 @@ ROOT = Path(__file__).resolve().parent.parent
 BUILDS = ROOT / ".local" / "builds.json"
 REGISTRY = ROOT / "repo.json"
 EXTERNAL = ROOT / "external_plugins.json"
-SHADOWS = ROOT / "shadow_repos.json"
 DRY_RUN = "--dry-run" in sys.argv
 REGISTRY_ONLY = "--registry-only" in sys.argv
 API_LEVEL = 13
@@ -96,36 +90,14 @@ def entry(plugin: dict, build: dict) -> dict:
     }
 
 
-def fetch_listing(url: str) -> list[dict]:
-    request = urllib.request.Request(url, headers={"User-Agent": "dalamud-registry-check"})
-    with urllib.request.urlopen(request, timeout=30) as response:
-        return json.loads(response.read().decode("utf-8-sig"))
-
-
-def version_key(version: str) -> tuple[int, ...]:
-    return tuple(int(x) for x in version.split("."))
-
-
-def shadowed(built: list[dict]) -> list[str]:
-    if not SHADOWS.is_file():
-        return []
-    ours = {e["InternalName"]: e["AssemblyVersion"] for e in built}
-    found = []
-    for url in json.loads(SHADOWS.read_text(encoding="utf-8")):
-        for theirs in fetch_listing(url):
-            name = theirs.get("InternalName")
-            if name in ours and theirs.get("DalamudApiLevel") == API_LEVEL \
-                    and version_key(theirs["AssemblyVersion"]) >= version_key(ours[name]):
-                found.append(f"{name} {ours[name]} <= {theirs['AssemblyVersion']} ({url})")
-    return found
-
-
 def external_entries() -> list[dict]:
     if not EXTERNAL.is_file():
         return []
     entries = []
     for item in json.loads(EXTERNAL.read_text(encoding="utf-8")):
-        listing = fetch_listing(item["repo"])
+        request = urllib.request.Request(item["repo"], headers={"User-Agent": "dalamud-registry-check"})
+        with urllib.request.urlopen(request, timeout=30) as response:
+            listing = json.loads(response.read().decode("utf-8-sig"))
         match = [e for e in listing if e.get("InternalName") == item["internalName"] and e.get("DalamudApiLevel") == API_LEVEL]
         if len(match) != 1:
             raise SystemExit(f"{item['repo']}: expected one API {API_LEVEL} {item['internalName']}, found {len(match)}")
@@ -160,8 +132,6 @@ def main() -> int:
     entries = sorted(built + external, key=lambda e: e.get("Name", e["InternalName"]).casefold())
     REGISTRY.write_text(json.dumps(entries, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     broken = [e["InternalName"] for e in entries if not reachable(e["DownloadLinkInstall"])]
-    for line in shadowed(built):
-        print(f"WARN  shadowed: {line}")
     print(f"repo.json: {len(entries)} plugins ({len(external)} external); unreachable downloads: {broken or 'none'}; not built: {skipped or 'none'}")
     return 1 if broken else 0
 

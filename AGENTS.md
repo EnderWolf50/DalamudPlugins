@@ -36,7 +36,7 @@ The Traditional Chinese client runs game 7.3 on Dalamud API 13, behind the globa
 3. `python scripts/publish.py` creates or refreshes each release and rewrites `repo.json`, then checks every download link.
 4. Commit and push `repo.json` here.
 
-`shadow_repos.json` lists other repositories that publish the same InternalNames (cycleapple's Taiwan repositories), which a player may have installed from before. Dalamud keeps only the highest version folder of a plugin at startup, so a build of ours at or below one still on disk from there is deleted on every restart; `publish.py` prints each such plugin as `WARN  shadowed`, and its `twPatch` (or its base) goes above theirs.
+Versions and bases follow upstream only; another repository's numbering for the same plugin, such as cycleapple's Taiwan repositories, is never matched. Dalamud keeps only the highest version folder of a plugin at startup, so while a higher version installed from such a repository is still on disk, ours is deleted on every restart: uninstall that copy and restart the game once before installing ours.
 
 `external_plugins.json` lists plugins listed as another repository publishes them, neither forked nor built here: `publish.py` copies each one's API 13 entry unchanged from that repository's listing, download links included; the API level picks among entries sharing an InternalName, as Daily Routines lists one per API level. `python scripts/publish.py --registry-only` rewrites `repo.json` without touching any release.
 
