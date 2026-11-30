@@ -86,3 +86,7 @@ unspoiled	未知	agent	unspoiled node, after JP 未知
 legendary node	傳說採集點	agent	after JP 伝説
 folklore	傳承錄	agent	GatherBuddyReborn
 boon	恩惠	agent	gathering boon
+airship	飛空艇	agent	from CompanyCraftType:3 飛空艇：船體
+vessel	艦艇	agent	AutoRetainer submersibles and airships
+captain	艦長	agent	AutoRetainer
+entrust	保管	agent	from Addon:97:0 交給僱員保管
