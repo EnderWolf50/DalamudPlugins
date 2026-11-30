@@ -265,8 +265,10 @@ def resx_candidates(repo: Path, internal_name: str):
 def extract(repo: Path) -> list[dict]:
     with tempfile.TemporaryDirectory(prefix="zh-tw-strings-") as scratch:
         raw = Path(scratch) / "strings.jsonl"
-        subprocess.run(["dotnet", "run", "--project", str(SCRIPT_DIR / "cs_strings"),
-                        "--", str(repo), str(raw)], cwd=SCRIPT_DIR, check=True)
+        command = ["dotnet", "run", "--project", str(SCRIPT_DIR / "cs_strings"), "--no-build", "--", str(repo), str(raw)]
+        if subprocess.run(command, cwd=SCRIPT_DIR).returncode != 0:
+            subprocess.run(["dotnet", "build", str(SCRIPT_DIR / "cs_strings")], cwd=SCRIPT_DIR, check=True)
+            subprocess.run(command, cwd=SCRIPT_DIR, check=True)
         with raw.open(encoding="utf-8") as stream:
             return [json.loads(line) for line in stream]
 
