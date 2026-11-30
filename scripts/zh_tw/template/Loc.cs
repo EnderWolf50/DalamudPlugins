@@ -47,13 +47,15 @@ internal static class Loc
 
         var suffix = english.IndexOf("##", StringComparison.Ordinal);
         var key = suffix < 0 ? english : english[..suffix];
+        if (key.Contains('\r'))
+            key = key.Replace("\r\n", "\n").Replace('\r', '\n');
         if (key.Length == 0 || !translations.TryGetValue(key, out var translated))
             return english;
 
         return suffix < 0 ? translated : translated + english[suffix..];
     }
 
-    public static string F(string englishTemplate, params object[] args) =>
+    public static string F(string englishTemplate, params object?[] args) =>
         string.Format(CultureInfo.CurrentCulture, T(englishTemplate), args);
 
     private static void OnLanguageChanged(string language) => active = language == "tw";

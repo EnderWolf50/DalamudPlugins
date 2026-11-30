@@ -12,3 +12,6 @@ desync	不同步	agent	NoClippy
 plugin	插件	agent	Dalamud plugins; 外掛 reads as cheating software
 replay	回顧記錄	agent	from Addon:3055:0 Duty Records
 flytext	跳出文字	agent	from Addon:7679:0 顯示跳出文字
+worklist	工作清單	agent	ChilledLeves
+turn in	遞交	agent	from Addon:88:0 Hand Over
+whitelist	白名單	agent	pairs with Addon:300:0 黑名單

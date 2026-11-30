@@ -42,7 +42,7 @@ Each string `<data>` entry in a tracked neutral `.resx` gets a `translate` row a
 
 ## `Localization/zh-TW.json` (in each plugin project using the catalog)
 
-A flat JSON object from `en` to `zh`, keys sorted ordinally, two-space indent. Only non-resx `translate` rows with a `zh` appear.
+A flat JSON object from `en` to `zh`, keys sorted ordinally, two-space indent. Only non-resx `translate` rows with a `zh` appear. Keys use `\n` line breaks, as `en` does; `Loc.T` turns a CRLF from a verbatim or raw literal in a CRLF source file into `\n` before the lookup.
 
 ## `*.zh-TW.resx` (next to each neutral resource)
 
