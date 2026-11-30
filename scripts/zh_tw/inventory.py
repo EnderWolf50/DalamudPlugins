@@ -100,6 +100,7 @@ def is_log(c: Candidate) -> bool:
         or c.method == "base" and (c.raw["member"] or "").rpartition(".")[0].endswith("Exception")
         or c.method in LOG_METHODS
         or {"Log", "PluginLog", "InternalLog"}.intersection(receivers)
+        or any(receiver.endswith(("Logging", "Logger")) for receiver in receivers)
     )
 
 
