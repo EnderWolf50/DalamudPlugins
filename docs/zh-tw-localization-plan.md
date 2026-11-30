@@ -41,7 +41,8 @@
 | 2 試做 | 等遊戲內確認 | NoClippy `2003a48`、`77662cb`，0.5.0.1902；Hunty `31726cd`、`d7e4502`，1.3.5.202。兩者已部署到 deploy root |
 | 3 第一批 | 10/10 已部署，等遊戲內確認 | AdventurerInNeed 1.5.0.402、Skippy 1.2.2.602、vfaux 0.0.0.1002、TiltedPlugin 4.3.0.102、PriceInsight 2.11.3.7、Marketbuddy 0.2.4.3、MarketBoardPlugin 1.11.0.2、MultiHit 0.0.4.3、ARealmRecorded 1.0.1.502、JustBackup 1.1.1.202 |
 | 4 第二批 | 10/10 已部署，等遊戲內確認 | Honorific 1.7.1.202、Gearsetter 4.0.0.3、DeathRecap 1.13.2.102、NecroLens 1.0.8.1002、SimpleHeels 0.11.0.1902、EurekaTrackerAutoPopper 1.5.9.502、NotificationMaster 2.1.1.1102、SortaKinda 2.1.1.502、TextAdvance 3.2.4.702、ChilledLeves 1.0.1.1802 |
-| 5 第三批 | 進行中 | 已提交未部署：visland `f16dcf5`、Saucy `15ac03b`、YesAlready `2330158`、vnavmesh `e48b82d`。PocketRecorder 自帶 `zh-TW.json`，改為核對它而不重翻 |
-| 6、7 | 未開始 | |
+| 5 第三批 | 12/12 已部署，等遊戲內確認 | visland 0.0.0.13702、PocketRecorder 1.0.5.2502（核對上游繁中檔）、Saucy 1.4.2.702、AutoDuty 0.0.0.27802、YesAlready 1.13.4.2、vnavmesh 1.1.2.102、Artisan 4.0.4.804、AutoHook 5.0.0.1102、CustomizePlus 2.0.9.102、AllaganItemSearch 1.0.0.202、Lifestream 2.5.3.602、AllaganMarket 1.2.0.502 |
+| 6 大插件 | 進行中，只翻 P0/P1 | 已提交：Questionable `11e3ae3c2`。BOCCHI 用它自己的 Ocelot `I18N`，加 `Translations/tw` |
+| 7 AutoLeve | 已部署，等使用者確認 | `329afc0`，0.1.3.2：接取→領取、交貨→遞交、生產→製作 |
 
 2026-12-01 第二次修正：使用者同意全部開工，並加入 Claude Sonnet 和 Haiku。翻譯主力改為 T3 `delegate_task` 的 `claude-sonnet-5-5` medium，Gemini 4 Neon 視五小時額度接一到兩個插件，Codex 恢復後加入。

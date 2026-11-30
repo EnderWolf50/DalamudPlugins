@@ -29,7 +29,7 @@
       "AssemblyVersion=0.0.0.278",
       "FileVersion=0.0.0.278"
     ],
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "AutoHook",
@@ -38,7 +38,7 @@
     "fork": "EnderWolf50/AutoHook",
     "upstream": "PunishXIV/AutoHook",
     "deployFolder": "AutoHook",
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "AutoLeve",
@@ -47,7 +47,7 @@
     "fork": "EnderWolf50/AutoLeve",
     "upstream": null,
     "deployFolder": "AutoLeve",
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "BossModReborn",
@@ -96,7 +96,7 @@
       "AssemblyVersion=0.0.0.137",
       "FileVersion=0.0.0.137"
     ],
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "GatherBuddyReborn",
@@ -196,7 +196,7 @@
       "AssemblyVersion=1.13.4.0",
       "FileVersion=1.13.4.0"
     ],
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "Artisan",
@@ -205,7 +205,7 @@
     "fork": "EnderWolf50/Artisan",
     "upstream": "PunishXIV/Artisan",
     "deployFolder": "Artisan",
-    "twPatch": 3
+    "twPatch": 4
   },
   {
     "folder": "Questionable",
@@ -283,7 +283,7 @@
     "upstream": "NightmareXIV/Lifestream",
     "deployFolder": "Lifestream",
     "lockedRestore": false,
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "ffxiv-deathrecap",
@@ -346,7 +346,7 @@
     "fork": "EnderWolf50/Saucy",
     "upstream": "PunishXIV/Saucy",
     "deployFolder": "Saucy",
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "MarketBoardPlugin",
@@ -398,7 +398,7 @@
       "AssemblyVersion=1.1.2.1",
       "FileVersion=1.1.2.1"
     ],
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "SimpleHeels",
@@ -459,7 +459,7 @@
       "AssemblyVersion=2.0.9.1",
       "FileVersion=2.0.9.1"
     ],
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "Penumbra",
@@ -482,7 +482,7 @@
     "fork": "EnderWolf50/PocketRecorder",
     "upstream": "kanyeishere/PocketRecorder",
     "deployFolder": "PocketRecorder",
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "InventoryTools",
@@ -510,7 +510,7 @@
       "AssemblyVersion=1.2.0.5",
       "FileVersion=1.2.0.5"
     ],
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "AllaganItemSearch",
@@ -519,6 +519,6 @@
     "fork": "EnderWolf50/AllaganItemSearch",
     "upstream": "Critical-Impact/AllaganItemSearch",
     "deployFolder": "AllaganItemSearch",
-    "twPatch": 1
+    "twPatch": 2
   }
 ]
