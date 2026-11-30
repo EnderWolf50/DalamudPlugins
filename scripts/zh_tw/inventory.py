@@ -128,7 +128,7 @@ def is_preserved(c: Candidate) -> bool:
         or c.created_type == "ProcessStartInfo" and c.target in {"FileName", "Verb", "WorkingDirectory"}
         or c.command_handler and (c.raw["comparison"] or c.method in STRING_MATCHERS)
         or text == c.internal_name
-        or text.startswith("/")
+        or re.fullmatch(r"/\S+", text)
         or re.fullmatch(r"@[\w.-]+", text)
         or re.fullmatch(r"[a-z][a-z0-9+.-]*://\S+", text, re.I)
         or FILENAME.fullmatch(text)
