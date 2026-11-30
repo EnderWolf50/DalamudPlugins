@@ -27,4 +27,6 @@ These sections, in this order. A section with nothing to say reads `None.` or `N
 5. `## Runtime verification`: what was confirmed in game and when, then what is still pending.
 6. `## Rebase policy`: how to take a newer upstream revision without leaving API 13.
 
+After changing either file or the checkout's remotes, run `python scripts/check_lineage.py <folder>` from the home repo. It flags a repository written next to the wrong remote name, a `<remote>/<branch>` ref that does not resolve, uncommitted or untracked work the clean tree does not have, and "Local commits: none" on a branch with code commits.
+
 Material that is not a maintenance record (a localization inventory, a build script's notes) stays in its own file under `docs/`, linked from the record.
