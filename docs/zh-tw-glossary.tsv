@@ -106,3 +106,5 @@ mod pack	模組包	agent	Penumbra
 redraw	重繪	agent	Penumbra
 option group	選項群組	agent	Penumbra
 gimmick	機關	agent	duty mechanics objects
+highlight	標示	agent	Allagan Tools, AllaganMarket
+Allied Society	友好部族	agent	the 7.31 data still has the old name 獸人
