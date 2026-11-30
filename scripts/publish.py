@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Publish each built plugin as a GitHub release on its fork, then write repo.json.
 
-Usage: python scripts/publish.py [--dry-run] [--registry-only]
+Usage: python scripts/publish.py [--dry-run] [--registry-only] [folder ...]
 
 Reads plugins.json and .local/builds.json (from build_plugins.py). Each plugin whose build is OK
 gets release `api13-v<AssemblyVersion>` on its fork, targeting the commit its branch has on the
@@ -13,6 +13,8 @@ external_plugins.json lists plugins taken as they are from another repository: e
 InternalName is copied unchanged from the `repo` URL's repo.json, download links included, so it
 is neither forked nor built here. Only the API 13 entry counts, since one listing can carry the
 same InternalName once per API level. --registry-only skips the releases and only rewrites repo.json.
+Folders named on the command line limit the releases to those plugins; repo.json still lists every
+plugin whose build is OK.
 """
 
 from __future__ import annotations
@@ -30,6 +32,7 @@ REGISTRY = ROOT / "repo.json"
 EXTERNAL = ROOT / "external_plugins.json"
 DRY_RUN = "--dry-run" in sys.argv
 REGISTRY_ONLY = "--registry-only" in sys.argv
+ONLY = {a for a in sys.argv[1:] if not a.startswith("--")}
 API_LEVEL = 13
 
 
@@ -119,9 +122,13 @@ def main() -> int:
     builds = json.loads(BUILDS.read_text(encoding="utf-8"))
     ready = [(p, builds[p["folder"]]) for p in plugins if builds.get(p["folder"], {}).get("ok")]
     skipped = [p["folder"] for p in plugins if not builds.get(p["folder"], {}).get("ok")]
+    unknown = ONLY - {p["folder"] for p, _ in ready}
+    if unknown:
+        raise SystemExit(f"No OK build for: {sorted(unknown)}")
     if not REGISTRY_ONLY:
         for plugin, build in ready:
-            release(plugin, build)
+            if not ONLY or plugin["folder"] in ONLY:
+                release(plugin, build)
     if DRY_RUN:
         return 0
     built = [entry(p, b) for p, b in ready]
