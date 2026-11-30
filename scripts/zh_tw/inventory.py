@@ -26,6 +26,8 @@ MANIFEST_FIELDS = {"description": "Description", "punchline": "Punchline"}
 # The catalog class is TwLoc in a plugin whose own localization class is already named Loc.
 LOC_CLASSES = {"Loc", "TwLoc"}
 LOC_CALLS = {f"{name}.{method}" for name in LOC_CLASSES for method in ("T", "F")}
+csv.field_size_limit(10_000_000)
+
 IMGUI = {"ImGui", "ImUtf8", "ImRaii", "ImGuiComponents", "ImGuiEx", "ImGuiUtil"}
 IMGUI_IDS = {"BeginChild", "BeginPopup", "BeginPopupContextItem", "BeginPopupContextWindow", "BeginTabBar", "BeginTable",
              "Child", "EzTabBar", "GetID", "IconButton", "InvisibleButton", "LineCentered", "OpenPopup", "PushID", "PushId", "TabBar", "Table"}
@@ -270,8 +272,12 @@ def manifest_candidates(repo: Path, project: str, internal_name: str):
             }, command_handler=False, internal_name=internal_name, manifest=True)
 
 
-def resx_candidates(repo: Path, internal_name: str):
+def resx_candidates(repo: Path, internal_name: str, project_dir: str):
+    # Only the packaged project's resources; a source generator's .resx is not interface.
+    prefix = "" if project_dir in ("", ".") else project_dir + "/"
     for file in neutral_resx_files(repo):
+        if not file.startswith(prefix):
+            continue
         for entry in read_resx(repo / file):
             yield Candidate({"file": file, "line": entry.line, "member": entry.key, "text": entry.value},
                             command_handler=False, internal_name=internal_name, resx=True)
@@ -299,7 +305,7 @@ def candidates(repo: Path, plugin: dict):
         handler =(raw["file"], raw["member"]) in handlers or "Command" in (raw["member"] or "").rsplit(".", 1)[-1]
         yield Candidate(raw, handler, internal_name)
     yield from manifest_candidates(repo, plugin["project"], internal_name)
-    yield from resx_candidates(repo, internal_name)
+    yield from resx_candidates(repo, internal_name, Path(plugin["project"]).parent.as_posix())
 
 
 def inventory_rows(repo: Path, plugin: dict, previous: dict[str, dict]):
