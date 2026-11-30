@@ -65,7 +65,15 @@
 
 狀態：程式已改並建置通過（`api13-latest` 的 `ba1232f`，2026-11-30），還沒在遊戲裡確認完成條件。
 
-## 單元 2：Artisan 改用 SetTemporary* 介面
+## 單元 2：Artisan 接受 ICE 指定的 solver
+
+2026-11-30 更正：底下原本的步驟以 `SetTemporary*` 為前提，那是 cycleapple 的 Artisan 4.0.4.26（`13eaa83`）才有的介面。現在安裝的是我們自己的 Artisan 4.0.4.801（`Artisan/` 的 `api13`），它沒有 `SetTemporary*`，也沒有 ICE 呼叫的 `Change*`。所以改成在 Artisan 移植上游 `ec34db6` 的 `ChangeSolver` 和 `SetTempSolverBackToNormal`（`Artisan` 的 `58bd261`），ICE 不用改。
+
+其他 `Change*` 都不移植。ICE 1.0.0.7 判斷 Artisan 低於 4.0.4.45 就藏起食物、藥水、手冊的設定（`ArtisanIPC.cs:247-257`），我們的 DLL 是 4.0.4.8，所以只會送出沒有作用的「恢復預設」。Material Miracle 和 Steady 次數預設是 -1，同樣只送「恢復預設」。
+
+完成條件：重跑 IPC 探測，`Artisan.ChangeSolver`、`Artisan.SetTempSolverBackToNormal` 是 `Ok`。ICE 指定 Raphael 的宇宙探索配方，製作時用的是 Raphael 的解法。
+
+以下是原本的步驟，留作紀錄，不要照做。
 
 先確認名稱，再改程式。
 
