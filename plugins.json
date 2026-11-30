@@ -15,7 +15,7 @@
     "fork": "EnderWolf50/ARealmRecorded",
     "upstream": "UnknownX7/ARealmRecorded",
     "deployFolder": "ARealmRecorded",
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "AutoDuty",
@@ -141,7 +141,7 @@
     "fork": "EnderWolf50/JustBackup",
     "upstream": "NightmareXIV/JustBackup",
     "deployFolder": "JustBackup",
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "RotationSolverReborn",
@@ -273,7 +273,7 @@
     "fork": "EnderWolf50/MultiHit",
     "upstream": "Bluefissure/MultiHit",
     "deployFolder": "MultiHit",
-    "twPatch": 2
+    "twPatch": 3
   },
   {
     "folder": "Lifestream",

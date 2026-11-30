@@ -39,5 +39,5 @@
 |---|---|---|
 | 1 工具 | 完成 | `b1e2def`、`14eba93`、`7ac1dc5`、`de9505f` |
 | 2 試做 | 等遊戲內確認 | NoClippy `2003a48`、`77662cb`，0.5.0.1902；Hunty `31726cd`、`d7e4502`，1.3.5.202。兩者已部署到 deploy root |
-| 3 第一批 | 8/10 已部署，等遊戲內確認 | AdventurerInNeed 1.5.0.402、Skippy 1.2.2.602、vfaux 0.0.0.1002、TiltedPlugin 4.3.0.102、PriceInsight 2.11.3.7、Marketbuddy 0.2.4.3、MarketBoardPlugin 1.11.0.2；MultiHit、ARealmRecorded、JustBackup 進行中 |
+| 3 第一批 | 10/10 已部署，等遊戲內確認 | AdventurerInNeed 1.5.0.402、Skippy 1.2.2.602、vfaux 0.0.0.1002、TiltedPlugin 4.3.0.102、PriceInsight 2.11.3.7、Marketbuddy 0.2.4.3、MarketBoardPlugin 1.11.0.2、MultiHit 0.0.4.3、ARealmRecorded 1.0.1.502、JustBackup 1.1.1.202 |
 | 4 到 7 | 未開始 | |
