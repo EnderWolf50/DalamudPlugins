@@ -78,3 +78,11 @@ summoning bell	傳喚鈴	agent	from Item:7064:0
 shared estate	共用房屋	agent	from Addon:12514:0 房屋共用
 gathering point	採集點	agent	see node
 CE	CE	agent	Critical Engagement abbreviation as players write it; full name 緊急遭遇戰 Addon:13988:0
+tug	竿	agent	fishing bite strength, players' term
+weak tug	輕竿	agent	GatherBuddyReborn
+strong tug	重竿	agent	GatherBuddyReborn
+legendary tug	魚王竿	agent	GatherBuddyReborn
+unspoiled	未知	agent	unspoiled node, after JP 未知
+legendary node	傳說採集點	agent	after JP 伝説
+folklore	傳承錄	agent	GatherBuddyReborn
+boon	恩惠	agent	gathering boon
