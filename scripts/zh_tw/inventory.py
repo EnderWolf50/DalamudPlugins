@@ -28,7 +28,7 @@ LOC_CLASSES = {"Loc", "TwLoc"}
 LOC_CALLS = {f"{name}.{method}" for name in LOC_CLASSES for method in ("T", "F")}
 csv.field_size_limit(10_000_000)
 
-IMGUI = {"ImGui", "ImUtf8", "ImRaii", "ImGuiComponents", "ImGuiEx", "ImGuiUtil"}
+IMGUI = {"ImGui", "ImUtf8", "ImRaii", "ImGuiComponents", "ImGuiEx", "ImGuiExt", "ImGuiUtil"}
 IMGUI_IDS = {"BeginChild", "BeginPopup", "BeginPopupContextItem", "BeginPopupContextWindow", "BeginTabBar", "BeginTable",
              "Child", "EzTabBar", "GetID", "IconButton", "InvisibleButton", "LineCentered", "OpenPopup", "PushID", "PushId", "TabBar", "Table"}
 LOG_LEVELS = {"Verbose", "Trace", "Debug", "Information", "Info", "Warn", "Warning", "Error", "Fatal", "Critical"}
@@ -396,7 +396,7 @@ def main() -> int:
     if unwrapped:
         print(f"{len(unwrapped)} translated row(s) are not the first argument of Loc.T/Loc.F; wrap them,"
               " or say in `note` where they are translated (\"wrapped at use\"):")
-        for row in unwrapped[:20]:
+        for row in unwrapped:
             print(f"  {row['file']}:{row['line']} [{row['id']}] {row['en'][:70]}")
     return 0
 
