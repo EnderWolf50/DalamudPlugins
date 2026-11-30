@@ -75,3 +75,4 @@ listing	上架商品	agent	market board listing
 tax	稅金	agent	market tax
 retainer bell	傳喚鈴	agent	from Item:7064:0 Summoning Bell
 summoning bell	傳喚鈴	agent	from Item:7064:0
+shared estate	共用房屋	agent	from Addon:12514:0 房屋共用

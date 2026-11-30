@@ -172,6 +172,26 @@ SINGLE_WORD_STOPWORDS: frozenset[str] = frozenset(
     }
 )
 
+# Everyday English that batch agents rejected again and again as a false match: pronouns,
+# sentence fragments and plain verbs whose sheet rows are an emote, a button or a quest line.
+# Applies to single words and phrases alike; glossary entries are never affected.
+COMMON_PROSE_STOPWORDS: frozenset[str] = frozenset(
+    {
+        "you", "some", "fixed", "draw", "need", "object", "objects", "special", "string",
+        "unique", "owned", "advanced", "guide", "delay", "logs", "entry", "address", "place",
+        "sets", "assign", "average", "release", "completed", "obtained", "unavailable",
+        "comment", "nothing", "received", "return", "remaining", "insufficient", "demand",
+        "listen", "latest", "matches", "mark", "owner", "private", "individual", "entrance",
+        "locked", "requirement", "functions", "history", "the game", "the first",
+        "not available", "not found", "not specified", "no data", "create new", "remove all",
+        "cancel all", "display type", "other features", "bug report", "the end", "the order",
+        "the price", "the source", "starting point", "moving on", "item list", "learn more",
+        "select one", "select item", "check out", "open all", "left side", "the path",
+        "the pipe", "items required", "last step", "factor in", "on low", "on high",
+        "second chance", "line up", "new character", "the arrow", "work in progress",
+    }
+)
+
 # Alignment verification pairs established against 7.31 EN + TW client data.
 REQUIRED_ALIGNMENT_PAIRS: list[tuple[str, str, str, str, str]] = [
     ("Addon", "532", "0", "Retainer", "僱員"),
@@ -512,6 +532,8 @@ def _build_scan_trie(
             if not toks or len(toks) > 6:
                 continue
 
+            if en_norm in COMMON_PROSE_STOPWORDS:
+                continue
             is_single = len(toks) == 1
             if is_single:
                 if sheet not in SINGLE_WORD_SHEETS:
