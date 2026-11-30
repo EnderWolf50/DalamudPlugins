@@ -77,3 +77,4 @@ retainer bell	傳喚鈴	agent	from Item:7064:0 Summoning Bell
 summoning bell	傳喚鈴	agent	from Item:7064:0
 shared estate	共用房屋	agent	from Addon:12514:0 房屋共用
 gathering point	採集點	agent	see node
+CE	CE	agent	Critical Engagement abbreviation as players write it; full name 緊急遭遇戰 Addon:13988:0
