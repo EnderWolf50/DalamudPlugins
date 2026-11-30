@@ -25,7 +25,7 @@ PRIORITIES = ("P0", "P1", "P2", "-")
 MANIFEST_FIELDS = {"description": "Description", "punchline": "Punchline"}
 IMGUI = {"ImGui", "ImUtf8", "ImRaii", "ImGuiComponents", "ImGuiEx", "ImGuiUtil"}
 IMGUI_IDS = {"BeginChild", "BeginPopup", "BeginPopupContextItem", "BeginPopupContextWindow", "BeginTabBar", "BeginTable",
-             "Child", "EzTabBar", "GetID", "InvisibleButton", "LineCentered", "OpenPopup", "PushID", "PushId", "TabBar", "Table"}
+             "Child", "EzTabBar", "GetID", "IconButton", "InvisibleButton", "LineCentered", "OpenPopup", "PushID", "PushId", "TabBar", "Table"}
 LOG_LEVELS = {"Verbose", "Trace", "Debug", "Information", "Info", "Warn", "Warning", "Error", "Fatal", "Critical"}
 LOG_METHODS = {"Log", "PrintLog"} | {"Log" + level for level in LOG_LEVELS}
 STRING_MATCHERS = {"Contains", "StartsWith", "EndsWith", "Equals", "IndexOf", "LastIndexOf", "Replace"}
@@ -72,6 +72,8 @@ class Candidate:
 
     @property
     def window_title(self) -> bool:
+        if self.target == "WindowName":
+            return not self.raw["text"].startswith("##")
         if self.raw.get("argIndex") != 0:
             return False
         if self.imgui and self.method == "Begin":

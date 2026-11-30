@@ -39,7 +39,7 @@ _PLACEHOLDER_RE = re.compile(
 
 # CJK characters (ideographs, kana, bopomofo, hangul, CJK punctuation).
 _CJK_RE = re.compile(
-    r"[\u3001-\u303f\u3040-\u30ff\u3100-\u312f\u3400-\u4dbf"
+    r"[\u3040-\u30ff\u3100-\u312f\u3400-\u4dbf"
     r"\u4e00-\u9fff\uac00-\ud7af\uf900-\ufaff\U00020000-\U0002ebef]"
 )
 

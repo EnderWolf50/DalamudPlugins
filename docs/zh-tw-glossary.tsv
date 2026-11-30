@@ -32,3 +32,5 @@ mob	魔物	agent	NotificationMaster
 pull	開怪	agent	start a fight; see pull timer
 yalm	星碼	agent	from Taiwan quest text 約1360星碼
 tray notification	系統匣通知	agent	Windows notification area
+nameplate	名牌	agent	from Addon:7512:0 名牌設定
+vanilla	原生	agent	the unmodified game
