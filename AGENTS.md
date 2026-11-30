@@ -14,7 +14,7 @@ A plugin is its own git repository, so a session started inside one loads none o
 
 ## Repositories
 
-Each plugin folder is a clone of its fork under EnderWolf50, remote `origin`, with the original repository as remote `upstream`; work is pushed to `origin` only. Add a missing one from this repo's root with `git clone --recurse-submodules https://github.com/<fork> '<folder>'` and `git -C '<folder>' remote add upstream https://github.com/<upstream>`, then run `scripts/link-plugins.ps1`. A new plugin gets an entry in `plugins.json`, a fork (`gh repo fork <upstream> --clone=false`), and the two docs described in `docs/plugin-fork-docs.md`.
+Each plugin folder is a clone of its fork under EnderWolf50, remote `origin`, with the original repository as remote `upstream`; work is pushed to `origin` only. Add a missing one from this repo's root with `git clone --recurse-submodules https://github.com/<fork> '<folder>'` and `git -C '<folder>' remote add upstream https://github.com/<upstream>`, then run `scripts/link-plugins.ps1`. A new plugin gets an entry in `plugins.json`, a fork (`gh repo fork <upstream> --clone=false --default-branch-only`; a fork carries only `api13`, plus ICE's `api13-latest`, since upstream's branches stay on `upstream`), and the two docs described in `docs/plugin-fork-docs.md`.
 
 `plugins.json` lists every plugin: its folder, the packaging `project`, the `internalName` players see, the `fork` (remote `origin`), the `upstream` (remote `upstream`) and the `deployFolder` under the deploy root. The deploy folder and InternalName can each differ from the folder name, so read them from there.
 
