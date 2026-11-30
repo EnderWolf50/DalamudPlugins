@@ -58,3 +58,9 @@ template	範本	agent	CustomizePlus
 bone	骨骼	agent	CustomizePlus, SimpleHeels
 skeleton	骨架	agent	CustomizePlus
 incognito	匿名	agent	hide character names
+macro	巨集	agent	from MainCommand:21:5 巨集管理
+solver	求解器	agent	Artisan crafting solver
+pre-craft	半成品	agent	Artisan, ChilledLeves
+sub-craft	半成品	agent	see pre-craft
+quick synth	簡易製作	agent	from Addon:220:0 Quick Synthesis
+breakpoint	品質門檻	agent	collectable quality threshold
