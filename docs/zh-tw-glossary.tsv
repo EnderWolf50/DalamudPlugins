@@ -90,3 +90,6 @@ airship	飛空艇	agent	from CompanyCraftType:3 飛空艇：船體
 vessel	艦艇	agent	AutoRetainer submersibles and airships
 captain	艦長	agent	AutoRetainer
 entrust	保管	agent	from Addon:97:0 交給僱員保管
+pose	姿勢	agent	GPose posing; the game row 動作 is an emote sense
+spawn	生成	agent	Brio actors
+free camera	自由鏡頭	agent	Brio
