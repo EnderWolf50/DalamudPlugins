@@ -42,3 +42,11 @@ mammet	魔法人偶	agent	from Addon:14326:0 託管魔法人偶
 waypoint	路徑點	agent	visland routes
 Dalamud	Dalamud	agent	not 衛月, a Mainland community name
 star	星號	agent	mark a recording as starred
+rotation	技能循環	agent	combat rotation; the game has none
+Unsynced	解除等級同步	agent	from Addon:1145:0 Level Sync 等級同步
+positional	身位	agent	players' term
+Rested XP	休息經驗值	agent	AutoDuty
+navmesh	導航網格	agent	vnavmesh
+multibox	多開	agent	AutoDuty
+tank stance	盾姿	agent	players' term
+profile	設定檔	agent	AutoDuty, plugin config profiles
