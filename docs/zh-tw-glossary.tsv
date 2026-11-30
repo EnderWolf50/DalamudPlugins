@@ -18,5 +18,12 @@ whitelist	白名單	agent	pairs with Addon:300:0 黑名單
 NPC	NPC	agent	kept as players write it; Addon:13149:0 NPC角色 reads long in sentences
 NPCs	NPC	agent	see NPC
 cutscene	過場動畫	agent	from Addon:1207:0
-overlay	疊加顯示	agent	TextAdvance
+overlay	覆蓋層	agent	NecroLens, EurekaTrackerAutoPopper, TextAdvance
 flag	旗標	agent	map flag marker; the game has only the item 小旗
+pomander	魔陶器	agent	prefix of DeepDungeonItem:1:9 魔陶器：咒印解除
+aggro	仇恨	agent	NecroLens
+hit box	判定範圍	agent	NecroLens
+passage	傳送點	agent	deep dungeon exit; PotD 傳送石塚, HoH 傳送燈籠
+toast	快顯通知	agent	Dalamud toast notifications
+instance	分線	agent	zone instance
+pull timer	開怪倒數	agent	EurekaTrackerAutoPopper
