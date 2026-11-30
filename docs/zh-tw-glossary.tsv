@@ -42,11 +42,19 @@ mammet	魔法人偶	agent	from Addon:14326:0 託管魔法人偶
 waypoint	路徑點	agent	visland routes
 Dalamud	Dalamud	agent	not 衛月, a Mainland community name
 star	星號	agent	mark a recording as starred
-rotation	技能循環	agent	combat rotation; the game has none
+combat rotation	技能循環	agent	AutoDuty; plain rotation is often 旋轉 in posing plugins
 Unsynced	解除等級同步	agent	from Addon:1145:0 Level Sync 等級同步
 positional	身位	agent	players' term
 Rested XP	休息經驗值	agent	AutoDuty
-navmesh	導航網格	agent	vnavmesh
 multibox	多開	agent	AutoDuty
 tank stance	盾姿	agent	players' term
 profile	設定檔	agent	AutoDuty, plugin config profiles
+bait	釣餌	agent	from ItemUICategory:33 Fishing Tackle
+lure	誘餌	agent	AutoHook
+spearfishing	刺魚	agent	from Addon:12683:0 停止刺魚
+bite	咬鉤	agent	from Status:3972 咬鉤機率提升
+folder	資料夾	agent	general
+template	範本	agent	CustomizePlus
+bone	骨骼	agent	CustomizePlus, SimpleHeels
+skeleton	骨架	agent	CustomizePlus
+incognito	匿名	agent	hide character names
