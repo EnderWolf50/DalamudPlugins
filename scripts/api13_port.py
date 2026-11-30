@@ -140,7 +140,9 @@ def last_api13(repo: Path, tip: str, files: list[str]) -> dict:
 def survey(target: dict) -> dict:
     folder = folder_of(target)
     repo = ROOT / folder
-    up_branch = git(repo, "symbolic-ref", "--short", "refs/remotes/origin/HEAD").split("/", 1)[1]
+    if not git(repo, "symbolic-ref", "-q", "refs/remotes/upstream/HEAD", check=False):
+        git(repo, "remote", "set-head", "upstream", "--auto")
+    up_branch = git(repo, "symbolic-ref", "--short", "refs/remotes/upstream/HEAD").split("/", 1)[1]
     up_tip = f"upstream/{up_branch}"
     ref_branch = f"reference/{target['referenceBranch']}"
     project = find_project(repo, up_tip, target)

@@ -21,7 +21,7 @@ Each plugin folder is a clone of its fork under EnderWolf50, remote `origin`, wi
 - `AutoLeve` is EnderWolf50's own plugin, a rewrite of a Daily Routines module, not a fork: its `upstream` in `plugins.json` is `null` and its checkout has no `upstream` remote.
 - `ffxiv_bossmod` is a standalone repository, not a GitHub fork: `BossmodReborn` is itself a fork of `awgil/ffxiv_bossmod`, and an account holds one fork per fork network.
 - `SortaKinda`'s `KamiToolKit` submodule points at the fork `EnderWolf50/KamiToolKit`, branch `api13`, which carries the API 13 `ushort` fix, and `InventoryTools`' `CriticalCommonLib` submodule points at the fork `EnderWolf50/CriticalCommonLib`, branch `api13`, which reads Taiwan retainer market listings from live inventory; every other submodule points at its upstream.
-- `Ices-Cosmic-Exploration` publishes ICE 1.0.0.7 from its branch `api13-latest`, the ICE 1.0.0.7 backport, which the checkout has checked out instead of the default branch `api13`; `api13` keeps ICE 0.0.73.39 unpublished. The user had it published on 2026-11-30 before the in-game checks in `docs/ice-ipc-compat-api13.md` ran. Under `API13` it registers ICE 0.78.25's `AH4_` fishing presets, because AutoHook's `api13` cannot import 1.0.0.7's own.
+- `Ices-Cosmic-Exploration` publishes ICE 1.0.0.7 from its branch `api13-latest`, the ICE 1.0.0.7 backport, which the checkout has checked out instead of the default branch `api13`; `api13` keeps ICE 0.0.73.39 unpublished. The user had it published unchecked on 2026-11-30 (Registry, step 3); the in-game checks in `docs/ice-ipc-compat-api13.md` are still open. Under `API13` it registers ICE 0.78.25's `AH4_` fishing presets, because AutoHook's `api13` cannot import 1.0.0.7's own.
 - Most plugins ported from cycleapple's Taiwan repositories also have remote `reference`, the cycleapple Traditional Chinese fork the port compared against (`docs/api13-port-procedure.md`). `Ices-Cosmic-Exploration` names it `cycleapple`, and `Dalamud-VFXEditor` names it `tw` (`cycleapple/Dalamud-VFXEditor-API13`). Compare against it before porting a fix yourself, but it is never the base: what its branch or a build installed from cycleapple's repositories has or lacks says nothing about our fork until the fork's own source confirms it.
 
 ## Branches
@@ -34,8 +34,9 @@ The Traditional Chinese client runs game 7.3 on Dalamud API 13, behind the globa
 
 1. `python scripts/build_plugins.py [folder ...]` builds against `DALAMUD_HOME` and checks each package is API 13; results go to `.local/builds.json`.
 2. Commit and push each rebuilt plugin to `origin`.
-3. `python scripts/publish.py` creates or refreshes each release and rewrites `repo.json`, then checks every download link.
-4. Commit and push `repo.json` here.
+3. Deploy the same commit (Deploy, below) and ask the user to check it in game as a dev plugin. Go on only once they report it works, or tell you to publish it unchecked; a clean build, or a check of an earlier build, does not count.
+4. `python scripts/publish.py` creates or refreshes each release and rewrites `repo.json`, then checks every download link.
+5. Commit and push `repo.json` here. Its commit message says, per plugin, whether the user checked it in game or had it published unchecked.
 
 Versions and bases follow upstream only; another repository's numbering for the same plugin, such as cycleapple's Taiwan repositories, is never matched. Dalamud keeps only the highest version folder of a plugin at startup, so while a higher version installed from such a repository is still on disk, ours is deleted on every restart: uninstall that copy and restart the game once before installing ours.
 
