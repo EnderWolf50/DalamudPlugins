@@ -82,7 +82,7 @@
     "buildProperties": [
       "TreatWarningsAsErrors=false"
     ],
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "ffxiv_visland",
@@ -473,7 +473,7 @@
       "AssemblyVersion=1.5.1.8",
       "FileVersion=1.5.1.8"
     ],
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "PocketRecorder",
