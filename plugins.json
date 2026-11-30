@@ -61,7 +61,7 @@
       "AssemblyVersion=7.3.5.0",
       "FileVersion=7.3.5.0"
     ],
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "Dalamud-VFXEditor",
@@ -70,7 +70,7 @@
     "fork": "EnderWolf50/Dalamud-VFXEditor",
     "upstream": "0ceal0t/Dalamud-VFXEditor",
     "deployFolder": "VFXEditor",
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "ffxiv_bossmod",
@@ -105,7 +105,7 @@
     "fork": "EnderWolf50/GatherBuddyReborn",
     "upstream": "FFXIV-CombatReborn/GatherBuddyReborn",
     "deployFolder": "GatherBuddyReborn",
-    "twPatch": 2
+    "twPatch": 3
   },
   {
     "folder": "Honorific",
@@ -214,7 +214,7 @@
     "fork": "EnderWolf50/Questionable",
     "upstream": "PunishXIV/Questionable",
     "deployFolder": "Questionable",
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "AutoRetainer",
@@ -223,7 +223,7 @@
     "fork": "EnderWolf50/AutoRetainer",
     "upstream": "PunishXIV/AutoRetainer",
     "deployFolder": "AutoRetainer",
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "NotificationMaster",
@@ -384,7 +384,7 @@
       "AssemblyVersion=1.0.1.0",
       "FileVersion=1.0.1.0"
     ],
-    "twPatch": 3
+    "twPatch": 4
   },
   {
     "folder": "ffxiv_navmesh",
@@ -416,7 +416,7 @@
     "fork": "EnderWolf50/SimpleTweaksPlugin",
     "upstream": "Caraxi/SimpleTweaksPlugin",
     "deployFolder": "SimpleTweaksPlugin",
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "Brio",
@@ -431,7 +431,7 @@
       "AssemblyVersion=0.6.1.1",
       "FileVersion=0.6.1.1"
     ],
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "Glamourer",
@@ -445,7 +445,7 @@
       "AssemblyVersion=1.5.1.5",
       "FileVersion=1.5.1.5"
     ],
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "CustomizePlus",
@@ -496,7 +496,7 @@
       "AssemblyVersion=1.13.1.9",
       "FileVersion=1.13.1.9"
     ],
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "AllaganMarket",

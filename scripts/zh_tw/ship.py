@@ -55,8 +55,11 @@ def main() -> int:
     for folder in args.folders:
         plugin = plugins[folder]
         project = HOME / folder / plugin["project"]
-        output = re.search(r"<OutputPath>([^<$]+)</OutputPath>", project.read_text(encoding="utf-8-sig"))
-        release = project.parent / (output.group(1).strip() if output else "bin/Release")
+        # A relative OutputPath (Gearsetter's dist/) is where Release lands; an absolute one is an
+        # upstream author's machine (SimpleTweaks' \\steamdeck share) behind a condition that is off here.
+        outputs = [path.strip() for path in re.findall(r"<OutputPath>([^<$]+)</OutputPath>", project.read_text(encoding="utf-8-sig"))]
+        relative = [path for path in outputs if not re.match(r"^(?:[\\/]|[A-Za-z]:)", path)]
+        release = project.parent / (relative[0] if relative else "bin/Release")
         subprocess.run([sys.executable, str(DEPLOY), "--release-dir", str(release),
                         "--plugin-name", plugin["deployFolder"], "--destination-root", deploy_root()],
                        cwd=HOME, check=True)
