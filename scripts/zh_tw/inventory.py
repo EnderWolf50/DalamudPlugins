@@ -277,10 +277,14 @@ def escape(text: str) -> str:
 
 def inventory_rows(repo: Path, plugin: dict, previous: dict[str, dict]):
     occurrences = Counter()
+    hardcoded = {(row["file"], row["zh"]): row for row in previous.values() if row.get("state") == "hardcoded" and row.get("zh")}
     ordered = sorted(candidates(repo, plugin), key=lambda c: (c.raw["file"], c.raw["line"], c.raw.get("col", 1)))
     for candidate in ordered:
         file = candidate.raw["file"]
         en = escape(candidate.en)
+        if (old := hardcoded.pop((file, en), None)) is not None:
+            yield {**old, "line": candidate.raw["line"]}
+            continue
         key = (file, candidate.raw["member"] or "", en)
         occurrences[key] += 1
         seed = "\x1f".join((*key, str(occurrences[key]))).encode("utf-8")
