@@ -27,3 +27,8 @@ passage	傳送點	agent	deep dungeon exit; PotD 傳送石塚, HoH 傳送燈籠
 toast	快顯通知	agent	Dalamud toast notifications
 instance	分線	agent	zone instance
 pull timer	開怪倒數	agent	EurekaTrackerAutoPopper
+gizmo	操控器	agent	SimpleHeels 3D handle
+mob	魔物	agent	NotificationMaster
+pull	開怪	agent	start a fight; see pull timer
+yalm	星碼	agent	from Taiwan quest text 約1360星碼
+tray notification	系統匣通知	agent	Windows notification area

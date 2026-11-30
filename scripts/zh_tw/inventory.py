@@ -10,7 +10,7 @@ import re
 import subprocess
 import sys
 import tempfile
-from collections import Counter
+from collections import Counter, defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 from xml.parsers.expat import ExpatError
@@ -299,12 +299,16 @@ def candidates(repo: Path, plugin: dict):
 
 def inventory_rows(repo: Path, plugin: dict, previous: dict[str, dict]):
     occurrences = Counter()
-    hardcoded = {(row["file"], row["zh"]): row for row in previous.values() if row.get("state") == "hardcoded" and row.get("zh")}
+    hardcoded: dict[tuple[str, str], list[dict]] = defaultdict(list)
+    for row in sorted(previous.values(), key=lambda row: int(row.get("line") or 0)):
+        if row.get("state") == "hardcoded" and row.get("zh"):
+            hardcoded[row["file"], row["zh"]].append(row)
     ordered = sorted(candidates(repo, plugin), key=lambda c: (c.raw["file"], c.raw["line"], c.raw.get("col", 1)))
     for candidate in ordered:
         file = candidate.raw["file"]
         en = escape_en(candidate.en)
-        if (old := hardcoded.pop((file, en), None)) is not None:
+        if hardcoded.get((file, en)):
+            old = hardcoded[file, en].pop(0)
             yield {**old, "line": candidate.raw["line"]}
             continue
         key = (file, candidate.raw["member"] or "", en)
