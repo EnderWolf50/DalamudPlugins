@@ -173,7 +173,7 @@
     "fork": "EnderWolf50/TiltedPlugin",
     "upstream": "meoiswa/TiltedPlugin",
     "deployFolder": "Tilted",
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "NoClippy",
@@ -310,7 +310,7 @@
     "fork": "EnderWolf50/ffxiv-priceinsight",
     "upstream": "Kouzukii/ffxiv-priceinsight",
     "deployFolder": "PriceInsight",
-    "twPatch": 6
+    "twPatch": 7
   },
   {
     "folder": "Marketbuddy",
