@@ -48,3 +48,5 @@
 2026-12-01 第二次修正：使用者同意全部開工，並加入 Claude Sonnet 和 Haiku。翻譯主力改為 T3 `delegate_task` 的 `claude-sonnet-5-5` medium，Gemini 4 Neon 視五小時額度接一到兩個插件，Codex 恢復後加入。
 
 2026-12-01 第三次紀錄：每個插件的 lint 都要對最新用語表重掃，`scripts/zh_tw/sweep.py` 一次跑完全部。交叉審查照 `docs/zh-tw-localization-review-brief.md`，審查結果在 `.local/zh_tw/review/`，用 `apply_review.py` 套用。
+
+2026-12-01 交叉審查完成：每個插件都由翻譯者以外的另一家模型審過一次（Codex 審 Sonnet，Gemini 審 Sonnet，Sonnet 審 Gemini 與 Codex）。建議由協調者逐條或依規則篩選後以 `apply_review.py` 套用；沒套用的多半是加了原文沒有的內容，或台服資料查不到的名稱。之後一輪：InventoryTools 與 VFXEditor 剩餘的 P1、BOCCHI 繞過 I18N 的字串、BossMod 的副本模組提示、各插件的 P2。
