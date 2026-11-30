@@ -64,3 +64,9 @@ pre-craft	半成品	agent	Artisan, ChilledLeves
 sub-craft	半成品	agent	see pre-craft
 quick synth	簡易製作	agent	from Addon:220:0 Quick Synthesis
 breakpoint	品質門檻	agent	collectable quality threshold
+node	採集點	agent	gathering node
+timed node	限時採集點	agent	AllaganItemSearch
+ephemeral node	短暫採集點	agent	AllaganItemSearch
+boss	頭目	agent	general
+pin	釘選	agent	UI pin
+gardening	園藝	agent	the game has only the action 播種
