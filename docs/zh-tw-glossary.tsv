@@ -40,3 +40,5 @@ zone	區域	agent	from Addon:870:0 Region
 scrip	工票	agent	from the NPC 工票交易員
 mammet	魔法人偶	agent	from Addon:14326:0 託管魔法人偶
 waypoint	路徑點	agent	visland routes
+Dalamud	Dalamud	agent	not 衛月, a Mainland community name
+star	星號	agent	mark a recording as starred
