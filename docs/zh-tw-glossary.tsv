@@ -70,3 +70,8 @@ ephemeral node	短暫採集點	agent	AllaganItemSearch
 boss	頭目	agent	general
 pin	釘選	agent	UI pin
 gardening	園藝	agent	the game has only the action 播種
+undercut	削價	agent	market board
+listing	上架商品	agent	market board listing
+tax	稅金	agent	market tax
+retainer bell	傳喚鈴	agent	from Item:7064:0 Summoning Bell
+summoning bell	傳喚鈴	agent	from Item:7064:0
