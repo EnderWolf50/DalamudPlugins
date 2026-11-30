@@ -23,6 +23,9 @@ COLUMNS = ("id", "file", "line", "state", "priority", "en", "terms", "zh", "note
 STATES = ("translate", "hardcoded", "game-data", "preserve", "internal-id", "external-schema", "parser", "log", "review")
 PRIORITIES = ("P0", "P1", "P2", "-")
 MANIFEST_FIELDS = {"description": "Description", "punchline": "Punchline"}
+# The catalog class is TwLoc in a plugin whose own localization class is already named Loc.
+LOC_CLASSES = {"Loc", "TwLoc"}
+LOC_CALLS = {f"{name}.{method}" for name in LOC_CLASSES for method in ("T", "F")}
 IMGUI = {"ImGui", "ImUtf8", "ImRaii", "ImGuiComponents", "ImGuiEx", "ImGuiUtil"}
 IMGUI_IDS = {"BeginChild", "BeginPopup", "BeginPopupContextItem", "BeginPopupContextWindow", "BeginTabBar", "BeginTable",
              "Child", "EzTabBar", "GetID", "IconButton", "InvisibleButton", "LineCentered", "OpenPopup", "PushID", "PushId", "TabBar", "Table"}
@@ -84,7 +87,7 @@ class Candidate:
     @property
     def en(self) -> str:
         text = self.raw["text"]
-        wrapped = self.raw.get("call") in {"Loc.T", "Loc.F"}
+        wrapped = self.raw.get("call") in LOC_CALLS
         return text.split("##", 1)[0] if self.imgui or self.window_title or wrapped else text
 
 
@@ -160,7 +163,7 @@ def is_ui(c: Candidate) -> bool:
 RULES = [
     (lambda c: c.resx, "translate", "P1"),
     (lambda c: c.manifest, "hardcoded", "P0"),
-    (lambda c: c.raw.get("call") in {"Loc.T", "Loc.F"} and c.raw.get("argIndex") == 0, "translate", "P1"),
+    (lambda c: c.raw.get("call") in LOC_CALLS and c.raw.get("argIndex") == 0, "translate", "P1"),
     (is_log, "log", "-"),
     (is_external_schema, "external-schema", "-"),
     (lambda c: c.attribute == "HelpMessage" or c.target == "HelpMessage", "translate", "P0"),
@@ -291,7 +294,7 @@ def candidates(repo: Path, plugin: dict):
                 if (raw["attribute"] or "").removesuffix("Attribute") == "Command"}
     internal_name = plugin["internalName"]
     for raw in literals:
-        if (raw["member"] or "").split(".", 1)[0] == "Loc":
+        if (raw["member"] or "").split(".", 1)[0] in LOC_CLASSES:
             continue
         handler =(raw["file"], raw["member"]) in handlers or "Command" in (raw["member"] or "").rsplit(".", 1)[-1]
         yield Candidate(raw, handler, internal_name)
