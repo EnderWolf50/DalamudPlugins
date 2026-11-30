@@ -1,6 +1,6 @@
 # Porting a plugin to the Taiwan API 13 line
 
-How one plugin from `scripts/api13_port_targets.json` becomes an `api13` branch on its EnderWolf50 fork. The goal: the plugin at its last upstream revision that is still on Dalamud API 13 and still runs on the Taiwan client, with only the changes that client needs to work. No feature is added, changed or removed, and the interface is not translated.
+How one plugin from `scripts/api13_port_targets.json` becomes an `api13` branch on its EnderWolf50 fork. The goal: the plugin at its last upstream revision that is still on Dalamud API 13 and still runs on the Taiwan client, with only the changes that client needs to work. No feature is added, changed or removed, and the interface is not translated: that is a separate pass, `docs/zh-tw-localization.md`.
 
 `python scripts/api13_port.py setup <InternalName>` has already forked and cloned the plugin into `<home>/<upstream repo name>` with remotes `origin` (the fork), `upstream`, and `reference` (a known-working Traditional Chinese fork, one branch). `python scripts/api13_port.py survey <InternalName>` writes its entry in `.local/api13-survey.json`: the main project, the API transition commit and its first parent (`api13.last`), the reference fork's merge base with upstream, and the commits and files the reference changed since then.
 

@@ -1,0 +1,40 @@
+# 繁中介面計畫
+
+把 `plugins.json` 列的 49 個插件介面做成繁中。規則在 `docs/zh-tw-localization.md`，本檔只記順序、分工和進度。
+
+## 已定的事（2026-12-01）
+
+- 不搬 cycleapple 的譯文。遊戲術語取自台服資料，查不到的玩家用語由 agent 先挑、記進 `docs/zh-tw-glossary.tsv`，使用者事後再改。
+- 一般說明文字由 agent 直翻，不加字。manifest 的 description 只譯原文。
+- 保留英文原文：用翻譯檔，Dalamud 介面語言是 `tw` 時顯示中文。翻譯檔做不到的地方（attribute 參數）才寫死。
+- AutoLeve 本身已是中文（`AutoLeve/AutoLeve/MainWindow.cs:25`），只做術語核對。
+
+## 步驟
+
+1. 工具：`scripts/zh_tw/` 的 `glossary.py`、`cs_strings/`、`inventory.py`、`lint.py`，以及 `template/Loc.cs`。
+2. 試做：NoClippy（翻譯檔路線）和 Hunty（上游 resx 路線，含 `tw` 對到 `zh-TW`）。走完盤點、翻譯、lint、build、部署，等使用者在遊戲內用中英兩種介面各看一次。
+3. 第一批，`.cs` 15 個以內：AdventurerInNeed、Skippy、vfaux、MultiHit、ARealmRecorded、JustBackup、TiltedPlugin、PriceInsight（`ffxiv-priceinsight`）、Marketbuddy、MarketBoardPlugin。
+4. 第二批，16 到 45 個：Honorific、Gearsetter、DeathRecap（`ffxiv-deathrecap`）、NecroLens、SimpleHeels、EurekaTrackerAutoPopper、NotificationMaster、SortaKinda、TextAdvance、ChilledLeves。
+5. 第三批，46 到 150 個：visland（`ffxiv_visland`）、PocketRecorder、Saucy、AutoDuty、YesAlready、vnavmesh（`ffxiv_navmesh`）、Artisan、AutoHook、CustomizePlus、AllaganItemSearch、Lifestream、AllaganMarket。
+6. 大插件，先翻 P0/P1（主要介面、錯誤、通知、指令說明），P2 視情況：BOCCHI、ICE、Glamourer、AutoRetainer、GatherBuddyReborn、RotationSolverReborn、SimpleTweaksPlugin、Questionable、Brio、Penumbra、InventoryTools、VFXEditor、ffxiv_bossmod、BossModReborn。
+7. AutoLeve 術語核對。
+
+每個插件一個單位：盤點、翻譯、`lint.py` 零錯誤、`scripts/build_plugins.py` 通過、提交推送到 fork、調高 `twPatch`。每批部署後交使用者遊戲內確認，確認後才走 `scripts/publish.py`。
+
+## 分工
+
+2026-12-01 的用量：Codex 五小時已用 19%、每週已用 3%（`~/.codex/sessions` 最新紀錄的 `rate_limits`）。Antigravity 的 Gemini 每週剩 78%、五小時剩 99%，Claude 與 GPT 群組兩者都剩 100%（`agy -p /usage --output-format json`）。Claude 本身的訂閱額度沒有查詢管道，依使用者指示多保留。
+
+- Codex `gpt-6.2-sol` high：工具與程式碼改動（套 `Loc`、改 resx 對應）。
+- Antigravity `claude-opus-5-5` high：翻譯文字。用的是 Antigravity 的 Claude 群組額度，不吃本機 Claude 訂閱。
+- Antigravity `gemini-4-neon` high：翻譯與程式碼的第二意見審查，跟實作者不同廠商。
+- 本機 Claude：協調、驗收、寫紀錄。
+- 同時最多 5 個子任務。某家額度用完就停掉那條，改由另一家接手並註明。
+
+## 進度
+
+| 步驟 | 狀態 | 紀錄 |
+|---|---|---|
+| 1 工具 | 進行中 | |
+| 2 試做 | 未開始 | |
+| 3 到 7 | 未開始 | |
