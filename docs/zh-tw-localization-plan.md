@@ -40,4 +40,8 @@
 | 1 工具 | 完成 | `b1e2def`、`14eba93`、`7ac1dc5`、`de9505f` |
 | 2 試做 | 等遊戲內確認 | NoClippy `2003a48`、`77662cb`，0.5.0.1902；Hunty `31726cd`、`d7e4502`，1.3.5.202。兩者已部署到 deploy root |
 | 3 第一批 | 10/10 已部署，等遊戲內確認 | AdventurerInNeed 1.5.0.402、Skippy 1.2.2.602、vfaux 0.0.0.1002、TiltedPlugin 4.3.0.102、PriceInsight 2.11.3.7、Marketbuddy 0.2.4.3、MarketBoardPlugin 1.11.0.2、MultiHit 0.0.4.3、ARealmRecorded 1.0.1.502、JustBackup 1.1.1.202 |
-| 4 到 7 | 未開始 | |
+| 4 第二批 | 10/10 已部署，等遊戲內確認 | Honorific 1.7.1.202、Gearsetter 4.0.0.3、DeathRecap 1.13.2.102、NecroLens 1.0.8.1002、SimpleHeels 0.11.0.1902、EurekaTrackerAutoPopper 1.5.9.502、NotificationMaster 2.1.1.1102、SortaKinda 2.1.1.502、TextAdvance 3.2.4.702、ChilledLeves 1.0.1.1802 |
+| 5 第三批 | 進行中 | 已提交未部署：visland `f16dcf5`、Saucy `15ac03b`、YesAlready `2330158`、vnavmesh `e48b82d`。PocketRecorder 自帶 `zh-TW.json`，改為核對它而不重翻 |
+| 6、7 | 未開始 | |
+
+2026-12-01 第二次修正：使用者同意全部開工，並加入 Claude Sonnet 和 Haiku。翻譯主力改為 T3 `delegate_task` 的 `claude-sonnet-5-5` medium，Gemini 4 Neon 視五小時額度接一到兩個插件，Codex 恢復後加入。
