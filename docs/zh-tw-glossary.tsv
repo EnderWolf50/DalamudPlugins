@@ -36,3 +36,7 @@ nameplate	名牌	agent	from Addon:7512:0 名牌設定
 vanilla	原生	agent	the unmodified game
 DTR bar	基本情報列	agent	the server info bar; Addon:7680:0 Server Info Settings is 基本情報設定
 server info bar	基本情報列	agent	see DTR bar
+zone	區域	agent	from Addon:870:0 Region
+scrip	工票	agent	from the NPC 工票交易員
+mammet	魔法人偶	agent	from Addon:14326:0 託管魔法人偶
+waypoint	路徑點	agent	visland routes
