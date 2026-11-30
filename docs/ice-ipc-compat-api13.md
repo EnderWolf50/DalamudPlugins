@@ -1,18 +1,18 @@
 # 修正 ICE 與 Artisan、AutoHook 的 IPC 落差（API 13）
 
-> 2026-11-30 起，registry 改從 `api13` 分支發布 ICE 0.0.73.39，`api13-latest` 不再發布。這份計畫只在要恢復 1.0.0.7 回移植版時才適用。`AH6_` 預設的問題已在 ICE 端處理（單元 3），AutoHook 不用改。
+> 2026-11-30 起，registry 從 `api13-latest` 發布 ICE 1.0.0.702（使用者要求在遊戲內檢查前先發布），`api13` 的 0.0.73.39 不再發布。底下的完成條件都還沒在遊戲裡確認。`AH6_` 預設的問題已在 ICE 端處理（單元 3），AutoHook 不用改。
 
 目標：讓 `api13-latest` 分支的 ICE 1.0.0.7 在台服 7.3 上正確驅動你安裝的 Artisan 和 AutoHook。
 目前 ICE 會載入、會跑任務，但有三組 IPC 呼叫靜默失敗。ICE 用 `SafeWrapper.AnyException` 包住這些呼叫，所以不會報錯，只會沒有效果。
 
-路徑以 home repo 為根。`api13/`、`ICE/` 開頭的路徑和 `python api13/...` 指令都在 `api13-latest` 的 checkout 底下，指令從那裡執行。2026-11-30 起它是 worktree `Ices-Cosmic-Exploration-latest/`，`Ices-Cosmic-Exploration/` 本身留在發布用的 `api13`。
+路徑以 home repo 為根。`api13/`、`ICE/` 開頭的路徑和 `python api13/...` 指令都在 `Ices-Cosmic-Exploration/` 底下，指令從那裡執行。這個 checkout 切在 `api13-latest`。
 
 ## 回來時先確認狀態
 
 1. 確認分支和未提交的變更：
 
 	```bash
-	git -C Ices-Cosmic-Exploration-latest status --short --branch
+	git -C Ices-Cosmic-Exploration status --short --branch
 	```
 
 	預期在 `api13-latest`，追蹤你的 fork `origin/api13-latest`，沒有未 commit 的變更。`Ices-Cosmic-Exploration/docs/TW_API13_CHANGES.md` 記錄移植內容和 7.3 的證據。
