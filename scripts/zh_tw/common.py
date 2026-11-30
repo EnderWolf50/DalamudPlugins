@@ -47,8 +47,13 @@ TEMPLATE_TAG_RE = re.compile(
     r"<(?:If|Else|Switch|Case|Value|TwoDigitValue|Num|Hex|String|Highlight|Format|Time|Sheet|SheetEn|Noun|Split|Head|Clickable|ObjectParameter|IntegerParameter|StringParameter|PlayerParameter|TopLevelParameter)\b"
 )
 
-_TSV_UNESCAPE_RE = re.compile(r"\\([\\ntr])")
+_TSV_UNESCAPE_RE = re.compile(r"\\(?:([\\ntr])|u([0-9a-fA-F]{4}))")
 _TSV_UNESCAPE_MAP = {"\\": "\\", "n": "\n", "t": "\t", "r": "\r"}
+_CONTROL_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
+
+
+def _escape_controls(text: str) -> str:
+    return _CONTROL_RE.sub(lambda m: "\\u%04x" % ord(m.group()), text)
 
 
 def resolve_home(home: str | Path | None) -> Path:
@@ -89,7 +94,7 @@ def escape_index_cell(text: str) -> str:
 
 def escape_tsv(text: str) -> str:
     """Escape backslash, newline, carriage return, and tab for inventory TSV."""
-    return (
+    return _escape_controls(
         text.replace("\\", "\\\\")
         .replace("\r", "\\r")
         .replace("\n", "\\n")
@@ -99,7 +104,7 @@ def escape_tsv(text: str) -> str:
 
 def unescape_tsv(text: str) -> str:
     """Reverse escape_tsv() in a single pass."""
-    return _TSV_UNESCAPE_RE.sub(lambda m: _TSV_UNESCAPE_MAP[m.group(1)], text)
+    return _TSV_UNESCAPE_RE.sub(lambda m: _TSV_UNESCAPE_MAP[m.group(1)] if m.group(1) else chr(int(m.group(2), 16)), text)
 
 
 def load_glossary(home: Path) -> dict[str, dict[str, str]]:
@@ -160,7 +165,7 @@ def parse_terms_field(terms_str: str) -> list[tuple[str, str, str]]:
 
 def escape_en(text: str) -> str:
     """Escape inventory `en` text: newlines (any style) as `\\n`, tabs as `\\t`, backslashes doubled."""
-    return text.replace("\\", "\\\\").replace("\r\n", "\n").replace("\r", "\n").replace("\n", "\\n").replace("\t", "\\t")
+    return _escape_controls(text.replace("\\", "\\\\").replace("\r\n", "\n").replace("\r", "\n").replace("\n", "\\n").replace("\t", "\\t"))
 
 
 def row_id(file: str, member: str, en: str, occurrence: int) -> str:

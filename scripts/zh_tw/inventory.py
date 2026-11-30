@@ -24,13 +24,15 @@ STATES = ("translate", "hardcoded", "game-data", "preserve", "internal-id", "ext
 PRIORITIES = ("P0", "P1", "P2", "-")
 MANIFEST_FIELDS = {"description": "Description", "punchline": "Punchline"}
 IMGUI = {"ImGui", "ImUtf8", "ImRaii", "ImGuiComponents", "ImGuiEx", "ImGuiUtil"}
-IMGUI_IDS = {"BeginChild", "BeginTabBar", "BeginTable", "Child", "GetID", "InvisibleButton", "PushID", "PushId", "TabBar", "Table"}
+IMGUI_IDS = {"BeginChild", "BeginPopup", "BeginPopupContextItem", "BeginPopupContextWindow", "BeginTabBar", "BeginTable",
+             "Child", "EzTabBar", "GetID", "InvisibleButton", "LineCentered", "OpenPopup", "PushID", "PushId", "TabBar", "Table"}
 LOG_LEVELS = {"Verbose", "Trace", "Debug", "Information", "Info", "Warn", "Warning", "Error", "Fatal", "Critical"}
 LOG_METHODS = {"Log", "PrintLog"} | {"Log" + level for level in LOG_LEVELS}
 STRING_MATCHERS = {"Contains", "StartsWith", "EndsWith", "Equals", "IndexOf", "LastIndexOf", "Replace"}
 TOOLTIPS = {"Tooltip", "SetTooltip", "SetItemTooltip", "HelpMarker"}
 FILENAME = re.compile(r"[^<>:\"|?*\n]+\.(?:bin|cfg|conf|csv|dat|dds|dll|exe|gif|ini|jpe?g|json|log|png|resx|svg|toml|tsv|txt|webp|xml|ya?ml|zip)", re.I)
 IDENTIFIER = re.compile(r"[\w.]+")
+FORMAT_TOKEN = re.compile(r"%[-+ #0]*\d*(?:\.\d*)?[a-zA-Z%]|\{\d+(?:,[^{}:]+)?(?::[^{}]*)?\}")
 PLACEHOLDER = re.compile(r"\{\d+(?:,[^{}:]+)?(?::[^{}]*)?\}")
 DEBUG_UI = re.compile(r"Debug|Dev|Test|(?:^|/)(?:debug|dev|tests?)(?=/|$)")
 
@@ -75,7 +77,7 @@ class Candidate:
         if self.imgui and self.method == "Begin":
             return True
         enclosing_type = (self.raw.get("member") or "").rpartition(".")[0]
-        return self.method == "base" and (enclosing_type.endswith("Window") or "##" in self.raw["text"])
+        return self.method == "base" and ("Window" in enclosing_type or "##" in self.raw["text"])
 
     @property
     def en(self) -> str:
@@ -90,7 +92,7 @@ def is_log(c: Candidate) -> bool:
         c.created_type.endswith("Exception")
         or c.method == "base" and (c.raw["member"] or "").rpartition(".")[0].endswith("Exception")
         or c.method in LOG_METHODS
-        or {"Log", "PluginLog"}.intersection(receivers)
+        or {"Log", "PluginLog", "InternalLog"}.intersection(receivers)
     )
 
 
@@ -111,7 +113,9 @@ def is_preserved(c: Candidate) -> bool:
     text = c.en.strip()
     prose = PLACEHOLDER.sub("", text).replace(f"[{c.internal_name}]", "")
     return (
-        c.attribute in {"Command", "EzIPC", "Signature"}
+        c.attribute in {"Command", "EzIPC"} or "Signature" in c.attribute
+        or c.created_type == "AsmPatch"
+        or sum(ch.isalpha() for ch in FORMAT_TOKEN.sub("", text)) <= 1
         or any("ipc" in part.lower() for part in c.call_parts)
         or c.method in {"ScanText", "ScanModule", "ScanData", "ScanAllText"}
         or c.created_type == "WindowSystem"
@@ -175,7 +179,7 @@ def classify(candidate: Candidate) -> tuple[str, str]:
 
 def json_manifest(source: str):
     decoder = json.JSONDecoder()
-    if not isinstance(decoder.decode(source), dict):
+    if not isinstance(decoder.decode(re.sub(r",(\s*[}\]])", r"\1", source)), dict):
         raise ValueError("expected a manifest object")
     whitespace = re.compile(r"\s*")
     offset = source.index("{") + 1

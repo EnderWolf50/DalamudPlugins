@@ -9,3 +9,6 @@ Chat Log	訊息視窗	agent	from Addon:1096:0 訊息視窗設定; Addon:12281:0 
 encounter	戰鬥	agent	NoClippy stats
 slidecasting	滑步詠唱	agent	NoClippy
 desync	不同步	agent	NoClippy
+plugin	插件	agent	Dalamud plugins; 外掛 reads as cheating software
+replay	回顧記錄	agent	from Addon:3055:0 Duty Records
+flytext	跳出文字	agent	from Addon:7679:0 顯示跳出文字
