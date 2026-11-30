@@ -103,3 +103,10 @@ collection	合集	agent	Penumbra collection
 crest	徽章	agent	from Addon:2686 顯示徽章
 visor	面罩	agent	from item names such as 亞拉戈精準面罩
 wetness	濕衣效果	agent	from Addon:8200 開啟濕衣效果
+texture	貼圖	agent	Penumbra
+model	模型	agent	Penumbra
+material	材質	agent	Penumbra file type; the game 必要素材 is a crafting material
+shader	著色器	agent	Penumbra
+mod pack	模組包	agent	Penumbra
+redraw	重繪	agent	Penumbra
+option group	選項群組	agent	Penumbra

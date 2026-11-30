@@ -309,7 +309,11 @@ def candidates(repo: Path, plugin: dict):
     yield from resx_candidates(repo, internal_name, Path(plugin["project"]).parent.as_posix())
 
 
-def inventory_rows(repo: Path, plugin: dict, previous: dict[str, dict]):
+# A note saying the literal is translated where it is drawn exempts it from the unwrapped report.
+WRAPPED_ELSEWHERE = re.compile(r"at use|where (?:it is )?drawn|at draw|display", re.I)
+
+
+def inventory_rows(repo: Path, plugin: dict, previous: dict[str, dict], unwrapped: list[dict]):
     occurrences = Counter()
     hardcoded: dict[tuple[str, str], list[dict]] = defaultdict(list)
     for row in sorted(previous.values(), key=lambda row: int(row.get("line") or 0)):
@@ -335,10 +339,15 @@ def inventory_rows(repo: Path, plugin: dict, previous: dict[str, dict]):
             priority = "-"
         elif priority == "-":
             priority = "P2" if DEBUG_UI.search(file + "/" + key[1]) else "P1"
-        yield {
+        row = {
             "id": identifier, "file": file, "line": candidate.raw["line"], "state": state, "priority": priority,
             "en": en, "terms": old.get("terms", ""), "zh": old.get("zh", ""), "note": old.get("note", ""),
         }
+        first_loc_argument = candidate.raw.get("call") in LOC_CALLS and candidate.raw.get("argIndex") == 0
+        if (state == "translate" and row["zh"] and not candidate.resx and not first_loc_argument
+                and not WRAPPED_ELSEWHERE.search(row["note"])):
+            unwrapped.append(row)
+        yield row
 
 
 def write_inventory(output: Path, rows: list[dict]) -> None:
@@ -373,7 +382,8 @@ def main() -> int:
         if output.exists():
             with output.open(encoding="utf-8", newline="") as stream:
                 previous = {row["id"]: row for row in csv.DictReader(stream, delimiter="\t")}
-        rows = list(inventory_rows(repo, plugin, previous))
+        unwrapped: list[dict] = []
+        rows = list(inventory_rows(repo, plugin, previous, unwrapped))
         write_inventory(output, rows)
     except (OSError, ValueError, ExpatError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"{parser.prog}: {error}\n")
@@ -383,6 +393,11 @@ def main() -> int:
     print(f"{plugin['folder']}: {len(rows)} rows in {output}")
     print("States " + ", ".join(f"{key}={states[key]}" for key in STATES))
     print("Priorities " + ", ".join(f"{key}={priorities[key]}" for key in PRIORITIES))
+    if unwrapped:
+        print(f"{len(unwrapped)} translated row(s) are not the first argument of Loc.T/Loc.F; wrap them,"
+              " or say in `note` where they are translated (\"wrapped at use\"):")
+        for row in unwrapped[:20]:
+            print(f"  {row['file']}:{row['line']} [{row['id']}] {row['en'][:70]}")
     return 0
 
 
