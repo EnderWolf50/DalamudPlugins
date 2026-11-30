@@ -25,14 +25,16 @@
 
 	預期 `Build succeeded.`、`DalamudApiLevel 13`。`ICE.dll` 每次重新建置都會顯示 differs，因為 `ICE.csproj` 把建置時間寫進 `InformationalVersion`。
 
-3. 在遊戲裡跑一次 IPC 探測，作為修改前的基準：`/ice d` → **API13** → **IPC Probe** → **Run IPC probe**。結果寫在 ICE 設定目錄的 `api13-ipc-probe-<時間>.txt`。2026-11-27 的基準是 60 Ok、1 Mismatch、25 NotRegistered。
+3. 在遊戲裡跑一次 IPC 探測，作為修改前的基準：`/ice d` → **API13** → **IPC Probe** → **Run IPC probe**。結果寫在 ICE 設定目錄的 `api13-ipc-probe-<時間>.txt`。2026-11-27 的基準是 60 Ok、1 Mismatch、25 NotRegistered。那次量的時候裝的是 cycleapple 的 Artisan 4.0.4.26，不是我們的 Artisan（見「已確認的事實」）。其他提供方當時裝的是哪一版沒有紀錄。所以這組數字不能當成我們這套插件的基準，改裝我們的版本後要重跑一次。
 
 ## 已確認的事實
 
-這些都在 2026-11-27 查過，修改時直接採用。
+這些都在 2026-11-27 查過，Artisan 的三點在 2026-11-30 依 git 歷史更正。修改時直接採用。
 
 - **AutoHook 換餌型別不符。** 探測結果是 `Mismatch AutoHook.SwapBaitById (UInt32) -> Task<Boolean>` 對上提供方的 `(UInt32) -> Boolean`。提供方原始碼在 `AutoHook/AutoHook/IPC/AutoHookIPC.cs:123`，分支 `api13`。
-- **Artisan 沒有 ICE 用的設定介面。** 你安裝的 Artisan 是 `%APPDATA%\FFXIVSimpleLauncher\Dalamud\Config\installedPlugins\Artisan\4.0.4.26`。它沒有註冊 `ChangeSolver`、`ChangeFood`、`ChangePotion`、`ChangeManual`、`ChangeSquadronManual`、`ChangeExpert*`、`ChangeStandard*`，以及全部的 `SetTemp*BackToNormal`。它在 `Artisan.IPC.IPC` 類別提供的是：
+- **2026-11-27 裝的 Artisan 是 cycleapple 的 build。** 當時的 `%APPDATA%\FFXIVSimpleLauncher\Dalamud\Config\installedPlugins\Artisan\4.0.4.26` 來自 cycleapple 的 `api13-tw`。那邊的 4.0.4.26 從 `68fc306`（2026-08-25）用到 `00cfbe6`（2026-11-18）。上游的 4.0.4.26 是 2026-01-09 的 API 14 版本，台服載不進去。這個 build 沒有註冊 `ChangeSolver`、`ChangeFood`、`ChangePotion`、`ChangeManual`、`ChangeSquadronManual`、`ChangeExpert*`、`ChangeStandard*`，以及全部的 `SetTemp*BackToNormal`。
+- **我們的 Artisan 只有 solver 的介面。** `Artisan/` 的 `api13`（上游 PunishXIV `feff539`）原本一個 ICE 用的設定介面都沒有。`58bd261` 移植了上游 `ec34db6` 的 `ChangeSolver(uint, string, bool)` 和 `SetTempSolverBackToNormal(uint)`（`Artisan/Artisan/IPC/IPC.cs:55-56`），型別和 ICE 的訂閱一致（`ICE/IPC/ArtisanIPC.cs:26-27`）。其他介面都是上游在 7.4（`9af5d3a`）之後才加的，沒有移植：`ChangeFood`、`ChangePotion`、`ChangeManual`、`ChangeSquadronManual` 在 `c95b319`（2026-02-23），`ChangeExpert*` 在 `eb9c9e6`（2026-03-04），`ChangeStandard*` 在 `f48c269`（2026-04-22）。
+- **`SetTemporary*` 只有 cycleapple 有。** cycleapple 的 build 在 `Artisan.IPC.IPC` 類別提供下列方法。它們來自 cycleapple 的 `13eaa83`，上游沒有，我們的 Artisan 也沒有採用（`Artisan/docs/TW_API13_CHANGES.md`，Reference fork changes not taken）。單元 2 留作紀錄的舊步驟用的就是這份清單：
 	- `SetTemporarySolver(uint recipeId, string solverName) -> bool`
 	- `SetTemporaryFood(uint recipeId, uint itemId, bool hq) -> bool`
 	- `SetTemporaryPotion(uint recipeId, uint itemId, bool hq) -> bool`
