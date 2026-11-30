@@ -105,7 +105,7 @@
     "fork": "EnderWolf50/GatherBuddyReborn",
     "upstream": "FFXIV-CombatReborn/GatherBuddyReborn",
     "deployFolder": "GatherBuddyReborn",
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "Honorific",
