@@ -39,6 +39,7 @@ from common import (
     load_glossary,
     load_sheets,
     normalize_en,
+    parse_terms_field,
     resolve_home,
     strip_game_tags,
     unescape_tsv,
@@ -695,11 +696,17 @@ def cmd_scan(args: argparse.Namespace) -> int:
             rows_scanned += 1
             en_text = unescape_tsv(parts[idx_en])
             matched_terms = _find_terms_in_text(en_text, trie)
+            rejected = {
+                normalize_en(en_term[1:])
+                for en_term, _tw, _ref in parse_terms_field(parts[idx_terms])
+                if en_term.startswith("!")
+            }
             if matched_terms:
                 rows_matched += 1
                 entries: list[str] = []
                 for term in matched_terms:
-                    entries.extend(term.format_entries())
+                    mark = "!" if normalize_en(term.display_en) in rejected else ""
+                    entries.extend(mark + entry for entry in term.format_entries())
                     freq[term.display_en] += 1
                     total_term_hits += 1
                 parts[idx_terms] = ";".join(entries)

@@ -230,6 +230,8 @@ def lint_plugin(plugin_folder: str, home: Path, write_catalog: bool) -> int:
             grouped_display: dict[str, str] = {}
             grouped_cands: dict[str, list[str]] = defaultdict(list)
             for en_term, tw_part, _ref in parse_terms_field(row.terms):
+                if en_term.startswith("!"):
+                    continue
                 norm = normalize_en(en_term)
                 if not norm:
                     continue

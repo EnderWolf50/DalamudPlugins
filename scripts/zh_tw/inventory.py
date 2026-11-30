@@ -294,7 +294,7 @@ def inventory_rows(repo: Path, plugin: dict, previous: dict[str, dict]):
             priority = "P2" if DEBUG_UI.search(file + "/" + key[1]) else "P1"
         yield {
             "id": identifier, "file": file, "line": candidate.raw["line"], "state": state, "priority": priority,
-            "en": en, "terms": "", "zh": old.get("zh", ""), "note": old.get("note", ""),
+            "en": en, "terms": old.get("terms", ""), "zh": old.get("zh", ""), "note": old.get("note", ""),
         }
 
 

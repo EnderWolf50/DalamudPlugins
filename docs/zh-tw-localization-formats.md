@@ -34,7 +34,7 @@ Written by `inventory.py`, terms added by `glossary.py scan`, translations added
 | `state` | `translate`, `hardcoded`, `game-data`, `preserve`, `internal-id`, `external-schema`, `parser`, `log` or `review` (not yet classified). |
 | `priority` | `P0` (chat, notifications, errors shown to players, command help, window titles, manifest), `P1` (configuration and main windows), `P2` (debug and developer UI), `-` for states that are not translated. |
 | `en` | The visible English: for an ImGui label, the part before the first `##`. Backslash escapes `\n`, `\t`, `\\`. |
-| `terms` | `;`-separated `English=台服#Sheet:row:col` for each game term found, or `English=台服#glossary` for a `docs/zh-tw-glossary.tsv` entry. Several renderings of one term list each. |
+| `terms` | `;`-separated `English=台服#Sheet:row:col` for each game term found, or `English=台服#glossary` for a `docs/zh-tw-glossary.tsv` entry. Several renderings of one term list each. A match that is not the game term in this sentence (`Logging` as the botanist class's 「採伐」 in "Enable Logging") is rejected by prefixing its English with `!`; `lint.py` skips it, and `inventory.py` and `glossary.py scan` keep the mark on later runs. Every other term must appear in `zh` as one of its renderings. |
 | `zh` | The translation, same escapes, same placeholders. |
 | `note` | Free text. |
 
