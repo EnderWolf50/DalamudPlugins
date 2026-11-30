@@ -31,6 +31,8 @@
 - 本機 Claude：協調、驗收、寫紀錄。
 - 同時最多 5 個子任務。某家額度用完就停掉那條，改由另一家接手並註明。
 
+2026-12-01 修正：Antigravity 的 Claude 群組額度很小，兩個試做任務就用掉五小時的全部與每週的一半，試做因此中斷。Codex 的提取工具任務也用掉五小時額度約 42%（19% 到 61%）。之後翻譯改由 Gemini 4 Neon 和 Codex 輪流承擔，Antigravity 的 Opus 只留給審查，並在每批開始前用 `agy -p /usage --output-format json` 和 Codex 最新 session 的 `rate_limits` 重新分配。
+
 ## 進度
 
 | 步驟 | 狀態 | 紀錄 |
