@@ -17,7 +17,7 @@ from collections import defaultdict
 from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent
-ERROR = re.compile(r"\[([0-9a-f]{10})\]: term '([^']+)' missing (?:glossary )?rendering")
+ERROR = re.compile(r"\[([0-9a-f]{10})\]: term '([^']+)' missing (?:any |glossary )?rendering")
 
 for folder in sys.argv[1:]:
     lint = subprocess.run([sys.executable, str(TOOLS / "lint.py"), folder], capture_output=True, text=True, encoding="utf-8")
