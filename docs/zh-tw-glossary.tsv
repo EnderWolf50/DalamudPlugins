@@ -25,7 +25,7 @@ aggro	仇恨	agent	NecroLens
 hit box	判定範圍	agent	NecroLens
 passage	傳送點	agent	deep dungeon exit; PotD 傳送石塚, HoH 傳送燈籠
 toast	快顯通知	agent	Dalamud toast notifications
-instance	分線	agent	zone instance
+zone instance	分線	agent	plain instance is often a duty (副本) or a program instance
 pull timer	開怪倒數	agent	EurekaTrackerAutoPopper
 gizmo	操控器	agent	SimpleHeels 3D handle
 mob	魔物	agent	NotificationMaster
@@ -109,3 +109,4 @@ shader	著色器	agent	Penumbra
 mod pack	模組包	agent	Penumbra
 redraw	重繪	agent	Penumbra
 option group	選項群組	agent	Penumbra
+gimmick	機關	agent	duty mechanics objects
