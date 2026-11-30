@@ -2,7 +2,7 @@
 
 Usage: python scripts/zh_tw/seed.py <from folder> <to folder>
 
-For every `translate` row of <to> without `zh`, copies `zh` (and `terms` when <to> has none)
+For every P0/P1 `translate` row of <to> without `zh`, copies `zh` (and `terms` when <to> has none)
 from a `translate` row of <from> with the same `en`. English with more than one translation in
 <from> is skipped and listed. Sister plugins (BossModReborn and ffxiv_bossmod) share most text.
 """
@@ -31,6 +31,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("source")
     parser.add_argument("target")
+    parser.add_argument("--priorities", default="P0,P1", type=lambda value: set(value.split(",")),
+                        help="priorities to fill, comma separated (default P0,P1: P2 rows stay unwrapped)")
     args = parser.parse_args()
 
     _, source_rows = read(args.source)
@@ -44,6 +46,8 @@ def main() -> int:
     ambiguous: set[str] = set()
     for row in rows:
         if row["state"] != "translate" or row["zh"] or row["en"] not in known:
+            continue
+        if row["priority"] not in args.priorities:
             continue
         if len(known[row["en"]]) > 1:
             ambiguous.add(row["en"])
