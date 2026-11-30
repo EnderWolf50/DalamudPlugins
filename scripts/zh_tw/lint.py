@@ -248,6 +248,20 @@ def lint_plugin(plugin_folder: str, home: Path, write_catalog: bool) -> int:
             variants = ", ".join(f"{z!r} ({locs[0]})" for z, locs in sorted(zh_map.items()))
             errors.append(f"conflicting zh for duplicate translate key {en_key!r}: {variants}")
 
+    sources: dict[str, str] = {}
+    for row in rows:
+        if row.state != "hardcoded" or not row.zh:
+            continue
+        if row.file not in sources:
+            source = plugin_root / row.file
+            sources[row.file] = source.read_text(encoding="utf-8-sig") if source.is_file() else ""
+        escaped = row.zh.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
+        source_text = sources[row.file]
+        if row.zh not in source_text and escaped not in source_text and not all(
+            line.strip() in source_text for line in row.zh.splitlines()
+        ):
+            errors.append(f"{row.loc}: hardcoded zh is not in the source; write it in place: {row.zh!r}")
+
     if write_catalog:
         if has_conflicts:
             errors.append("--write-catalog skipped because duplicate translate keys have conflicting zh")

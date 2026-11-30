@@ -96,9 +96,13 @@ def is_log(c: Candidate) -> bool:
     )
 
 
+# Dalamud UiLanguage codes and .NET culture names the plugin switches on.
+CULTURE_CODE = re.compile(r"(?:tw|zh|en|ja|de|fr|ko|zh-(?:TW|CN|Hans|Hant)|en-US)")
+
+
 def is_internal_id(c: Candidate) -> bool:
     index = c.raw.get("argIndex")
-    return c.raw["text"].startswith("##") or c.imgui and (
+    return c.raw["text"].startswith("##") or CULTURE_CODE.fullmatch(c.raw["text"]) or c.imgui and (
         c.method in IMGUI_IDS and index == 0 or c.method == "Columns" and index == 1
     )
 
