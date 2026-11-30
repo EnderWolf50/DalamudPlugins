@@ -6,7 +6,7 @@
     "fork": "EnderWolf50/AdventurerInNeed",
     "upstream": "Caraxi/AdventurerInNeed",
     "deployFolder": "AdvanturerInNeed",
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "ARealmRecorded",
@@ -246,7 +246,7 @@
       "AssemblyVersion=0.0.0.10",
       "FileVersion=0.0.0.10"
     ],
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "TextAdvance",
@@ -319,7 +319,7 @@
     "fork": "EnderWolf50/Marketbuddy",
     "upstream": "PunishXIV/Marketbuddy",
     "deployFolder": "Marketbuddy",
-    "twPatch": 2
+    "twPatch": 3
   },
   {
     "folder": "Skippy",
@@ -328,7 +328,7 @@
     "fork": "EnderWolf50/Skippy",
     "upstream": "BoxuChan/Skippy",
     "deployFolder": "Skippy",
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "EurekaTrackerAutoPopper",
@@ -355,7 +355,7 @@
     "fork": "EnderWolf50/MarketBoardPlugin",
     "upstream": "fmauNeko/MarketBoardPlugin",
     "deployFolder": "MarketBoardPlugin",
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "NecroLens",

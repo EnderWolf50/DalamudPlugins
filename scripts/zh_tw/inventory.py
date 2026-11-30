@@ -138,7 +138,7 @@ def is_primary_ui(c: Candidate) -> bool:
                         "ShowQuestToast", "ShowErrorToast"}
         or c.method.startswith("Print") and {"Chat", "ChatGui"}.intersection(c.call_parts[:-1])
         or {"Notify", "ToastGui"}.intersection(c.call_parts[:-1])
-        or c.created_type == "Notification" and c.target in {"Title", "Content", "MinimizedText"}
+        or c.created_type in {"Notification", ""} and c.target in {"Title", "Content", "MinimizedText"}
     )
 
 
@@ -149,7 +149,7 @@ def is_ui(c: Candidate) -> bool:
 # First match wins. Help prose can start with a command followed by its explanation.
 RULES = [
     (lambda c: c.resx, "translate", "P1"),
-    (lambda c: c.manifest, "translate", "P0"),
+    (lambda c: c.manifest, "hardcoded", "P0"),
     (lambda c: c.raw.get("call") in {"Loc.T", "Loc.F"} and c.raw.get("argIndex") == 0, "translate", "P1"),
     (is_log, "log", "-"),
     (is_external_schema, "external-schema", "-"),
