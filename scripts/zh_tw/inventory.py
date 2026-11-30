@@ -80,7 +80,8 @@ class Candidate:
     @property
     def en(self) -> str:
         text = self.raw["text"]
-        return text.split("##", 1)[0] if self.imgui or self.window_title else text
+        wrapped = self.raw.get("call") in {"Loc.T", "Loc.F"}
+        return text.split("##", 1)[0] if self.imgui or self.window_title or wrapped else text
 
 
 def is_log(c: Candidate) -> bool:
@@ -304,7 +305,7 @@ def inventory_rows(repo: Path, plugin: dict, previous: dict[str, dict]):
         state, priority = classify(candidate)
         old = previous.get(identifier, {})
         state = old.get("state", state)
-        if candidate.raw.get("call") in {"Loc.T", "Loc.F"} and old.get("priority") not in (None, "", "-"):
+        if old.get("priority") not in (None, "", "-"):
             priority = old["priority"]
         if state not in {"translate", "hardcoded"}:
             priority = "-"

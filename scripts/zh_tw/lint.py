@@ -276,7 +276,7 @@ def lint_plugin(plugin_folder: str, home: Path, write_catalog: bool) -> int:
 
     for row in rows:
         # Error: CJK in `en`.
-        if _CJK_RE.search(row.en):
+        if row.state in ("translate", "hardcoded") and _CJK_RE.search(row.en):
             errors.append(f"{row.loc}: CJK character in en: {row.en!r}")
 
         # Coverage warning tracking: translate rows at P0/P1 without zh.
