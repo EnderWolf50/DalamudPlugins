@@ -95,3 +95,11 @@ spawn	生成	agent	Brio actors
 free camera	自由鏡頭	agent	Brio
 tweak	調整	agent	SimpleTweaks; the plugin name stays English
 experience bar	經驗值條	agent	SimpleTweaks
+design	設計	agent	Glamourer design; the game 肖像設計 is a portrait
+customization	外貌	agent	from Lobby:104 Appearance
+automation	自動化	agent	Glamourer
+mod	模組	agent	Penumbra mods
+collection	合集	agent	Penumbra collection
+crest	徽章	agent	from Addon:2686 顯示徽章
+visor	面罩	agent	from item names such as 亞拉戈精準面罩
+wetness	濕衣效果	agent	from Addon:8200 開啟濕衣效果
