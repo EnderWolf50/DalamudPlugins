@@ -149,6 +149,7 @@ def is_ui(c: Candidate) -> bool:
 RULES = [
     (lambda c: c.resx, "translate", "P1"),
     (lambda c: c.manifest, "translate", "P0"),
+    (lambda c: c.raw.get("call") in {"Loc.T", "Loc.F"} and c.raw.get("argIndex") == 0, "translate", "P1"),
     (is_log, "log", "-"),
     (is_external_schema, "external-schema", "-"),
     (lambda c: c.attribute == "HelpMessage" or c.target == "HelpMessage", "translate", "P0"),
