@@ -93,20 +93,22 @@
 
 完成條件：在遊戲裡跑一個製作任務。Artisan 該配方的 solver 和 ICE 設定一致。任務結束後，暫時設定已經清掉。
 
-## 單元 3：內建釣魚預設改用 0.0.73.39 的 `AH4_`
+## 單元 3：內建釣魚預設改用 0.78.25 的 `AH4_`
 
 原本的計畫是在 AutoHook 補上 `CreateAndSelectAnonymousFolder`。後來確認資料夾裡的預設是 `AH6_` 結構（見「已確認的事實」），所以改在 ICE 端處理，AutoHook 不用改。
 
-已在 `api13-latest` 的 `ba1232f`（2026-11-30）完成，建置通過：
+已在 `api13-latest` 的 `ba1232f` 和 `c5222e9`（2026-11-30）完成，建置通過：
 
-- `ICE/Utilities/GatheringHelper/FishingPresets.cs`：`API13` 底下改為註冊 `ICE/Api13/LegacyFishingPresets.cs`，也就是 0.0.73.39（`9c95ac3`）的 94 個 `AH4_` 預設，涵蓋 79 個任務。這個檔案由 `python api13/legacy_fishing_presets.py` 產生。
-- `ICE/Scheduler/Tasks/Task_ExecuteMission.cs`：`API13` 底下依序匯入任務的每個預設，和 0.0.73.39 一樣。474、483、972、974、983、995、997、999、1000 這 9 個任務各有 2 到 5 個預設，彼此用 `anon_` 名稱切換。清單最後一個是起始預設，匯入完會停在它上面。
-- 只有 1.0.0.7 才有預設的 18 個任務沒有內建預設：479、481、482、484、486、487、489 到 495、510、511、543、1003、1006。任務表會顯示缺少預設的警告，可以替這些任務指定自己的 AutoHook 預設名稱。
+- `ICE/Utilities/GatheringHelper/FishingPresets.cs`：`API13` 底下改為註冊 `ICE/Api13/LegacyFishingPresets.cs`，也就是 0.78.25（`7a1a875`，2026-06-21）的 145 個 `AH4_` 預設，涵蓋 Sinus 和 Phaenna 的 97 個任務。這是上游兩顆衛星的預設全是 `AH4_` 的最後一版，隔天的 `54044df` 開始改成 `AH6_`。這個檔案由 `python api13/legacy_fishing_presets.py` 產生。
+- `ICE/Scheduler/Tasks/Task_ExecuteMission.cs`：`API13` 底下依序匯入任務的每個預設，和 0.0.73.39 一樣。有 21 個任務各有 2 到 10 個預設，彼此用 `anon_` 名稱切換。清單最後一個是起始預設，匯入完會停在它上面。
+- 和 0.0.73.39 的表（`9c95ac3`，94 個預設、79 個任務）相比，65 個任務相同，14 個換成上游後來的修訂，另外多了 0.0.73.39 沒有的 18 個任務：479、481、482、484、486、487、489 到 495、510、511、543、1003、1006。
+- 487、1004 依咬鉤時間切換提鉤方式，1005 設了只在 Intuition 期間生效，這些設定 AutoHook `api13` 不認得，會照一般方式做 (※)。
 
 完成條件（待遊戲內確認）：
 1. 接 `[974] Multi-purpose Bait Test`。AutoHook 出現 3 個 `anon_` 預設，選取的是 1/3，釣魚途中會切到 2/3 和 3/3。
 2. 接一個只有單一預設的任務，例如 `[451]`。AutoHook 選取它的 `anon_` 預設。
-3. 從 Cosmic Agenda 排入一個釣魚任務，執行時同樣匯入預設。
+3. 接一個 0.0.73.39 沒有預設的任務，例如 `[491] Aetherochemical Samples II`。AutoHook 出現 10 個 `anon_` 預設，選取的是 1。
+4. 從 Cosmic Agenda 排入一個釣魚任務，執行時同樣匯入預設。
 
 ## 部署和最後的驗證
 
