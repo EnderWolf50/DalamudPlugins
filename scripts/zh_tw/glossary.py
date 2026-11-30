@@ -39,7 +39,6 @@ from common import (
     load_glossary,
     load_sheets,
     normalize_en,
-    parse_terms_field,
     resolve_home,
     strip_game_tags,
     unescape_tsv,
@@ -662,61 +661,48 @@ def cmd_scan(args: argparse.Namespace) -> int:
     glossary = load_glossary(home)
     trie, _ = _build_scan_trie(index_path, glossary)
 
-    raw_lines = inv_path.read_text(encoding="utf-8").splitlines()
-    if not raw_lines:
-        print(f"ERROR: empty inventory file: {inv_path}", file=sys.stderr)
-        return 1
-
-    header = raw_lines[0].split("\t")
+    with inv_path.open(encoding="utf-8", newline="") as stream:
+        reader = csv.DictReader(stream, delimiter="\t", restval="")
+        header = reader.fieldnames or []
+        rows = list(reader)
     missing = [c for c in INVENTORY_COLUMNS if c not in header]
     if missing:
         print(f"ERROR: inventory missing required columns: {missing}", file=sys.stderr)
         return 1
 
-    idx_state = header.index("state")
-    idx_en = header.index("en")
-    idx_terms = header.index("terms")
-    num_cols = len(header)
-
-    out_lines = [raw_lines[0]]
     rows_scanned = 0
     rows_matched = 0
     total_term_hits = 0
     freq: Counter[str] = Counter()
 
-    for line in raw_lines[1:]:
-        if not line:
+    for row in rows:
+        if row["state"] not in SCAN_STATES:
             continue
-        parts = line.split("\t")
-        if len(parts) < num_cols:
-            parts.extend([""] * (num_cols - len(parts)))
 
-        state = parts[idx_state]
-        if state in SCAN_STATES:
-            rows_scanned += 1
-            en_text = unescape_tsv(parts[idx_en])
-            matched_terms = _find_terms_in_text(en_text, trie)
-            rejected = {
-                normalize_en(en_term[1:])
-                for en_term, _tw, _ref in parse_terms_field(parts[idx_terms])
-                if en_term.startswith("!")
-            }
-            if matched_terms:
-                rows_matched += 1
-                entries: list[str] = []
-                for term in matched_terms:
-                    mark = "!" if normalize_en(term.display_en) in rejected else ""
-                    entries.extend(mark + entry for entry in term.format_entries())
-                    freq[term.display_en] += 1
-                    total_term_hits += 1
-                parts[idx_terms] = ";".join(entries)
-            else:
-                parts[idx_terms] = ""
-        out_lines.append("\t".join(parts))
+        rows_scanned += 1
+        matched_terms = _find_terms_in_text(unescape_tsv(row["en"]), trie)
+        if matched_terms:
+            rows_matched += 1
+        reviewed: set[str] = set()
+        entries: list[str] = []
+        for entry in row["terms"].split(";"):
+            en_term = entry.partition("=")[0]
+            if en_term and (row["zh"] or en_term.startswith("!")):
+                reviewed.add(normalize_en(en_term.removeprefix("!")))
+                entries.append(entry)
+
+        for term in matched_terms:
+            if term.en_norm not in reviewed:
+                entries.extend(term.format_entries())
+            freq[term.display_en] += 1
+            total_term_hits += 1
+        row["terms"] = ";".join(entries)
 
     tmp_path = inv_path.with_suffix(inv_path.suffix + ".tmp")
-    with tmp_path.open("w", encoding="utf-8", newline="\n") as out:
-        out.write("\n".join(out_lines) + "\n")
+    with tmp_path.open("w", encoding="utf-8", newline="") as out:
+        writer = csv.DictWriter(out, fieldnames=header, delimiter="\t", lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
     tmp_path.replace(inv_path)
 
     print(f"Scanned {inv_path}")

@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import argparse
 import csv
-import hashlib
 import json
 import re
 import subprocess
@@ -14,6 +13,9 @@ import tempfile
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
+from xml.parsers.expat import ExpatError
+
+from common import escape_en, neutral_resx_files, read_resx, row_id
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 HOME = SCRIPT_DIR.parent.parent
@@ -39,6 +41,7 @@ class Candidate:
     command_handler: bool
     internal_name: str
     manifest: bool = False
+    resx: bool = False
 
     @property
     def call_parts(self) -> list[str]:
@@ -144,6 +147,7 @@ def is_ui(c: Candidate) -> bool:
 
 # First match wins. Help prose can start with a command followed by its explanation.
 RULES = [
+    (lambda c: c.resx, "translate", "P1"),
     (lambda c: c.manifest, "translate", "P0"),
     (is_log, "log", "-"),
     (is_external_schema, "external-schema", "-"),
@@ -251,6 +255,13 @@ def manifest_candidates(repo: Path, project: str, internal_name: str):
             }, command_handler=False, internal_name=internal_name, manifest=True)
 
 
+def resx_candidates(repo: Path, internal_name: str):
+    for file in neutral_resx_files(repo):
+        for entry in read_resx(repo / file):
+            yield Candidate({"file": file, "line": entry.line, "member": entry.key, "text": entry.value},
+                            command_handler=False, internal_name=internal_name, resx=True)
+
+
 def extract(repo: Path) -> list[dict]:
     with tempfile.TemporaryDirectory(prefix="zh-tw-strings-") as scratch:
         raw = Path(scratch) / "strings.jsonl"
@@ -269,10 +280,7 @@ def candidates(repo: Path, plugin: dict):
         handler = (raw["file"], raw["member"]) in handlers or "Command" in (raw["member"] or "").rsplit(".", 1)[-1]
         yield Candidate(raw, handler, internal_name)
     yield from manifest_candidates(repo, plugin["project"], internal_name)
-
-
-def escape(text: str) -> str:
-    return text.replace("\\", "\\\\").replace("\r\n", "\n").replace("\r", "\n").replace("\n", "\\n").replace("\t", "\\t")
+    yield from resx_candidates(repo, internal_name)
 
 
 def inventory_rows(repo: Path, plugin: dict, previous: dict[str, dict]):
@@ -281,14 +289,13 @@ def inventory_rows(repo: Path, plugin: dict, previous: dict[str, dict]):
     ordered = sorted(candidates(repo, plugin), key=lambda c: (c.raw["file"], c.raw["line"], c.raw.get("col", 1)))
     for candidate in ordered:
         file = candidate.raw["file"]
-        en = escape(candidate.en)
+        en = escape_en(candidate.en)
         if (old := hardcoded.pop((file, en), None)) is not None:
             yield {**old, "line": candidate.raw["line"]}
             continue
         key = (file, candidate.raw["member"] or "", en)
         occurrences[key] += 1
-        seed = "\x1f".join((*key, str(occurrences[key]))).encode("utf-8")
-        identifier = hashlib.sha1(seed, usedforsecurity=False).hexdigest()[:10]
+        identifier = row_id(*key, occurrences[key])
         state, priority = classify(candidate)
         old = previous.get(identifier, {})
         state = old.get("state", state)
@@ -336,7 +343,7 @@ def main() -> int:
                 previous = {row["id"]: row for row in csv.DictReader(stream, delimiter="\t")}
         rows = list(inventory_rows(repo, plugin, previous))
         write_inventory(output, rows)
-    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+    except (OSError, ValueError, ExpatError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"{parser.prog}: {error}\n")
 
     states = Counter(row["state"] for row in rows)

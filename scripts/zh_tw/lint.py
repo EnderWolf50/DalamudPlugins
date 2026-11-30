@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lint a plugin's zh-TW inventory and catalog, and optionally write Localization/zh-TW.json.
+"""Lint a plugin's zh-TW inventory and catalogs, and optionally regenerate the catalogs.
 
 Usage:
   python scripts/zh_tw/lint.py <pluginFolder> [--home <dir>] [--write-catalog]
@@ -8,20 +8,27 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import re
 import sys
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from pathlib import Path
+from xml.dom import Node, minidom
+from xml.parsers.expat import ExpatError
 
 from common import (
     INVENTORY_COLUMNS,
     REPO_ROOT,
+    escape_en,
     load_glossary,
     normalize_en,
     parse_terms_field,
+    read_resx,
     resolve_home,
+    resx_translation_path,
+    row_id,
     unescape_tsv,
 )
 
@@ -59,6 +66,10 @@ class InventoryRow:
     def loc(self) -> str:
         return f"{self.file}:{self.line} [{self.row_id}]"
 
+    @property
+    def is_resx(self) -> bool:
+        return self.file.endswith(".resx")
+
 
 def _extract_placeholders(text: str) -> Counter[str]:
     return Counter(m.group(1) for m in _PLACEHOLDER_RE.finditer(text) if m.group(1) is not None)
@@ -82,40 +93,26 @@ def _load_inventory(inv_path: Path) -> list[InventoryRow]:
     if not inv_path.is_file():
         raise SystemExit(f"ERROR: inventory file not found: {inv_path}")
 
-    lines = inv_path.read_text(encoding="utf-8").splitlines()
-    if not lines:
-        raise SystemExit(f"ERROR: empty inventory file: {inv_path}")
-
-    header = lines[0].split("\t")
-    missing = [c for c in INVENTORY_COLUMNS if c not in header]
-    if missing:
-        raise SystemExit(f"ERROR: inventory missing required columns {missing}: {inv_path}")
-
-    idx = {col: header.index(col) for col in INVENTORY_COLUMNS}
-    num_cols = len(header)
-    rows: list[InventoryRow] = []
-
-    for lineno, raw in enumerate(lines[1:], start=2):
-        if not raw:
-            continue
-        parts = raw.split("\t")
-        if len(parts) < num_cols:
-            parts.extend([""] * (num_cols - len(parts)))
-        rows.append(
+    with inv_path.open(encoding="utf-8", newline="") as stream:
+        reader = csv.DictReader(stream, delimiter="\t", restval="")
+        missing = [c for c in INVENTORY_COLUMNS if c not in (reader.fieldnames or [])]
+        if missing:
+            raise SystemExit(f"ERROR: inventory missing required columns {missing}: {inv_path}")
+        return [
             InventoryRow(
-                lineno=lineno,
-                row_id=parts[idx["id"]],
-                file=parts[idx["file"]],
-                line=parts[idx["line"]],
-                state=parts[idx["state"]],
-                priority=parts[idx["priority"]],
-                en=unescape_tsv(parts[idx["en"]]),
-                terms=parts[idx["terms"]],
-                zh=unescape_tsv(parts[idx["zh"]]),
-                note=parts[idx["note"]],
+                lineno=reader.line_num,
+                row_id=row["id"],
+                file=row["file"],
+                line=row["line"],
+                state=row["state"],
+                priority=row["priority"],
+                en=unescape_tsv(row["en"]),
+                terms=row["terms"],
+                zh=unescape_tsv(row["zh"]),
+                note=row["note"],
             )
-        )
-    return rows
+            for row in reader
+        ]
 
 
 def _load_term_index_lookup(home: Path, needed_norms: set[str]) -> dict[str, list[str]]:
@@ -152,6 +149,73 @@ def _write_catalog_file(catalog_path: Path, catalog: dict[str, str]) -> None:
     tmp.replace(catalog_path)
 
 
+def _write_resx_catalog(neutral: Path, satellite: Path, translations: dict[str, str]) -> None:
+    with minidom.parse(str(neutral)) as document:
+        root = document.documentElement
+        for node in list(root.childNodes):
+            if node.nodeType == Node.TEXT_NODE and not node.data.strip():
+                root.removeChild(node)
+            elif node.nodeType == Node.ELEMENT_NODE and node.tagName in {"data", "metadata"}:
+                root.removeChild(node)
+            else:
+                root.insertBefore(document.createTextNode("\n    "), node)
+
+        for key, value in translations.items():
+            data_node = document.createElement("data")
+            data_node.setAttribute("name", key)
+            data_node.setAttribute("xml:space", "preserve")
+            value_node = document.createElement("value")
+            value_node.appendChild(document.createTextNode(value))
+            data_node.appendChild(document.createTextNode("\n        "))
+            data_node.appendChild(value_node)
+            data_node.appendChild(document.createTextNode("\n    "))
+            root.appendChild(document.createTextNode("\n    "))
+            root.appendChild(data_node)
+        root.appendChild(document.createTextNode("\n"))
+        content = document.toxml(encoding="utf-8").decode("utf-8").replace("?>", "?>\n", 1) + "\n"
+
+    tmp = satellite.with_suffix(".resx.tmp")
+    tmp.write_text(content, encoding="utf-8", newline="\n")
+    tmp.replace(satellite)
+
+
+def _check_resx_catalog(
+    plugin_root: Path, file: str, rows: list[InventoryRow], write_catalog: bool, errors: list[str],
+) -> Path:
+    neutral = plugin_root / file
+    satellite = resx_translation_path(neutral)
+    try:
+        occurrences: Counter[tuple[str, str]] = Counter()
+        entries_by_id: dict[str, str] = {}
+        for entry in read_resx(neutral):
+            key = (entry.key, escape_en(entry.value))
+            occurrences[key] += 1
+            entries_by_id[row_id(file, *key, occurrences[key])] = entry.key
+        rows_by_id = {row.row_id: row for row in rows}
+        stale = rows_by_id.keys() - entries_by_id.keys()
+        for identifier in sorted(stale):
+            errors.append(f"{rows_by_id[identifier].loc}: resx entry changed or is missing; rerun inventory.py")
+        translations = {
+            key: rows_by_id[identifier].zh
+            for identifier, key in entries_by_id.items()
+            if identifier in rows_by_id and rows_by_id[identifier].zh
+        }
+
+        if write_catalog and not stale:
+            _write_resx_catalog(neutral, satellite, translations)
+            print(f"Wrote {len(translations)} entries to {satellite}")
+        if satellite.is_file():
+            written = read_resx(satellite)
+            for entry in written:
+                if translations.get(entry.key) != entry.value:
+                    errors.append(f"{satellite}:{entry.line}: catalog entry {entry.key!r} differs from inventory")
+            for key in translations.keys() - {entry.key for entry in written}:
+                errors.append(f"{satellite}: inventory translation for {key!r} is missing from catalog")
+    except (OSError, ExpatError) as exc:
+        errors.append(f"{neutral}: {exc}")
+    return satellite
+
+
 def lint_plugin(plugin_folder: str, home: Path, write_catalog: bool) -> int:
     plugin = _find_plugin(home, plugin_folder)
     plugin_root = home / plugin["folder"]
@@ -168,7 +232,11 @@ def lint_plugin(plugin_folder: str, home: Path, write_catalog: bool) -> int:
     # Check for conflicting translations among `translate` rows sharing the same `en`.
     translate_zhs_by_en: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
     inv_by_en: dict[str, list[InventoryRow]] = defaultdict(list)
+    resx_rows: dict[str, list[InventoryRow]] = defaultdict(list)
     for row in rows:
+        if row.is_resx:
+            resx_rows[row.file].append(row)
+            continue
         inv_by_en[row.en].append(row)
         if row.state == "translate" and row.zh:
             translate_zhs_by_en[row.en][row.zh].append(row.loc)
@@ -183,10 +251,15 @@ def lint_plugin(plugin_folder: str, home: Path, write_catalog: bool) -> int:
     if write_catalog:
         if has_conflicts:
             errors.append("--write-catalog skipped because duplicate translate keys have conflicting zh")
-        else:
+        elif translate_zhs_by_en or not resx_rows or catalog_path.is_file():
             new_catalog = {en_key: next(iter(zh_map.keys())) for en_key, zh_map in translate_zhs_by_en.items()}
             _write_catalog_file(catalog_path, new_catalog)
             print(f"Wrote {len(new_catalog)} entries to {catalog_path}")
+
+    satellites = [
+        _check_resx_catalog(plugin_root, file, rows, write_catalog, errors)
+        for file, rows in resx_rows.items()
+    ]
 
     # Identify any bare terms (without `=tw`) so we can resolve them from term_index.tsv if needed.
     bare_norms: set[str] = set()
@@ -333,8 +406,10 @@ def lint_plugin(plugin_folder: str, home: Path, write_catalog: bool) -> int:
     print(f"Lint {plugin_folder} ({len(rows)} inventory rows)")
     if catalog_path.is_file():
         print(f"  catalog: {catalog_path}")
-    else:
+    elif not satellites:
         print(f"  catalog: (absent: {catalog_path})")
+    for satellite in satellites:
+        print(f"  catalog: {satellite}" if satellite.is_file() else f"  catalog: (absent: {satellite})")
 
     if errors:
         print(f"\nERRORS ({len(errors)}):")
@@ -380,7 +455,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--write-catalog",
         action="store_true",
-        help="Rewrite Localization/zh-TW.json from inventory `translate` rows that have `zh`",
+        help="Write zh-TW JSON and resx catalogs from the inventory",
     )
     return parser
 

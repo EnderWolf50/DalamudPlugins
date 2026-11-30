@@ -2,9 +2,13 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
+import subprocess
+from dataclasses import dataclass
 from pathlib import Path
+from xml.parsers import expat
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SHEETS_JSON = Path(__file__).resolve().parent / "sheets.json"
@@ -153,3 +157,95 @@ def parse_terms_field(terms_str: str) -> list[tuple[str, str, str]]:
             tw_part, ref_part = rhs, ""
         result.append((en_part.strip(), tw_part.strip(), ref_part.strip()))
     return result
+
+def escape_en(text: str) -> str:
+    """Escape inventory `en` text: newlines (any style) as `\\n`, tabs as `\\t`, backslashes doubled."""
+    return text.replace("\\", "\\\\").replace("\r\n", "\n").replace("\r", "\n").replace("\n", "\\n").replace("\t", "\\t")
+
+
+def row_id(file: str, member: str, en: str, occurrence: int) -> str:
+    """Inventory `id`: SHA-1 prefix over file, member, escaped en and the occurrence of that triple."""
+    seed = "\x1f".join((file, member, en, str(occurrence))).encode("utf-8")
+    return hashlib.sha1(seed, usedforsecurity=False).hexdigest()[:10]
+
+
+# Culture suffix of a satellite .resx (de, zh-TW, zh-Hans, es-419); the neutral file has none.
+_RESX_CULTURE_RE = re.compile(
+    r"[a-z]{2,3}(?:-[A-Z][a-z]{3})?(?:-(?:[A-Z]{2}|[0-9]{3}))?|zh-CH[ST]"
+)
+
+
+@dataclass(frozen=True)
+class ResxEntry:
+    key: str
+    value: str
+    line: int  # line of the entry's <value>
+
+
+def read_resx(path: Path) -> list[ResxEntry]:
+    """Read the string <data> entries of a .resx in file order.
+
+    Skips entries with a non-string type or a mimetype (images, file references, serialized objects).
+    """
+    entries: list[ResxEntry] = []
+    parser = expat.ParserCreate()
+    depth = 0
+    key = ""
+    line = 0
+    text: list[str] | None = None
+
+    def start(name: str, attrs: dict[str, str]) -> None:
+        nonlocal depth, key, line, text
+        depth += 1
+        if depth == 2 and name == "data":
+            kind = attrs.get("type", "").partition(",")[0].strip()
+            if kind in ("", "System.String") and "mimetype" not in attrs:
+                key = attrs.get("name", "")
+        elif depth == 3 and name == "value" and key:
+            line = parser.CurrentLineNumber
+            text = []
+
+    def end(name: str) -> None:
+        nonlocal depth, key, text
+        if depth == 3 and name == "value" and text is not None:
+            entries.append(ResxEntry(key, "".join(text), line))
+            text = None
+        elif depth == 2 and name == "data":
+            key = ""
+        depth -= 1
+
+    def chars(data: str) -> None:
+        if text is not None:
+            text.append(data)
+
+    parser.StartElementHandler = start
+    parser.EndElementHandler = end
+    parser.CharacterDataHandler = chars
+    with path.open("rb") as stream:
+        parser.ParseFile(stream)
+    return entries
+
+
+def neutral_resx_files(repo: Path) -> list[str]:
+    """Tracked neutral .resx paths in `repo` (forward slashes), skipping culture variants, bin/ and obj/."""
+    listed = subprocess.run(
+        ["git", "-C", str(repo), "ls-files", "-z", "--", "*.resx"],
+        capture_output=True, check=True,
+    ).stdout.decode("utf-8").split("\0")
+    tracked = {path for path in listed if path}
+    neutral = []
+    for path in sorted(tracked):
+        directory, _, name = path.rpartition("/")
+        if {"bin", "obj"}.intersection(directory.split("/")):
+            continue
+        _, dot, suffix = name.removesuffix(".resx").rpartition(".")
+        if dot and _RESX_CULTURE_RE.fullmatch(suffix):
+            continue
+        neutral.append(path)
+    return neutral
+
+
+def resx_translation_path(neutral: str | Path) -> Path:
+    """`Foo/Language.resx` -> `Foo/Language.zh-TW.resx`."""
+    path = Path(neutral)
+    return path.with_name(path.name[: -len(".resx")] + ".zh-TW.resx")

@@ -25,7 +25,9 @@ The files `scripts/zh_tw/` reads and writes. Every text file is UTF-8 without BO
 
 ## `docs/zh-TW-inventory.tsv` (in each plugin fork)
 
-Written by `inventory.py`, terms added by `glossary.py scan`, translations added by hand or by `lint.py --write-catalog`. Re-running `inventory.py` keeps `state`, `zh` and `note` of every row whose `id` survives, and drops rows whose literal is gone.
+Written by `inventory.py`, terms added by `glossary.py scan`, and translations added by hand. Re-running `inventory.py` keeps `state`, `terms`, `zh` and `note` of every row whose `id` survives, and drops rows whose source is gone. The term scan keeps rejections and the existing references on translated rows.
+
+Each string `<data>` entry in a tracked neutral `.resx` gets a `translate` row at `P1`. The location points to its `<value>` and the resource key supplies the member in its ID.
 
 | Column | Meaning |
 |---|---|
@@ -40,7 +42,11 @@ Written by `inventory.py`, terms added by `glossary.py scan`, translations added
 
 ## `Localization/zh-TW.json` (in each plugin project using the catalog)
 
-A flat JSON object from `en` to `zh`, keys sorted ordinally, two-space indent. Only `translate` rows with a `zh` appear.
+A flat JSON object from `en` to `zh`, keys sorted ordinally, two-space indent. Only non-resx `translate` rows with a `zh` appear.
+
+## `*.zh-TW.resx` (next to each neutral resource)
+
+`lint.py --write-catalog` copies the neutral resource's header and schema and writes the keys whose inventory rows have a `zh`, in neutral file order. Each output `<value>` contains the unescaped translation.
 
 ## `.local/zh_tw/`
 
