@@ -54,7 +54,9 @@ def main() -> int:
 
     for folder in args.folders:
         plugin = plugins[folder]
-        release = (HOME / folder / plugin["project"]).parent / "bin" / "Release"
+        project = HOME / folder / plugin["project"]
+        output = re.search(r"<OutputPath>([^<$]+)</OutputPath>", project.read_text(encoding="utf-8-sig"))
+        release = project.parent / (output.group(1).strip() if output else "bin/Release")
         subprocess.run([sys.executable, str(DEPLOY), "--release-dir", str(release),
                         "--plugin-name", plugin["deployFolder"], "--destination-root", deploy_root()],
                        cwd=HOME, check=True)
