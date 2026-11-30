@@ -1,1 +1,11 @@
 en	tw	source	note
+animation lock	動作僵直	agent	NoClippy; not in the 7.31 sheets
+dry run	模擬執行	agent	NoClippy
+GCD	GCD	agent	kept as players write it
+clip	卡 GCD	agent	NoClippy: GCD clipping
+weaving	穿插能力技	agent	NoClippy: oGCD between GCDs
+ping	Ping	agent	network round trip; lag is 延遲
+Chat Log	訊息視窗	agent	from Addon:1096:0 訊息視窗設定; Addon:12281:0 聊天參加 is a mahjong button
+encounter	戰鬥	agent	NoClippy stats
+slidecasting	滑步詠唱	agent	NoClippy
+desync	不同步	agent	NoClippy
