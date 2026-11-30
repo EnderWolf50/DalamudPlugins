@@ -114,7 +114,7 @@
     "fork": "EnderWolf50/Honorific",
     "upstream": "Caraxi/Honorific",
     "deployFolder": "Honorific",
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "Hunty",
@@ -164,7 +164,7 @@
     "fork": "EnderWolf50/SortaKinda",
     "upstream": "MidoriKami/SortaKinda",
     "deployFolder": "SortaKinda",
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "TiltedPlugin",
@@ -232,7 +232,7 @@
     "fork": "EnderWolf50/NotificationMaster",
     "upstream": "NightmareXIV/NotificationMaster",
     "deployFolder": "NotificationMaster",
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "vfaux",
@@ -255,7 +255,7 @@
     "fork": "EnderWolf50/TextAdvance",
     "upstream": "NightmareXIV/TextAdvance",
     "deployFolder": "TextAdvance",
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "ChilledLeves",
@@ -264,7 +264,7 @@
     "fork": "EnderWolf50/ChilledLeves",
     "upstream": "LeontopodiumNivale14/ChilledLeves",
     "deployFolder": "ChilledLeves",
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "MultiHit",
@@ -292,7 +292,7 @@
     "fork": "EnderWolf50/ffxiv-deathrecap",
     "upstream": "Kouzukii/ffxiv-deathrecap",
     "deployFolder": "DeathRecap",
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "Gearsetter",
@@ -301,7 +301,7 @@
     "fork": "EnderWolf50/Gearsetter",
     "upstream": "VeraNala/Gearsetter",
     "deployFolder": "Gearsetter",
-    "twPatch": 2
+    "twPatch": 3
   },
   {
     "folder": "ffxiv-priceinsight",
@@ -337,7 +337,7 @@
     "fork": "EnderWolf50/EurekaTrackerAutoPopper",
     "upstream": "Infiziert90/EurekaTrackerAutoPopper",
     "deployFolder": "EurekaTrackerAutoPopper",
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "Saucy",
@@ -369,7 +369,7 @@
       "AssemblyVersion=1.0.8.10",
       "FileVersion=1.0.8.10"
     ],
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "BOCCHI",
@@ -407,7 +407,7 @@
     "fork": "EnderWolf50/SimpleHeels",
     "upstream": "Caraxi/SimpleHeels",
     "deployFolder": "SimpleHeels",
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "SimpleTweaksPlugin",
