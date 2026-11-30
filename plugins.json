@@ -123,7 +123,7 @@
     "fork": "EnderWolf50/Hunty",
     "upstream": "Infiziert90/Hunty",
     "deployFolder": "Hunty",
-    "twPatch": 1
+    "twPatch": 2
   },
   {
     "folder": "Ices-Cosmic-Exploration",

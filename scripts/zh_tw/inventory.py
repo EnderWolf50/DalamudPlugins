@@ -277,7 +277,9 @@ def candidates(repo: Path, plugin: dict):
                 if (raw["attribute"] or "").removesuffix("Attribute") == "Command"}
     internal_name = plugin["internalName"]
     for raw in literals:
-        handler = (raw["file"], raw["member"]) in handlers or "Command" in (raw["member"] or "").rsplit(".", 1)[-1]
+        if (raw["member"] or "").split(".", 1)[0] == "Loc":
+            continue
+        handler =(raw["file"], raw["member"]) in handlers or "Command" in (raw["member"] or "").rsplit(".", 1)[-1]
         yield Candidate(raw, handler, internal_name)
     yield from manifest_candidates(repo, plugin["project"], internal_name)
     yield from resx_candidates(repo, internal_name)
@@ -299,6 +301,8 @@ def inventory_rows(repo: Path, plugin: dict, previous: dict[str, dict]):
         state, priority = classify(candidate)
         old = previous.get(identifier, {})
         state = old.get("state", state)
+        if candidate.raw.get("call") in {"Loc.T", "Loc.F"} and old.get("priority") not in (None, "", "-"):
+            priority = old["priority"]
         if state not in {"translate", "hardcoded"}:
             priority = "-"
         elif priority == "-":
