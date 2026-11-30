@@ -70,9 +70,7 @@ ephemeral node	短暫採集點	agent	AllaganItemSearch
 boss	頭目	agent	general
 pin	釘選	agent	UI pin
 gardening	園藝	agent	the game has only the action 播種
-undercut	削價	agent	market board
-listing	上架商品	agent	market board listing
-tax	稅金	agent	market tax
+undercut	壓價	agent	market board; what Taiwan players say
 retainer bell	傳喚鈴	agent	from Item:7064:0 Summoning Bell
 summoning bell	傳喚鈴	agent	from Item:7064:0
 shared estate	共用房屋	agent	from Addon:12514:0 房屋共用
@@ -91,7 +89,6 @@ vessel	艦艇	agent	AutoRetainer submersibles and airships
 captain	艦長	agent	AutoRetainer
 entrust	保管	agent	from Addon:97:0 交給僱員保管
 pose	姿勢	agent	GPose posing; the game row 動作 is an emote sense
-spawn	生成	agent	Brio actors
 free camera	自由鏡頭	agent	Brio
 tweak	調整	agent	SimpleTweaks; the plugin name stays English
 experience bar	經驗值條	agent	SimpleTweaks
@@ -104,7 +101,6 @@ visor	面罩	agent	from item names such as 亞拉戈精準面罩
 wetness	濕衣效果	agent	from Addon:8200 開啟濕衣效果
 texture	貼圖	agent	Penumbra
 model	模型	agent	Penumbra
-material	材質	agent	Penumbra file type; the game 必要素材 is a crafting material
 shader	著色器	agent	Penumbra
 mod pack	模組包	agent	Penumbra
 redraw	重繪	agent	Penumbra
