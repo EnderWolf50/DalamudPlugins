@@ -100,7 +100,7 @@
     "Author": "Critical_Impact",
     "Name": "Allagan Tools",
     "InternalName": "InventoryTools",
-    "AssemblyVersion": "1.13.1.902",
+    "AssemblyVersion": "1.13.1.903",
     "Description": "Allagan Tools 的主要用途是追蹤你各角色／僱員／公會中的道具。透過它的篩選系統，你將不會再找不到道具，也不會不知道道具該整理到哪裡。\n\n雖然這是它的主要用途，它還有相當詳盡的其他功能，包括：\n\t- 製作規劃\n\t- 市場佈告板整合\n\t- 搜尋／整理及為製作挑選素材時，在物品欄中標示道具\n\t- 包含商人與來源資訊等內容的道具視窗\n\t- 可完整搜尋的任務／魔物／飛空艇／潛水艇視窗\n\t- 可為特定道具設定複雜搜尋的篩選系統\n\t- 滑鼠停留時即可看到道具所在位置的提示整合",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/EnderWolf50/InventoryTools",
@@ -124,10 +124,10 @@
     "IconUrl": "https://raw.githubusercontent.com/Critical-Impact/InventoryTools/main/InventoryTools/Images/icon.png",
     "Punchline": "在 FFXIV 中保持井然有序，輕鬆找出／顯示道具該整理到何處、規劃製作，並搜尋魔物、任務、飛空艇與潛水艇！",
     "AcceptsFeedback": true,
-    "DownloadLinkInstall": "https://github.com/EnderWolf50/InventoryTools/releases/download/api13-v1.13.1.902/latest.zip",
-    "DownloadLinkUpdate": "https://github.com/EnderWolf50/InventoryTools/releases/download/api13-v1.13.1.902/latest.zip",
-    "DownloadLinkTesting": "https://github.com/EnderWolf50/InventoryTools/releases/download/api13-v1.13.1.902/latest.zip",
-    "LastUpdate": 1796054400
+    "DownloadLinkInstall": "https://github.com/EnderWolf50/InventoryTools/releases/download/api13-v1.13.1.903/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/EnderWolf50/InventoryTools/releases/download/api13-v1.13.1.903/latest.zip",
+    "DownloadLinkTesting": "https://github.com/EnderWolf50/InventoryTools/releases/download/api13-v1.13.1.903/latest.zip",
+    "LastUpdate": 1796140800
   },
   {
     "Author": "Anomek",
@@ -715,7 +715,7 @@
     "Author": "NightmareXIV",
     "Name": "Lifestream",
     "InternalName": "Lifestream",
-    "AssemblyVersion": "2.5.3.602",
+    "AssemblyVersion": "2.5.3.603",
     "Description": "- 一鍵傳送到任一伺服器或都市傳送網目的地\n- 點擊區域地圖上的城內乙太之晶即可傳送",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/EnderWolf50/Lifestream",
@@ -727,10 +727,10 @@
     "IconUrl": "https://raw.githubusercontent.com/NightmareXIV/MyDalamudPlugins/main/icons/lifestream.png",
     "Punchline": "加快都市傳送網移動與伺服器切換的插件。",
     "AcceptsFeedback": false,
-    "DownloadLinkInstall": "https://github.com/EnderWolf50/Lifestream/releases/download/api13-v2.5.3.602/latest.zip",
-    "DownloadLinkUpdate": "https://github.com/EnderWolf50/Lifestream/releases/download/api13-v2.5.3.602/latest.zip",
-    "DownloadLinkTesting": "https://github.com/EnderWolf50/Lifestream/releases/download/api13-v2.5.3.602/latest.zip",
-    "LastUpdate": 1796054400
+    "DownloadLinkInstall": "https://github.com/EnderWolf50/Lifestream/releases/download/api13-v2.5.3.603/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/EnderWolf50/Lifestream/releases/download/api13-v2.5.3.603/latest.zip",
+    "DownloadLinkTesting": "https://github.com/EnderWolf50/Lifestream/releases/download/api13-v2.5.3.603/latest.zip",
+    "LastUpdate": 1796140800
   },
   {
     "Author": "fmauNeko",
@@ -886,7 +886,7 @@
     "Author": "Ottermandias, Nylfae, Adam, Wintermute",
     "Name": "Penumbra",
     "InternalName": "Penumbra",
-    "AssemblyVersion": "1.5.1.803",
+    "AssemblyVersion": "1.5.1.804",
     "Description": "執行期模組載入器與管理器。",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/EnderWolf50/Penumbra",
@@ -901,10 +901,10 @@
     "IconUrl": "https://raw.githubusercontent.com/xivdev/Penumbra/master/images/icon.png",
     "Punchline": "執行期模組載入器與管理器。",
     "AcceptsFeedback": true,
-    "DownloadLinkInstall": "https://github.com/EnderWolf50/Penumbra/releases/download/api13-v1.5.1.803/latest.zip",
-    "DownloadLinkUpdate": "https://github.com/EnderWolf50/Penumbra/releases/download/api13-v1.5.1.803/latest.zip",
-    "DownloadLinkTesting": "https://github.com/EnderWolf50/Penumbra/releases/download/api13-v1.5.1.803/latest.zip",
-    "LastUpdate": 1796054400
+    "DownloadLinkInstall": "https://github.com/EnderWolf50/Penumbra/releases/download/api13-v1.5.1.804/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/EnderWolf50/Penumbra/releases/download/api13-v1.5.1.804/latest.zip",
+    "DownloadLinkTesting": "https://github.com/EnderWolf50/Penumbra/releases/download/api13-v1.5.1.804/latest.zip",
+    "LastUpdate": 1796140800
   },
   {
     "Author": "Wotou",
