@@ -1156,8 +1156,8 @@
     "Author": "ocealot",
     "Name": "VFXEditor",
     "InternalName": "VFXEditor",
-    "AssemblyVersion": "1.9.2.801",
-    "Description": "VFX, animation, and sound editing plugin. Icon by PAPACHIN",
+    "AssemblyVersion": "1.9.2.802",
+    "Description": "VFX、動畫與音效編輯插件。圖示由 PAPACHIN 製作",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/EnderWolf50/Dalamud-VFXEditor",
     "Tags": [
@@ -1169,12 +1169,12 @@
     "LoadSync": false,
     "CanUnloadAsync": false,
     "LoadPriority": 69,
-    "Punchline": "VFX editor and viewer",
+    "Punchline": "VFX 編輯器與檢視器",
     "AcceptsFeedback": true,
-    "DownloadLinkInstall": "https://github.com/EnderWolf50/Dalamud-VFXEditor/releases/download/api13-v1.9.2.801/latest.zip",
-    "DownloadLinkUpdate": "https://github.com/EnderWolf50/Dalamud-VFXEditor/releases/download/api13-v1.9.2.801/latest.zip",
-    "DownloadLinkTesting": "https://github.com/EnderWolf50/Dalamud-VFXEditor/releases/download/api13-v1.9.2.801/latest.zip",
-    "LastUpdate": 1795881600
+    "DownloadLinkInstall": "https://github.com/EnderWolf50/Dalamud-VFXEditor/releases/download/api13-v1.9.2.802/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/EnderWolf50/Dalamud-VFXEditor/releases/download/api13-v1.9.2.802/latest.zip",
+    "DownloadLinkTesting": "https://github.com/EnderWolf50/Dalamud-VFXEditor/releases/download/api13-v1.9.2.802/latest.zip",
+    "LastUpdate": 1796054400
   },
   {
     "Author": "veyn, croizat",
