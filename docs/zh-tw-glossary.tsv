@@ -108,3 +108,4 @@ option group	選項群組	agent	Penumbra
 gimmick	機關	agent	duty mechanics objects
 highlight	標示	agent	Allagan Tools, AllaganMarket
 Allied Society	友好部族	agent	the 7.31 data still has the old name 獸人
+World	伺服器	user	the game World (server), as in Cross-World; not 3D world space (Penumbra, Brio, SimpleHeels world coordinates: reject with !)
