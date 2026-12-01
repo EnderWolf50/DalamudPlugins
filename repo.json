@@ -130,6 +130,35 @@
     "LastUpdate": 1796054400
   },
   {
+    "Author": "Anomek",
+    "Name": "AnoMech",
+    "InternalName": "AnoMech",
+    "AssemblyVersion": "0.5.2.2",
+    "Description": "在本機端生成模擬的小隊隊員與頭目，讓你不用湊齊小隊也能練習大型任務的機制。",
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://github.com/EnderWolf50/AnoMech",
+    "Tags": [
+      "top",
+      "omega",
+      "protocol",
+      "ultimate",
+      "practice",
+      "simulator"
+    ],
+    "DalamudApiLevel": 13,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "IconUrl": "https://raw.githubusercontent.com/anomek/AnoMech/master/images/icon.png",
+    "Punchline": "另一個 FFXIV 機制模擬器。前往旅店並開始練習。",
+    "AcceptsFeedback": true,
+    "DownloadLinkInstall": "https://github.com/EnderWolf50/AnoMech/releases/download/api13-v0.5.2.2/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/EnderWolf50/AnoMech/releases/download/api13-v0.5.2.2/latest.zip",
+    "DownloadLinkTesting": "https://github.com/EnderWolf50/AnoMech/releases/download/api13-v0.5.2.2/latest.zip",
+    "LastUpdate": 1796140800
+  },
+  {
     "Author": "Taurenkey (Puni.sh)",
     "Name": "Artisan",
     "InternalName": "Artisan",
