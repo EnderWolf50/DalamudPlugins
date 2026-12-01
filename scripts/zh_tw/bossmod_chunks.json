@@ -1,0 +1,16 @@
+{
+  "_comment": "Translation chunks of the BossMod encounter modules (BossModReborn and ffxiv_bossmod). bossmod_modules.py --chunk <name> selects one; --chunk common selects the rows whose English occurs in two or more chunks. A path ending in /*.cs means the files directly in that directory. Done: BossMod/Components and BossMod/Modules/RealmReborn (BossModReborn 925fd200c).",
+  "ew-savage": ["BossMod/Modules/Endwalker/Savage", "BossMod/Modules/Endwalker/Extreme", "BossMod/Modules/Endwalker/Unreal"],
+  "ew-rest": ["BossMod/Modules/Endwalker/Ultimate", "BossMod/Modules/Endwalker/Alliance", "BossMod/Modules/Endwalker/Criterion",
+              "BossMod/Modules/Endwalker/DeepDungeon", "BossMod/Modules/Endwalker/Dungeon", "BossMod/Modules/Endwalker/FATE",
+              "BossMod/Modules/Endwalker/Hunt", "BossMod/Modules/Endwalker/Quest", "BossMod/Modules/Endwalker/TreasureHunt",
+              "BossMod/Modules/Endwalker/Variant", "BossMod/Modules/Endwalker/Trial", "BossMod/Modules/Endwalker/*.cs"],
+  "dt-savage": ["BossMod/Modules/Dawntrail/Savage", "BossMod/Modules/Dawntrail/Ultimate", "BossMod/Modules/Dawntrail/Unreal",
+                "BossMod/Modules/Dawntrail/Raid", "BossMod/Modules/Dawntrail/Trial"],
+  "dt-rest": ["BossMod/Modules/Dawntrail/Alliance", "BossMod/Modules/Dawntrail/Chaotic", "BossMod/Modules/Dawntrail/Dungeon",
+              "BossMod/Modules/Dawntrail/Extreme", "BossMod/Modules/Dawntrail/Foray", "BossMod/Modules/Dawntrail/FATE",
+              "BossMod/Modules/Dawntrail/Hunt", "BossMod/Modules/Dawntrail/Quest", "BossMod/Modules/Dawntrail/TreasureHunt",
+              "BossMod/Modules/Dawntrail/*.cs", "BossMod/Modules/Global", "BossMod/Modules/Heavensward", "BossMod/QuestBattle",
+              "BossMod/Modules/*.cs"],
+  "shb-sb": ["BossMod/Modules/Shadowbringers", "BossMod/Modules/Stormblood"]
+}

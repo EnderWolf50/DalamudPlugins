@@ -318,6 +318,9 @@ def lint_plugin(plugin_folder: str, home: Path, write_catalog: bool) -> int:
         if row.terms:
             grouped_display: dict[str, str] = {}
             grouped_cands: dict[str, list[str]] = defaultdict(list)
+            # A domain term list (`#bossmod-jargon`, docs/zh-tw-bossmod-jargon.tsv) names the sense meant
+            # in that plugin's text and takes precedence over a general glossary entry of the same English.
+            domain: set[str] = set()
             for en_term, tw_part, _ref in parse_terms_field(row.terms):
                 if en_term.startswith("!"):
                     continue
@@ -325,11 +328,13 @@ def lint_plugin(plugin_folder: str, home: Path, write_catalog: bool) -> int:
                 if not norm:
                     continue
                 grouped_display.setdefault(norm, en_term)
+                if _ref.endswith("-jargon"):
+                    domain.add(norm)
                 if tw_part and tw_part not in grouped_cands[norm]:
                     grouped_cands[norm].append(tw_part)
 
             for norm, display_en in grouped_display.items():
-                if norm in glossary:
+                if norm in glossary and norm not in domain:
                     chosen = glossary[norm]["tw"]
                     if chosen not in row.zh:
                         errors.append(

@@ -1,0 +1,36 @@
+en	tw	source	note
+raidwide	全體攻擊	agent	BossMod catalog: Show raidwide hints 顯示全體攻擊提示
+tankbuster	死刑	agent	what Taiwan raiders write; no game row
+shared tankbuster	分攤死刑	agent	see tankbuster
+tank swap	換坦	agent	players' term
+enrage	狂暴	agent	players' term; Action:24110 侵略者 is a false match
+knockback	擊退	agent	no game row
+stack	分攤	agent	shared damage; Addon:4613 數量 is a false match
+spread	分散	agent	Action:3592 暫留 is a false match
+tower	塔	agent	soak the tower 踩塔
+soak	踩	agent	soak a tower or orb
+tether	連線	agent	Action:7508 縛束 is a false match
+cleave	順劈	agent	frontal or side cleave
+half-room cleave	半場刀	agent	also half-arena cleave
+half-arena cleave	半場刀	agent	see half-room cleave
+donut	月環	agent	ring-shaped AOE
+protean	八方	agent	proteans 八方分散
+gaze	視線	agent	look-away mechanic
+puddle	圈	agent	ground AOE left behind
+bait	誘導	agent	mechanic bait; glossary bait 釣餌 is fishing, reject it with !
+adds	小怪	agent	extra enemies
+debuff	減益	agent	no game row
+intermission	轉場	agent	phase between boss phases
+GTFO	快離開	agent	get out
+supports	坦補	agent	tanks and healers
+DD	DPS	agent	damage dealers
+TH	坦補	agent	tanks and healers
+light party	四人小隊	agent	four-player group
+partner	搭檔	agent	partner stacks; Addon:1523 is a false match
+proximity	距離衰減	agent	damage falls off with distance
+line AOE	直線 AOE	agent
+circle AOE	圓形 AOE	agent
+cone	扇形	agent	cone AOE
+CW	順時針	agent	from Addon:16688 順時針
+CCW	逆時針	agent	from Addon:16687 逆時針
+resolve	結算	agent	mechanic resolves
