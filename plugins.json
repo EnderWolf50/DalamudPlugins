@@ -283,7 +283,7 @@
     "upstream": "NightmareXIV/Lifestream",
     "deployFolder": "Lifestream",
     "lockedRestore": false,
-    "twPatch": 2
+    "twPatch": 3
   },
   {
     "folder": "ffxiv-deathrecap",
@@ -474,7 +474,7 @@
       "FileVersion=1.5.1.8"
     ],
     "devConfiguration": "Debug",
-    "twPatch": 3
+    "twPatch": 4
   },
   {
     "folder": "PocketRecorder",
@@ -497,7 +497,7 @@
       "AssemblyVersion=1.13.1.9",
       "FileVersion=1.13.1.9"
     ],
-    "twPatch": 2
+    "twPatch": 3
   },
   {
     "folder": "AllaganMarket",
