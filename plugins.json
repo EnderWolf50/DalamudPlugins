@@ -521,5 +521,14 @@
     "upstream": "Critical-Impact/AllaganItemSearch",
     "deployFolder": "AllaganItemSearch",
     "twPatch": 3
+  },
+  {
+    "folder": "AnoMech",
+    "project": "AnoMech/AnoMech.csproj",
+    "internalName": "AnoMech",
+    "fork": "EnderWolf50/AnoMech",
+    "upstream": "anomek/AnoMech",
+    "deployFolder": "AnoMech",
+    "twPatch": 1
   }
 ]
