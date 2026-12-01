@@ -96,7 +96,7 @@
       "AssemblyVersion=0.0.0.137",
       "FileVersion=0.0.0.137"
     ],
-    "twPatch": 2
+    "twPatch": 3
   },
   {
     "folder": "GatherBuddyReborn",
@@ -155,7 +155,7 @@
       "AssemblyVersion=7.3.8.29",
       "FileVersion=7.3.8.29"
     ],
-    "twPatch": 2
+    "twPatch": 3
   },
   {
     "folder": "SortaKinda",
@@ -205,7 +205,7 @@
     "fork": "EnderWolf50/Artisan",
     "upstream": "PunishXIV/Artisan",
     "deployFolder": "Artisan",
-    "twPatch": 4
+    "twPatch": 5
   },
   {
     "folder": "Questionable",
@@ -346,7 +346,7 @@
     "fork": "EnderWolf50/Saucy",
     "upstream": "PunishXIV/Saucy",
     "deployFolder": "Saucy",
-    "twPatch": 2
+    "twPatch": 3
   },
   {
     "folder": "MarketBoardPlugin",
@@ -431,7 +431,7 @@
       "AssemblyVersion=0.6.1.1",
       "FileVersion=0.6.1.1"
     ],
-    "twPatch": 2
+    "twPatch": 3
   },
   {
     "folder": "Glamourer",
@@ -520,6 +520,6 @@
     "fork": "EnderWolf50/AllaganItemSearch",
     "upstream": "Critical-Impact/AllaganItemSearch",
     "deployFolder": "AllaganItemSearch",
-    "twPatch": 2
+    "twPatch": 3
   }
 ]
