@@ -42,3 +42,20 @@ If a fix cannot be made without changing behaviour beyond this, or the fix would
 Temporary scripts go in your own scratchpad folder. Other agents work on other plugins at the same time.
 
 Final report, at most 40 lines: per plugin the commit SHA, each item fixed (one line: what changed), each item not fixed and why, lint summary, build result.
+
+## Item 17: mixed English and Chinese (user chose: translate all)
+
+A translated sentence shows an English value from code: an enum name, a race or gender, an ordinal, a weather name. Map each value to a literal through `Loc.T` at the draw site (a `switch` over the enum, as AutoDuty's `AutoDuty/Data/EnumNames.cs` does), returning exactly the old English for any value without a mapping and whenever the language is not `tw`. Game names come from the Taiwan data (`Race`, `Tribe`, `Weather`, `BNpcName`, `ClassJob` sheets: `python scripts/zh_tw/glossary.py lookup "<English>"`, or read the sheet row by id through Lumina at runtime only if the plugin already does so). The enum value itself stays what is saved, compared and logged.
+
+| Plugin | Where (from the audits and chunk reports) |
+|---|---|
+| InventoryTools | `Services/ImGuiTooltipService.cs:213,218` (`EquipRace`, `EquippableByGender`), `Localizers/CraftGroupingLocalizer.cs:22` (`ConvertToOrdinal()` before ` Tier `) |
+| AllaganItemSearch | `Windows/MainWindow.cs:413,418` (`EquipRace`, `EquippableByGender`) |
+| AutoDuty | `Helpers/QueueHelper.cs:40` (duty mode in 「正在申請…」; reuse `EnumNames.Of`) |
+| AutoHook | `Fishing/FishingManager.cs:384` (hookset and bite enum names such as `Precision`, `Weak`) |
+| ffxiv_visland | `Gathering/GatherWindow.cs:137`, `Gathering/GatherRouteExec.cs:42` (route state such as `Pathfinding`) |
+| BOCCHI | `Modules/MobFarmer/Panel.cs:22` (phase such as `Fighting`) |
+| Saucy | `OutOnALimb/LimbManager.cs:467`, `OutOnALimb/LimbDifficulty.cs:2` (difficulty `Titan`, `Morbol`, `Cactuar`: BNpcName) |
+| RotationSolverReborn | `UI/ControlWindow.cs:85` (targeting mode printed as `HighHPPercent`; use the same description the config page shows) |
+| GatherBuddyReborn | `AutoGather/AutoGather.cs:1698,1760` (Diadem weather enum such as `UmbralFlare`: Weather sheet) |
+| BossModReborn | module hints whose hole is an enum or `ToString()`: `Modules/Endwalker/Savage/P1S*/Intemperance.cs` (`_curState`, `_pattern`), `P4S1/ElementalBelone.cs` (`_safeElement`), `P11S/DarkAndLight.cs` (`state.Tether`), `Extreme/Ex6Golbez/EventideFallTriad.cs` (`_curMechanic`), `Dawntrail/Savage/M04SWickedThunder/AetherialConversion.cs:13` (`Knockback`), `Dawntrail/Chaotic/Ch01CloudOfDarkness/ThirdArtOfDarkness.cs:63-65`, and the ew-rest hints `Untethered bait`, `Glitch`, `Color`, `Next role`, `Defamation color`; search `Modules/` for `Loc.F(` / `Loc.FDeferred(` whose argument is an enum, `.ToString()` or `nameof` and treat each the same way. A state name built with `Loc.FDeferred` keeps English arguments (they are translated at draw); only hints need the mapping. |
