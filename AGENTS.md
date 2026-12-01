@@ -35,7 +35,7 @@ The Traditional Chinese client runs game 7.3 on Dalamud API 13, behind the globa
 1. `python scripts/build_plugins.py [folder ...]` builds against `DALAMUD_HOME` and checks each package is API 13; results go to `.local/builds.json`.
 2. Commit and push each rebuilt plugin to `origin`.
 3. Deploy the same commit (Deploy, below) and ask the user to check it in game as a dev plugin. Go on only once they report it works, or tell you to publish it unchecked; a clean build, or a check of an earlier build, does not count.
-4. `python scripts/publish.py` creates or refreshes each release and rewrites `repo.json`, then checks every download link.
+4. `python scripts/publish.py [folder ...]` creates or refreshes each release and rewrites `repo.json`, then checks every download link. Named folders limit it to those plugins: every other plugin keeps its current `repo.json` entry, so builds that were never released stay out of the registry.
 5. Commit and push `repo.json` here. Its commit message says, per plugin, whether the user checked it in game or had it published unchecked.
 
 Versions and bases follow upstream only; another repository's numbering for the same plugin, such as cycleapple's Taiwan repositories, is never matched. Dalamud keeps only the highest version folder of a plugin at startup, so while a higher version installed from such a repository is still on disk, ours is deleted on every restart: uninstall that copy and restart the game once before installing ours.

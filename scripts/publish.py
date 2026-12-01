@@ -13,8 +13,10 @@ external_plugins.json lists plugins taken as they are from another repository: e
 InternalName is copied unchanged from the `repo` URL's repo.json, download links included, so it
 is neither forked nor built here. Only the API 13 entry counts, since one listing can carry the
 same InternalName once per API level. --registry-only skips the releases and only rewrites repo.json.
-Folders named on the command line limit the releases to those plugins; repo.json still lists every
-plugin whose build is OK.
+Folders named on the command line limit both steps to those plugins: only they get a release, and only
+their repo.json entries are rebuilt, while every other plugin keeps the entry repo.json already has, so
+an OK build in .local/builds.json that was never released does not reach the registry. Without folders,
+repo.json lists every plugin whose build is OK.
 """
 
 from __future__ import annotations
@@ -131,7 +133,16 @@ def main() -> int:
                 release(plugin, build)
     if DRY_RUN:
         return 0
-    built = [entry(p, b) for p, b in ready]
+    existing = {}
+    if ONLY and REGISTRY.exists():
+        existing = {e["InternalName"]: e for e in json.loads(REGISTRY.read_text(encoding="utf-8"))}
+    built = []
+    for plugin in plugins:
+        build = builds.get(plugin["folder"], {})
+        if build.get("ok") and (not ONLY or plugin["folder"] in ONLY):
+            built.append(entry(plugin, build))
+        elif ONLY and plugin["internalName"] in existing:
+            built.append(existing[plugin["internalName"]])
     external = external_entries()
     clashes = {e["InternalName"] for e in built} & {e["InternalName"] for e in external}
     if clashes:
