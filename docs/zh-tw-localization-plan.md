@@ -52,3 +52,5 @@
 2026-12-01 交叉審查完成：每個插件都由翻譯者以外的另一家模型審過一次（Codex 審 Sonnet，Gemini 審 Sonnet，Sonnet 審 Gemini 與 Codex）。建議由協調者逐條或依規則篩選後以 `apply_review.py` 套用；沒套用的多半是加了原文沒有的內容，或台服資料查不到的名稱。之後一輪：InventoryTools 與 VFXEditor 剩餘的 P1、BOCCHI 繞過 I18N 的字串、BossMod 的副本模組提示、各插件的 P2。
 
 2026-12-01 漏網修正輪：使用者遊戲內檢查後回報分頁、側欄、欄位標題、指令說明等仍是英文。原因是 enum 名稱、屬性、u8 字串與被暫放 P2 的介面字不在盤點表裡；`scripts/zh_tw/nonliteral.py` 掃這類位置，範本新增 `Loc.U8`、`Loc.Label`、`Loc.U8Label`（英文的 ImGui ID 與存檔值維持上游原樣）。規則寫在 `docs/zh-tw-localization-gap-brief.md`。五組由 Codex、Gemini、Sonnet 修正，各自交叉審查後修完審查問題，全部推送並部署。各插件仍保留英文的項目合併在用語表試算表的「保留英文」工作表，等使用者決定。使用者決定：zone instance＝分流，vnavmesh 基本情報列寫 vnav，AllaganLib 的文字不 fork、保留英文。
+
+- 台服資料還沒有官方譯名的遊戲名稱（國服譯名轉繁、agent 直譯、使用者自訂、保留英文）列在 `docs/zh-tw-pending-official-names.tsv`，台服資料更新後照表改回官方譯名。

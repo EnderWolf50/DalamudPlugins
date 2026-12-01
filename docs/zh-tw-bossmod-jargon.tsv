@@ -48,3 +48,4 @@ monitor	小電視	user	TOP P3/P5 monitors
 tiles	地板	user	floor tiles
 checkerboard	棋盤	user	M05S checkerboard
 kite	風箏	user	kite enemies or orbs (風箏球！); the user chose 風箏 everywhere
+dorito	三角	agent	triangle-shaped marker or safe spot (三角分攤, 三角安全); user accepted 2026-12-01
