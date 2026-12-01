@@ -43,3 +43,7 @@ prio	優先	agent	common chunk: G1 優先 1
 wild charge	狂野衝鋒	agent	common chunk: tank-led line stack, from Action:41581; not the WAR action 狂野蓄力
 playstation	PS 標記	agent	ew-savage: the circle/triangle/square/cross marker mechanic; no game term
 defamation	大圈	agent	ew-savage: P9S large-AOE marker; the game's Defamation Status:1120 (TEA 判決確定：名譽罪) is another sense
+exasquare	地火	user	TOP square exaflares
+monitor	小電視	user	TOP P3/P5 monitors
+tiles	地板	user	floor tiles
+checkerboard	棋盤	user	M05S checkerboard
