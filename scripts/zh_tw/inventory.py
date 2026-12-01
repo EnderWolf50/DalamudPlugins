@@ -25,7 +25,7 @@ PRIORITIES = ("P0", "P1", "P2", "-")
 MANIFEST_FIELDS = {"description": "Description", "punchline": "Punchline"}
 # The catalog class is TwLoc in a plugin whose own localization class is already named Loc.
 LOC_CLASSES = {"Loc", "TwLoc"}
-LOC_CALLS = {f"{name}.{method}" for name in LOC_CLASSES for method in ("T", "F", "U8")}
+LOC_CALLS = {f"{name}.{method}" for name in LOC_CLASSES for method in ("T", "F", "U8", "Label")}
 csv.field_size_limit(10_000_000)
 
 IMGUI = {"ImGui", "ImUtf8", "ImRaii", "ImGuiComponents", "ImGuiEx", "ImGuiExt", "ImGuiUtil"}
