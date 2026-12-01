@@ -70,6 +70,9 @@ internal static class Loc
     // For a consumer that takes only ReadOnlySpan<byte> (a u8 literal's type): the translation as UTF-8.
     public static byte[] U8(string english) => Utf8.GetOrAdd(T(english), static text => Encoding.UTF8.GetBytes(text));
 
+    // Loc.Label as UTF-8, for a u8 label that is also an ImGui ID.
+    public static byte[] U8Label(string english) => Utf8.GetOrAdd(Label(english), static text => Encoding.UTF8.GetBytes(text));
+
     public static string F(string englishTemplate, params object?[] args) =>
         string.Format(CultureInfo.CurrentCulture, T(englishTemplate), args);
 
