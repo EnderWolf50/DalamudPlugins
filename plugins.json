@@ -474,7 +474,7 @@
       "FileVersion=1.5.1.8"
     ],
     "devConfiguration": "Debug",
-    "twPatch": 2
+    "twPatch": 3
   },
   {
     "folder": "PocketRecorder",
