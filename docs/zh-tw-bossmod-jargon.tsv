@@ -34,3 +34,10 @@ cone	扇形	agent	cone AOE
 CW	順時針	agent	from Addon:16688 順時針
 CCW	逆時針	agent	from Addon:16687 逆時針
 resolve	結算	agent	mechanic resolves
+taunt	挑釁	agent	common chunk: Provoke Action:7533 is 挑釁; the emote Taunt is 無畏
+bait away	帶開誘導	agent	common chunk
+criss-cross	交叉	agent	common chunk
+pizza	披薩	agent	common chunk: pie-slice AOE
+cells	格子	agent	common chunk: grid arena cells
+prio	優先	agent	common chunk: G1 優先 1
+wild charge	狂野衝鋒	agent	common chunk: tank-led line stack, from Action:41581; not the WAR action 狂野蓄力
