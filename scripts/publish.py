@@ -32,6 +32,13 @@ ROOT = Path(__file__).resolve().parent.parent
 BUILDS = ROOT / ".local" / "builds.json"
 REGISTRY = ROOT / "repo.json"
 EXTERNAL = ROOT / "external_plugins.json"
+if {"-h", "--help"} & set(sys.argv[1:]):
+    print(__doc__)
+    raise SystemExit(0)
+# Any other unknown option stops here: without a recognised flag the script publishes every plugin.
+UNKNOWN_OPTIONS = [a for a in sys.argv[1:] if a.startswith("-") and a not in ("--dry-run", "--registry-only")]
+if UNKNOWN_OPTIONS:
+    raise SystemExit(f"Unknown option(s): {UNKNOWN_OPTIONS}\n{__doc__}")
 DRY_RUN = "--dry-run" in sys.argv
 REGISTRY_ONLY = "--registry-only" in sys.argv
 ONLY = {a for a in sys.argv[1:] if not a.startswith("--")}
