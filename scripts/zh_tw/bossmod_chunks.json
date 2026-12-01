@@ -1,5 +1,6 @@
 {
-  "_comment": "Translation chunks of the BossMod encounter modules (BossModReborn and ffxiv_bossmod). bossmod_modules.py --chunk <name> selects one; --chunk common selects the rows whose English occurs in two or more chunks. A path ending in /*.cs means the files directly in that directory. Done: BossMod/Components and BossMod/Modules/RealmReborn (BossModReborn 925fd200c).",
+  "_comment": "Translation chunks of the BossMod encounter modules (BossModReborn and ffxiv_bossmod). bossmod_modules.py --chunk <name> selects one; --chunk common selects the rows whose English occurs in two or more chunks. A path ending in /*.cs means the files directly in that directory. Done: BossMod/Components and BossMod/Modules/RealmReborn (BossModReborn 925fd200c); for ffxiv_bossmod they are chunk pilot.",
+  "pilot": ["BossMod/Components", "BossMod/Modules/RealmReborn"],
   "ew-savage": ["BossMod/Modules/Endwalker/Savage", "BossMod/Modules/Endwalker/Extreme", "BossMod/Modules/Endwalker/Unreal"],
   "ew-rest": ["BossMod/Modules/Endwalker/Ultimate", "BossMod/Modules/Endwalker/Alliance", "BossMod/Modules/Endwalker/Criterion",
               "BossMod/Modules/Endwalker/DeepDungeon", "BossMod/Modules/Endwalker/Dungeon", "BossMod/Modules/Endwalker/FATE",
