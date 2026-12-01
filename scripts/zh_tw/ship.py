@@ -5,12 +5,17 @@ Usage: python scripts/zh_tw/ship.py <folder> [<folder> ...] [--no-bump]
 
 Each plugin must be committed and pushed first. Publishing stays a separate step
 (scripts/publish.py), after the in-game check.
+
+A plugin whose plugins.json entry has "devConfiguration" (Penumbra: "Debug") is also built in that
+configuration and deployed from it: a Release Penumbra refuses to load outside installedPlugins.
+The Release package from build_plugins.py stays what publishing uses.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -60,6 +65,12 @@ def main() -> int:
         outputs = [path.strip() for path in re.findall(r"<OutputPath>([^<$]+)</OutputPath>", project.read_text(encoding="utf-8-sig"))]
         relative = [path for path in outputs if not re.match(r"^(?:[\\/]|[A-Za-z]:)", path)]
         release = project.parent / (relative[0] if relative else "bin/Release")
+        configuration = plugin.get("devConfiguration")
+        if configuration:
+            dalamud = os.environ["DALAMUD_HOME"].rstrip("\\/") + os.sep
+            subprocess.run(["dotnet", "build", str(project), "-c", configuration, f"-p:DalamudLibPath={dalamud}", "--nologo"],
+                           cwd=HOME / folder, check=True)
+            release = project.parent / "bin" / configuration
         subprocess.run([sys.executable, str(DEPLOY), "--release-dir", str(release),
                         "--plugin-name", plugin["deployFolder"], "--destination-root", deploy_root()],
                        cwd=HOME, check=True)
