@@ -162,7 +162,7 @@
     "Author": "Taurenkey (Puni.sh)",
     "Name": "Artisan",
     "InternalName": "Artisan",
-    "AssemblyVersion": "4.0.4.806",
+    "AssemblyVersion": "4.0.4.807",
     "Description": "全方位的製作插件。",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/EnderWolf50/Artisan",
@@ -178,9 +178,9 @@
     "Punchline": "一個「簡單」的製作插件。",
     "Changelog": "- More Raphael tweaks.",
     "AcceptsFeedback": true,
-    "DownloadLinkInstall": "https://github.com/EnderWolf50/Artisan/releases/download/api13-v4.0.4.806/latest.zip",
-    "DownloadLinkUpdate": "https://github.com/EnderWolf50/Artisan/releases/download/api13-v4.0.4.806/latest.zip",
-    "DownloadLinkTesting": "https://github.com/EnderWolf50/Artisan/releases/download/api13-v4.0.4.806/latest.zip",
+    "DownloadLinkInstall": "https://github.com/EnderWolf50/Artisan/releases/download/api13-v4.0.4.807/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/EnderWolf50/Artisan/releases/download/api13-v4.0.4.807/latest.zip",
+    "DownloadLinkTesting": "https://github.com/EnderWolf50/Artisan/releases/download/api13-v4.0.4.807/latest.zip",
     "LastUpdate": 1796140800
   },
   {
