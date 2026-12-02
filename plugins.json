@@ -530,5 +530,14 @@
     "upstream": "anomek/AnoMech",
     "deployFolder": "AnoMech",
     "twPatch": 2
+  },
+  {
+    "folder": "SquadronPlanner",
+    "project": "SquadronPlanner/SquadronPlanner.csproj",
+    "internalName": "SquadronPlanner",
+    "fork": "EnderWolf50/SquadronPlanner",
+    "upstream": null,
+    "deployFolder": "SquadronPlanner",
+    "twPatch": 1
   }
 ]

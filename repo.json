@@ -1136,6 +1136,32 @@
     "LastUpdate": 1796054400
   },
   {
+    "Author": "EnderWolf50",
+    "Name": "Squadron Planner",
+    "InternalName": "SquadronPlanner",
+    "AssemblyVersion": "0.1.0.1",
+    "Description": "打開冒險者小隊的任務視窗時，自動讀取小隊成員、小隊訓練值和本週任務需求，列出成功率最高的四人組合、需要的訓練次數和訓練順序。不用再把數值打進網頁。\n\n吉兆和隨機獎勵照遊戲資料計算；訓練期間的升級不計入，升級只會讓實際數值更高。",
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://github.com/EnderWolf50/SquadronPlanner",
+    "Tags": [
+      "Squadron",
+      "冒險者小隊",
+      "Grand Company"
+    ],
+    "DalamudApiLevel": 13,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "Punchline": "冒險者小隊任務該派誰、還要訓練幾次",
+    "Changelog": "",
+    "AcceptsFeedback": true,
+    "DownloadLinkInstall": "https://github.com/EnderWolf50/SquadronPlanner/releases/download/api13-v0.1.0.1/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/EnderWolf50/SquadronPlanner/releases/download/api13-v0.1.0.1/latest.zip",
+    "DownloadLinkTesting": "https://github.com/EnderWolf50/SquadronPlanner/releases/download/api13-v0.1.0.1/latest.zip",
+    "LastUpdate": 1796140800
+  },
+  {
     "Author": "NightmareXIV",
     "Name": "TextAdvance",
     "InternalName": "TextAdvance",
