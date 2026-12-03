@@ -539,5 +539,23 @@
     "upstream": null,
     "deployFolder": "SquadronPlanner",
     "twPatch": 1
+  },
+  {
+    "folder": "FFXIVPetRenamer",
+    "project": "PetRenamer/PetRenamer.csproj",
+    "internalName": "PetRenamer",
+    "fork": "EnderWolf50/FFXIVPetRenamer",
+    "upstream": "Glyceri/FFXIVPetRenamer",
+    "deployFolder": "PetRenamer",
+    "twPatch": 1
+  },
+  {
+    "folder": "Moodles",
+    "project": "Moodles/Moodles.csproj",
+    "internalName": "Moodles",
+    "fork": "EnderWolf50/Moodles",
+    "upstream": "kawaii/Moodles",
+    "deployFolder": "Moodles",
+    "twPatch": 1
   }
 ]
