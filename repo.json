@@ -782,8 +782,8 @@
     "Author": "kawaii, Glyceri",
     "Name": "Moodles",
     "InternalName": "Moodles",
-    "AssemblyVersion": "1.0.0.5301",
-    "Description": "Design and apply your own status effects with custom formatting, durations, and other accoutrements.",
+    "AssemblyVersion": "1.0.0.5302",
+    "Description": "設計並套用你自己的狀態效果，並自訂格式、持續時間及其他附加項目。",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/EnderWolf50/Moodles",
     "DalamudApiLevel": 13,
@@ -791,12 +791,12 @@
     "LoadSync": false,
     "CanUnloadAsync": false,
     "LoadPriority": 0,
-    "Punchline": "Crippling depression now in the form of a debuff, kupo!",
+    "Punchline": "讓人難以正常生活的憂鬱，現在化成弱化效果了咕波！",
     "AcceptsFeedback": false,
-    "DownloadLinkInstall": "https://github.com/EnderWolf50/Moodles/releases/download/api13-v1.0.0.5301/latest.zip",
-    "DownloadLinkUpdate": "https://github.com/EnderWolf50/Moodles/releases/download/api13-v1.0.0.5301/latest.zip",
-    "DownloadLinkTesting": "https://github.com/EnderWolf50/Moodles/releases/download/api13-v1.0.0.5301/latest.zip",
-    "LastUpdate": 1796227200
+    "DownloadLinkInstall": "https://github.com/EnderWolf50/Moodles/releases/download/api13-v1.0.0.5302/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/EnderWolf50/Moodles/releases/download/api13-v1.0.0.5302/latest.zip",
+    "DownloadLinkTesting": "https://github.com/EnderWolf50/Moodles/releases/download/api13-v1.0.0.5302/latest.zip",
+    "LastUpdate": 1796313600
   },
   {
     "Author": "Bluefissure",
@@ -930,8 +930,8 @@
     "Author": "Glyceri",
     "Name": "Pet Nicknames",
     "InternalName": "PetRenamer",
-    "AssemblyVersion": "2.7.1.1",
-    "Description": "Give your minions, Carbuncles and Faeries cute nicknames\nand share them with your friends.",
+    "AssemblyVersion": "2.7.1.2",
+    "Description": "為你的寵物、卡邦庫爾與小仙女取可愛的暱稱，\n並與朋友分享。",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/EnderWolf50/FFXIVPetRenamer",
     "Tags": [
@@ -950,12 +950,12 @@
     "CanUnloadAsync": false,
     "LoadPriority": 0,
     "IconUrl": "https://github.com/Glyceri/FFXIVPetRenamer/raw/main/icon.png",
-    "Punchline": "Give your minions, Carbuncles and Faeries cute nicknames\nand share them with your friends.",
+    "Punchline": "為你的寵物、卡邦庫爾與小仙女取可愛的暱稱，\n並與朋友分享。",
     "AcceptsFeedback": true,
-    "DownloadLinkInstall": "https://github.com/EnderWolf50/FFXIVPetRenamer/releases/download/api13-v2.7.1.1/latest.zip",
-    "DownloadLinkUpdate": "https://github.com/EnderWolf50/FFXIVPetRenamer/releases/download/api13-v2.7.1.1/latest.zip",
-    "DownloadLinkTesting": "https://github.com/EnderWolf50/FFXIVPetRenamer/releases/download/api13-v2.7.1.1/latest.zip",
-    "LastUpdate": 1796227200
+    "DownloadLinkInstall": "https://github.com/EnderWolf50/FFXIVPetRenamer/releases/download/api13-v2.7.1.2/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/EnderWolf50/FFXIVPetRenamer/releases/download/api13-v2.7.1.2/latest.zip",
+    "DownloadLinkTesting": "https://github.com/EnderWolf50/FFXIVPetRenamer/releases/download/api13-v2.7.1.2/latest.zip",
+    "LastUpdate": 1796313600
   },
   {
     "Author": "Wotou",
