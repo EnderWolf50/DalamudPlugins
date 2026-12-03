@@ -592,7 +592,7 @@
     "Author": "Ottermandias",
     "Name": "Glamourer",
     "InternalName": "Glamourer",
-    "AssemblyVersion": "1.5.1.502",
+    "AssemblyVersion": "1.5.1.503",
     "Description": "新增變更並儲存玩家外觀的功能，涵蓋外貌與裝備。需要安裝並啟用 Penumbra 才能運作。也可在 Penumbra 的 Changed Items 分頁中加入預覽選項。",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/EnderWolf50/Glamourer",
@@ -616,10 +616,10 @@
     "IconUrl": "https://raw.githubusercontent.com/Ottermandias/Glamourer/master/images/icon.png",
     "Punchline": "變更並儲存玩家的外觀。",
     "AcceptsFeedback": true,
-    "DownloadLinkInstall": "https://github.com/EnderWolf50/Glamourer/releases/download/api13-v1.5.1.502/latest.zip",
-    "DownloadLinkUpdate": "https://github.com/EnderWolf50/Glamourer/releases/download/api13-v1.5.1.502/latest.zip",
-    "DownloadLinkTesting": "https://github.com/EnderWolf50/Glamourer/releases/download/api13-v1.5.1.502/latest.zip",
-    "LastUpdate": 1796054400
+    "DownloadLinkInstall": "https://github.com/EnderWolf50/Glamourer/releases/download/api13-v1.5.1.503/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/EnderWolf50/Glamourer/releases/download/api13-v1.5.1.503/latest.zip",
+    "DownloadLinkTesting": "https://github.com/EnderWolf50/Glamourer/releases/download/api13-v1.5.1.503/latest.zip",
+    "LastUpdate": 1796313600
   },
   {
     "Author": "Caraxi",
@@ -779,6 +779,26 @@
     "LastUpdate": 1796054400
   },
   {
+    "Author": "kawaii, Glyceri",
+    "Name": "Moodles",
+    "InternalName": "Moodles",
+    "AssemblyVersion": "1.0.0.5301",
+    "Description": "Design and apply your own status effects with custom formatting, durations, and other accoutrements.",
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://github.com/EnderWolf50/Moodles",
+    "DalamudApiLevel": 13,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "Punchline": "Crippling depression now in the form of a debuff, kupo!",
+    "AcceptsFeedback": false,
+    "DownloadLinkInstall": "https://github.com/EnderWolf50/Moodles/releases/download/api13-v1.0.0.5301/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/EnderWolf50/Moodles/releases/download/api13-v1.0.0.5301/latest.zip",
+    "DownloadLinkTesting": "https://github.com/EnderWolf50/Moodles/releases/download/api13-v1.0.0.5301/latest.zip",
+    "LastUpdate": 1796227200
+  },
+  {
     "Author": "Bluefissure",
     "Name": "MultiHit",
     "InternalName": "MultiHit",
@@ -905,6 +925,37 @@
     "DownloadLinkUpdate": "https://github.com/EnderWolf50/Penumbra/releases/download/api13-v1.5.1.804/latest.zip",
     "DownloadLinkTesting": "https://github.com/EnderWolf50/Penumbra/releases/download/api13-v1.5.1.804/latest.zip",
     "LastUpdate": 1796140800
+  },
+  {
+    "Author": "Glyceri",
+    "Name": "Pet Nicknames",
+    "InternalName": "PetRenamer",
+    "AssemblyVersion": "2.7.1.1",
+    "Description": "Give your minions, Carbuncles and Faeries cute nicknames\nand share them with your friends.",
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://github.com/EnderWolf50/FFXIVPetRenamer",
+    "Tags": [
+      "Pet",
+      "Plugin",
+      "Rename",
+      "Nickname",
+      "Name",
+      "Minion",
+      "PetNicknames",
+      "PetRenamer"
+    ],
+    "DalamudApiLevel": 13,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "IconUrl": "https://github.com/Glyceri/FFXIVPetRenamer/raw/main/icon.png",
+    "Punchline": "Give your minions, Carbuncles and Faeries cute nicknames\nand share them with your friends.",
+    "AcceptsFeedback": true,
+    "DownloadLinkInstall": "https://github.com/EnderWolf50/FFXIVPetRenamer/releases/download/api13-v2.7.1.1/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/EnderWolf50/FFXIVPetRenamer/releases/download/api13-v2.7.1.1/latest.zip",
+    "DownloadLinkTesting": "https://github.com/EnderWolf50/FFXIVPetRenamer/releases/download/api13-v2.7.1.1/latest.zip",
+    "LastUpdate": 1796227200
   },
   {
     "Author": "Wotou",
