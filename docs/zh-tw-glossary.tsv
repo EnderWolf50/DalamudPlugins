@@ -119,3 +119,8 @@ god mode	無敵模式	agent	AnoMech
 relay	中繼伺服器	agent	multiplayer relay server (AnoMech)
 host	房主	agent	owner of a multiplayer room; verb 建立房間 (AnoMech)
 scenario	情境	agent	practice scenario (AnoMech)
+battle pet	召喚獸	agent	PetRenamer; Addon:8588 Pet; minion is 寵物 (Addon:8303)
+buff	強化效果	agent	Moodles; CompanionTransient:34:4
+debuff	弱化效果	agent	Moodles; ActionTransient:7568:0 (Esuna)
+context menu	右鍵選單	agent	PetRenamer, Artisan
+stack	層數	agent	Moodles, status effect stacks
