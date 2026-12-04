@@ -782,7 +782,7 @@
     "Author": "kawaii, Glyceri",
     "Name": "Moodles",
     "InternalName": "Moodles",
-    "AssemblyVersion": "1.0.0.5302",
+    "AssemblyVersion": "1.0.0.5303",
     "Description": "設計並套用你自己的狀態效果，並自訂格式、持續時間及其他附加項目。",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/EnderWolf50/Moodles",
@@ -793,9 +793,9 @@
     "LoadPriority": 0,
     "Punchline": "讓人難以正常生活的憂鬱，現在化成弱化效果了咕波！",
     "AcceptsFeedback": false,
-    "DownloadLinkInstall": "https://github.com/EnderWolf50/Moodles/releases/download/api13-v1.0.0.5302/latest.zip",
-    "DownloadLinkUpdate": "https://github.com/EnderWolf50/Moodles/releases/download/api13-v1.0.0.5302/latest.zip",
-    "DownloadLinkTesting": "https://github.com/EnderWolf50/Moodles/releases/download/api13-v1.0.0.5302/latest.zip",
+    "DownloadLinkInstall": "https://github.com/EnderWolf50/Moodles/releases/download/api13-v1.0.0.5303/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/EnderWolf50/Moodles/releases/download/api13-v1.0.0.5303/latest.zip",
+    "DownloadLinkTesting": "https://github.com/EnderWolf50/Moodles/releases/download/api13-v1.0.0.5303/latest.zip",
     "LastUpdate": 1796313600
   },
   {
@@ -930,7 +930,7 @@
     "Author": "Glyceri",
     "Name": "Pet Nicknames",
     "InternalName": "PetRenamer",
-    "AssemblyVersion": "2.7.1.3",
+    "AssemblyVersion": "2.7.1.4",
     "Description": "為你的寵物、卡邦庫爾與小仙女取可愛的暱稱，\n並與朋友分享。",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/EnderWolf50/FFXIVPetRenamer",
@@ -952,9 +952,9 @@
     "IconUrl": "https://github.com/Glyceri/FFXIVPetRenamer/raw/main/icon.png",
     "Punchline": "為你的寵物、卡邦庫爾與小仙女取可愛的暱稱，\n並與朋友分享。",
     "AcceptsFeedback": true,
-    "DownloadLinkInstall": "https://github.com/EnderWolf50/FFXIVPetRenamer/releases/download/api13-v2.7.1.3/latest.zip",
-    "DownloadLinkUpdate": "https://github.com/EnderWolf50/FFXIVPetRenamer/releases/download/api13-v2.7.1.3/latest.zip",
-    "DownloadLinkTesting": "https://github.com/EnderWolf50/FFXIVPetRenamer/releases/download/api13-v2.7.1.3/latest.zip",
+    "DownloadLinkInstall": "https://github.com/EnderWolf50/FFXIVPetRenamer/releases/download/api13-v2.7.1.4/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/EnderWolf50/FFXIVPetRenamer/releases/download/api13-v2.7.1.4/latest.zip",
+    "DownloadLinkTesting": "https://github.com/EnderWolf50/FFXIVPetRenamer/releases/download/api13-v2.7.1.4/latest.zip",
     "LastUpdate": 1796313600
   },
   {
