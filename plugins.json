@@ -547,7 +547,7 @@
     "fork": "EnderWolf50/FFXIVPetRenamer",
     "upstream": "Glyceri/FFXIVPetRenamer",
     "deployFolder": "PetRenamer",
-    "twPatch": 3
+    "twPatch": 4
   },
   {
     "folder": "Moodles",
@@ -556,6 +556,6 @@
     "fork": "EnderWolf50/Moodles",
     "upstream": "kawaii/Moodles",
     "deployFolder": "Moodles",
-    "twPatch": 2
+    "twPatch": 3
   }
 ]
