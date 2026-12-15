@@ -26,7 +26,7 @@ Each plugin folder is a clone of its fork under EnderWolf50, remote `origin`, wi
 
 ## Branches
 
-The Traditional Chinese client runs game 7.3 on Dalamud API 13, behind the global client, so each plugin is on an `api13` branch, the fork's default branch, tracking `origin`. Where it starts on upstream and why (usually the last API 13 revision, sometimes an earlier pin or a backport) is in the plugin's own `docs/TW_API13_CHANGES.md`. Commit and push to `origin` so no work exists only on this machine; `git log --oneline HEAD --not --remotes` lists anything unpushed. Upstream's default branch targets a newer API, so take updates from upstream revisions still on API 13 (`dalamud-plugin-build`, step 3).
+The Traditional Chinese client runs game 7.3 on Dalamud API 13, behind the global client, so each plugin is on an `api13` branch, the fork's default branch, tracking `origin`. Where it starts on upstream and why (usually the last API 13 revision, sometimes an earlier pin or a backport) is in the plugin's own `docs/TW_API13_CHANGES.md`. Commit each change locally, and push it to `origin` only once it is verified (in game, for anything a plugin build carries) or the user says to push; `git log --oneline HEAD --not --remotes` lists what still waits. Upstream's default branch targets a newer API, so take updates from upstream revisions still on API 13 (`dalamud-plugin-build`, step 3).
 
 Newer upstream versions also write files and share strings our builds may not read (Penumbra's v4 `meta.json`, Glamourer's v3 designs). `python scripts/format_drift.py [folder ...]` lists every `*Version` constant that changed between each fork's base and upstream's default branch, into `.local/format_drift.json`; a changed file, preset or share-string version there is a lead to check, while configuration versions stay local to each machine. Formats versioned without such a constant do not show up.
 
@@ -35,9 +35,9 @@ Newer upstream versions also write files and share strings our builds may not re
 `repo.json` is a Dalamud custom plugin repository, served from `https://raw.githubusercontent.com/EnderWolf50/DalamudPlugins/main/repo.json`. Each entry is the plugin's packaged manifest with `RepoUrl` and the download links pointing at its fork's release `api13-v<AssemblyVersion>`, asset `latest.zip`. To publish a change:
 
 1. `python scripts/build_plugins.py [folder ...]` builds against `DALAMUD_HOME` and checks each package is API 13; results go to `.local/builds.json`.
-2. Commit and push each rebuilt plugin to `origin`.
+2. Commit each rebuilt plugin; it stays unpushed until step 4.
 3. Deploy the same commit (Deploy, below) and ask the user to check it in game as a dev plugin. Go on only once they report it works, or tell you to publish it unchecked; a clean build, or a check of an earlier build, does not count.
-4. `python scripts/publish.py [folder ...]` creates or refreshes each release and rewrites `repo.json`, then checks every download link. Named folders limit it to those plugins: every other plugin keeps its current `repo.json` entry, so builds that were never released stay out of the registry.
+4. Push each checked plugin to `origin`, then run `python scripts/publish.py [folder ...]`, which creates or refreshes each release and rewrites `repo.json`, then checks every download link. Named folders limit it to those plugins: every other plugin keeps its current `repo.json` entry, so builds that were never released stay out of the registry.
 5. Commit and push `repo.json` here. The commit message names each plugin and version and what changed; it says nothing about the in-game check.
 
 Versions and bases follow upstream only; another repository's numbering for the same plugin, such as cycleapple's Taiwan repositories, is never matched. Dalamud keeps only the highest version folder of a plugin at startup, so while a higher version installed from such a repository is still on disk, ours is deleted on every restart: uninstall that copy and restart the game once before installing ours.

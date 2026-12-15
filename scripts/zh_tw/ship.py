@@ -3,8 +3,8 @@
 
 Usage: python scripts/zh_tw/ship.py <folder> [<folder> ...] [--no-bump]
 
-Each plugin must be committed and pushed first. Publishing stays a separate step
-(scripts/publish.py), after the in-game check.
+Each plugin must be committed first; it stays unpushed until the in-game check passes. Pushing and
+publishing (scripts/publish.py) come after that check.
 
 A plugin whose plugins.json entry has "devConfiguration" (Penumbra: "Debug") is also built in that
 configuration and deployed from it: a Release Penumbra refuses to load outside installedPlugins.
@@ -43,9 +43,6 @@ def main() -> int:
         repo = HOME / folder
         if subprocess.run(["git", "-C", str(repo), "status", "--porcelain"], capture_output=True, text=True).stdout.strip():
             sys.exit(f"{folder}: uncommitted changes")
-        if subprocess.run(["git", "-C", str(repo), "log", "--oneline", "HEAD", "--not", "--remotes"],
-                          capture_output=True, text=True).stdout.strip():
-            sys.exit(f"{folder}: unpushed commits")
 
     if not args.no_bump:
         path = HOME / "plugins.json"
