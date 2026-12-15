@@ -22,13 +22,26 @@ Each plugin folder is a clone of its fork under EnderWolf50, remote `origin`, wi
 - `ffxiv_bossmod` is a standalone repository, not a GitHub fork: `BossmodReborn` is itself a fork of `awgil/ffxiv_bossmod`, and an account holds one fork per fork network.
 - `SortaKinda`'s `KamiToolKit` submodule points at the fork `EnderWolf50/KamiToolKit`, branch `api13`, which carries the API 13 `ushort` fix, and `InventoryTools`' `CriticalCommonLib` submodule points at the fork `EnderWolf50/CriticalCommonLib`, branch `api13`, which reads Taiwan retainer market listings from live inventory; every other submodule points at its upstream.
 - `Ices-Cosmic-Exploration` publishes ICE 1.0.0.7 from its branch `api13-latest`, the ICE 1.0.0.7 backport, which the checkout has checked out instead of the default branch `api13`; `api13` keeps ICE 0.0.73.39 unpublished. The user had it published unchecked on 2026-11-30 (Registry, step 3); the in-game checks in `docs/ice-ipc-compat-api13.md` are still open. Under `API13` it registers ICE 0.78.25's `AH4_` fishing presets, because AutoHook's `api13` cannot import 1.0.0.7's own.
-- Most plugins ported from cycleapple's Taiwan repositories also have remote `reference`, the cycleapple Traditional Chinese fork the port compared against (`docs/api13-port-procedure.md`). `Ices-Cosmic-Exploration` names it `cycleapple`, and `Dalamud-VFXEditor` names it `tw` (`cycleapple/Dalamud-VFXEditor-API13`). Compare against it before porting a fix yourself, but it is never the base: what its branch or a build installed from cycleapple's repositories has or lacks says nothing about our fork until the fork's own source confirms it.
+- Most plugins ported from cycleapple's Taiwan repositories also have remote `reference`, the cycleapple Traditional Chinese fork the port compared against (`docs/api13-port-procedure.md`). `Ices-Cosmic-Exploration` names it `cycleapple`, and `Dalamud-VFXEditor` names it `tw` (`cycleapple/Dalamud-VFXEditor-API13`). It is never the base, and Fixes, below, says how to use it: what its branch or a build installed from cycleapple's repositories has or lacks says nothing about our fork until the fork's own source confirms it.
 
 ## Branches
 
-The Traditional Chinese client runs game 7.3 on Dalamud API 13, behind the global client, so each plugin is on an `api13` branch, the fork's default branch, tracking `origin`. Where it starts on upstream and why (usually the last API 13 revision, sometimes an earlier pin or a backport) is in the plugin's own `docs/TW_API13_CHANGES.md`. Commit each change locally, and push it to `origin` only once it is verified (in game, for anything a plugin build carries) or the user says to push; `git log --oneline HEAD --not --remotes` lists what still waits. Upstream's default branch targets a newer API, so take updates from upstream revisions still on API 13 (`dalamud-plugin-build`, step 3).
+The Traditional Chinese client runs game 7.3 on Dalamud API 13, behind the global client, so each plugin is on an `api13` branch, the fork's default branch, tracking `origin`. Where it starts on upstream, its base, and why is in the plugin's own `docs/TW_API13_CHANGES.md`: usually the last API 13 revision or an earlier pin. A few branches backport a newer upstream release whole (ICE 1.0.0.7, AnoMech, PocketRecorder; `docs/api13-port-status.md`), which brings that release's features along, so such a base is the user's decision, plugin by plugin. Commit each change locally, and push it to `origin` only once it is verified (in game, for anything a plugin build carries) or the user says to push; `git log --oneline HEAD --not --remotes` lists what still waits.
 
 Newer upstream versions also write files and share strings our builds may not read (Penumbra's v4 `meta.json`, Glamourer's v3 designs). `python scripts/format_drift.py [folder ...]` lists every `*Version` constant that changed between each fork's base and upstream's default branch, into `.local/format_drift.json`; a changed file, preset or share-string version there is a lead to check, while configuration versions stay local to each machine. Formats versioned without such a constant do not show up.
+
+## Fixes
+
+On top of its base, a fix repairs a bug or a compatibility problem with the least change, and adds no user-facing feature the base lacks. A file that a newer upstream version writes and our build mis-reads is a compatibility problem: read it without failing, skip what the base has no feature for, and keep the current value where the file records none. A feature the base lacks or disables stays out, even when a newer file uses it.
+
+Take the fix from the first source that has one:
+
+1. Port from upstream revisions still on API 13 and newer than the base (`dalamud-plugin-build`, step 3). A whole-release backport has none.
+2. Backport upstream's own fix from its newer line, copied as written: keep only the parts of its commit that fix this problem, and adapt only what the base lacks, game data changed after 7.3 included.
+3. Port from cycleapple's `reference` remote. Its commits often carry unannounced feature, behaviour or translation changes, so sort each hunk into the buckets of `docs/api13-port-procedure.md` step 6 and take only the fix.
+4. Write the smallest fix yourself.
+
+The plugin's `docs/TW_API13_CHANGES.md` names the route, the source commit, and what was left out and why.
 
 ## Registry
 
