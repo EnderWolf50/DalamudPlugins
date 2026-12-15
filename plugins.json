@@ -105,7 +105,7 @@
     "fork": "EnderWolf50/GatherBuddyReborn",
     "upstream": "FFXIV-CombatReborn/GatherBuddyReborn",
     "deployFolder": "GatherBuddyReborn",
-    "twPatch": 3
+    "twPatch": 4
   },
   {
     "folder": "Honorific",
@@ -459,7 +459,7 @@
       "AssemblyVersion=2.0.9.1",
       "FileVersion=2.0.9.1"
     ],
-    "twPatch": 2
+    "twPatch": 3
   },
   {
     "folder": "Penumbra",
