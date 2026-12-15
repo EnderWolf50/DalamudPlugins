@@ -445,7 +445,7 @@
       "AssemblyVersion=1.5.1.5",
       "FileVersion=1.5.1.5"
     ],
-    "twPatch": 3
+    "twPatch": 4
   },
   {
     "folder": "CustomizePlus",
@@ -474,7 +474,7 @@
       "FileVersion=1.5.1.8"
     ],
     "devConfiguration": "Debug",
-    "twPatch": 4
+    "twPatch": 5
   },
   {
     "folder": "PocketRecorder",
