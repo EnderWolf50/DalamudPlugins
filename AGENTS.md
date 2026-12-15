@@ -28,6 +28,8 @@ Each plugin folder is a clone of its fork under EnderWolf50, remote `origin`, wi
 
 The Traditional Chinese client runs game 7.3 on Dalamud API 13, behind the global client, so each plugin is on an `api13` branch, the fork's default branch, tracking `origin`. Where it starts on upstream and why (usually the last API 13 revision, sometimes an earlier pin or a backport) is in the plugin's own `docs/TW_API13_CHANGES.md`. Commit and push to `origin` so no work exists only on this machine; `git log --oneline HEAD --not --remotes` lists anything unpushed. Upstream's default branch targets a newer API, so take updates from upstream revisions still on API 13 (`dalamud-plugin-build`, step 3).
 
+Newer upstream versions also write files and share strings our builds may not read (Penumbra's v4 `meta.json`, Glamourer's v3 designs). `python scripts/format_drift.py [folder ...]` lists every `*Version` constant that changed between each fork's base and upstream's default branch, into `.local/format_drift.json`; a changed file, preset or share-string version there is a lead to check, while configuration versions stay local to each machine. Formats versioned without such a constant do not show up.
+
 ## Registry
 
 `repo.json` is a Dalamud custom plugin repository, served from `https://raw.githubusercontent.com/EnderWolf50/DalamudPlugins/main/repo.json`. Each entry is the plugin's packaged manifest with `RepoUrl` and the download links pointing at its fork's release `api13-v<AssemblyVersion>`, asset `latest.zip`. To publish a change:
