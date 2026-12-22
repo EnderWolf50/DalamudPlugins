@@ -1,4 +1,14 @@
 /*/
 !/docs/
 !/scripts/
+!/.agents/
+/.agents/*
+!/.agents/skills/
+/.agents/skills/*
+!/.agents/skills/ffxiv-mmd-dance/
+!/.claude/
+/.claude/*
+!/.claude/skills/
+/.claude/skills/*
+!/.claude/skills/ffxiv-mmd-dance
 __pycache__/

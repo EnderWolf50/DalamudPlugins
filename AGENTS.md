@@ -6,6 +6,8 @@ The home for FFXIV Dalamud plugin work: run agents here. Each plugin is its own 
 
 The `dalamud-*` skills install here, not globally: `skills-lock.json` pins them and `pnpm dlx skills@latest experimental_install` restores them into `.agents/skills` and `.claude/skills`. Their source is `dalamud/` in EnderWolf50/skills; change them there, then rerun the install.
 
+`ffxiv-mmd-dance` is written here instead: edit it in `.agents/skills/ffxiv-mmd-dance`, which `.claude/skills` links to. It turns an MMD dance into a Penumbra emote mod.
+
 A plugin is its own git repository, so a session started inside one loads none of these skills. `scripts/link-plugins.ps1` junctions them into every plugin's `.claude/skills` and `.agents/skills` and hides the links through the plugin's `info/exclude`; rerun it after cloning a plugin or reinstalling the skills. This repo keeps no `CLAUDE.md`: Claude Code reads this `AGENTS.md` directly, from plugin sessions too, while a `CLAUDE.md` importing it is skipped there as an external import.
 
 ## Machine-local config

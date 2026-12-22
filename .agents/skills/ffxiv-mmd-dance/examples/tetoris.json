@@ -1,0 +1,22 @@
+{
+  "mod": {
+    "Name": "Tetoris (Gold Dance)",
+    "Author": "Nabix / Durles / Rellis Starlab (motion), mochicosplays (choreo)",
+    "Description": "Replaces /golddance with Tetoris by Hiiragi Magnetite.\nMotion by Nabix / Durles / Rellis Starlab, motion actor and choreo by mochicosplays, retarget by Durles, facials by Durles / AttieMMD.\nSong: https://www.youtube.com/watch?v=Soy4jGPHr3g\nPersonal use only.",
+    "Version": "11.0.0"
+  },
+  "emote": "emote/dance04_loop",
+  "motion": { "fbx": "Tetoris.fbx", "armature": "Mochi1", "prefix": "Mochi1:", "drop": ["bb_chair", "Phone2"], "start": 759, "frames": 4323, "step": 2 },
+  "song": "Tetoris.wav",
+  "sound": "sound/vfx/emote/se_emote_tetoris.scd",
+  "targets": [
+    { "race": "c0101" },
+    {
+      "race": "c0901",
+      "skeleton": "c1501",
+      "stance": { "pap": "chara/human/c1501/animation/a0001/bt_common/resident/idle.pap", "animation": "cbnm_id0" },
+      "head_and_shoulders": "vanilla",
+      "extra": ["j_kubi:z:-10"]
+    }
+  ]
+}
