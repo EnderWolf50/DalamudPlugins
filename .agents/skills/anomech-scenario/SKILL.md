@@ -57,6 +57,8 @@ dotnet test tests/AnoMech.Tests/AnoMech.Tests.csproj <flags> --filter "Name=Repl
 | A forced march looks dragged | `Push` is a knockback. Use `SimCharacter.ForceWalk`, which walks. |
 | Simulated movement input does nothing | The march's status locks control. A forced move has to go through the client's forced-move controller. |
 | Bots step forward to satisfy a "keep moving" check | Use `AiManager.Jump`. The player's own jump already counts (`SimPlayer.IsMoving`). |
+| A bot's jump hangs or looks clipped | The client treats each packet's height as a limit. Send the heights and times measured from real jumps (`SimulatedMotion.JumpStages`), not estimates. |
+| Jumping through a "keep moving" check sometimes fails | The check fell on the frames between landing and the next jump. Count movement in the last moments (`SimPlayer.HasMovedWithin`). |
 | Bots stand where another strat stands | The spots came from a guide for a different strat. Take them from a party that plays the requested one, and keep the old spots as a second entry in `AiStrats`. |
 | Mirrored pattern has the wrong role acting | One log shows one pattern. Mirror the roles together with the spots, and test both. |
 
