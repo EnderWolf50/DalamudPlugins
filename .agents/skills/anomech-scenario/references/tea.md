@@ -1,0 +1,26 @@
+# TEA (絕亞歷山大) facts
+
+Territory 887, duty 694, arena radius 20. Sources, timings and what is random are in `AnoMech/docs/TW_API13_CHANGES.md`, section "Branch `tea-scenarios`".
+
+## Player terms
+
+| Term | In code |
+| --- | --- |
+| P1.5, 1211 | `I1LimitCut`, `TeaI1LimitCut1211Ai` |
+| 斷絕 (P3) | `P3Wormhole`; its mechanic labels keep 蟲洞 |
+| 未來觀測α | `P4FateCalibrationAlpha` |
+| 動劍 / 靜劍 (行動命令 / 靜止命令) | Ordained Motion / Stillness, α only |
+| 名譽罪 / 集團罪 / 加重罪 | Defamation / Shared Sentence / Aggravated Assault |
+| 未來觀測β | `P4FateCalibrationBeta` |
+| 大光 / 大暗 | `LightBeacon` / `DarkBeacon` |
+| 小光 / 小暗, 無線 / 紅綠線 / 藍線 | the followers: `Untethered` / `Near` / `Far` |
+| 仿生石 | Simulant |
+
+## 魚子醬 (Caviar) in P4
+
+- α: 名譽罪 toward the safe image, everyone else across from it, 集團罪 on the east side and 加重罪 on the west. Tuufless swaps the two sides.
+- β before the march: 大暗 on waymark B, the untethered 小暗 just inside B, the far-tether 小暗 on 3, everyone else on 4; 大光 stands apart in the north-west.
+
+## Telling 大光 and 大暗 apart in β
+
+β has two patterns, mirror images of each other. About 10s into the 未來確定β cast the projections light up: one that stands still is 大光 or 大暗, by its colour, and one that walks is small. Just before that, only those two stand on the outer edge: 大光 alone on the east or west side, 大暗 at the south with the untethered 小暗 right in front of it. The exact spots come from one combat log; [a guide](https://ff14.17173.com/content/08082025/220617435.shtml) and [an analysis](https://k.sina.cn/article_1649185463_624c92b702000q2ha.html) confirm the rule.

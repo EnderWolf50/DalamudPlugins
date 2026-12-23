@@ -6,9 +6,11 @@
 !/.agents/skills/
 /.agents/skills/*
 !/.agents/skills/ffxiv-mmd-dance/
+!/.agents/skills/anomech-scenario/
 !/.claude/
 /.claude/*
 !/.claude/skills/
 /.claude/skills/*
 !/.claude/skills/ffxiv-mmd-dance
+!/.claude/skills/anomech-scenario
 __pycache__/
