@@ -557,5 +557,19 @@
     "upstream": "kawaii/Moodles",
     "deployFolder": "Moodles",
     "twPatch": 3
+  },
+  {
+    "folder": "Meddle",
+    "project": "Meddle/Meddle.Plugin/Meddle.Plugin.csproj",
+    "internalName": "Meddle.Plugin",
+    "fork": "EnderWolf50/Meddle",
+    "upstream": "PassiveModding/Meddle",
+    "deployFolder": "Meddle.Plugin",
+    "buildProperties": [
+      "Version=0.1.46",
+      "AssemblyVersion=0.1.46",
+      "FileVersion=0.1.46"
+    ],
+    "twPatch": 1
   }
 ]
