@@ -23,7 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TOKEN = r"(?:[0-9A-Fa-f]{2}|\?{1,2})"
-SIG = re.compile(rf'"({TOKEN}(?:\s+{TOKEN}){{4,}})"')
+SIG = re.compile(rf'"\s*({TOKEN}(?:\s+{TOKEN}){{4,}})\s*"')
 SKIP_DIRS = {"bin", "obj", ".git"}
 
 
