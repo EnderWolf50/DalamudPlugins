@@ -8,16 +8,20 @@ Territory 887, duty 694, arena radius 20. Sources, timings and what is random ar
 | --- | --- |
 | P1.5, 1211 | `I1LimitCut`, `TeaI1LimitCut1211Ai` |
 | 斷絕 (P3) | `P3Wormhole`; its mechanic labels keep 蟲洞 |
-| 未來觀測α | `P4FateCalibrationAlpha` |
-| 動劍 / 靜劍 (行動命令 / 靜止命令) | Ordained Motion / Stillness, α only |
+| 0.5測, 終審判決 | `P4FinalWord`: the march, both orders and both 制導 (Optical Sight) |
+| 一測, 未來觀測α | `P4FateCalibrationAlpha` |
+| 動劍 / 靜劍 (行動命令 / 靜止命令) | Ordained Motion / Stillness, in 0.5測 and α, never β |
 | 名譽罪 / 集團罪 / 加重罪 | Defamation / Shared Sentence / Aggravated Assault |
-| 未來觀測β | `P4FateCalibrationBeta` |
+| 二測, 未來觀測β | `P4FateCalibrationBeta` |
 | 大光 / 大暗 | `LightBeacon` / `DarkBeacon` |
 | 小光 / 小暗, 無線 / 紅綠線 / 藍線 | the followers: `Untethered` / `Near` / `Far` |
 | 仿生石 | Simulant |
 
 ## 魚子醬 (Caviar) in P4
 
+The source is [Caviar's own P4 guide](https://www.bilibili.com/video/BV1DD4y1t7LZ), with top-down diagrams to scale: A and C are 13.9y and 13.7y from the centre.
+
+- 0.5測: 大光 at the edge past A, 大暗 on C, the other six just inside C. 制導: tanks and healers north, DPS south.
 - α: 名譽罪 toward the safe image, everyone else across from it, 集團罪 on the east side and 加重罪 on the west. Tuufless swaps the two sides.
 - β before the march: 大暗 on waymark B, the untethered 小暗 just inside B, the far-tether 小暗 on 3, everyone else on 4; 大光 stands apart in the north-west.
 

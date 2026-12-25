@@ -11,7 +11,7 @@ New scenarios and strats go on the branch `tea-scenarios`, which is the one publ
 
 ## Steps
 
-1. **Pin the request down.** Name the mechanic, the strat, and which seat the user plays. Player terms are ambiguous (動劍 exists only in α, though a request may say β), so match the term to code before editing, and say in the reply which mechanic you changed. Done when the request maps to one scenario folder.
+1. **Pin the request down.** Name the mechanic, the strat, and which seat the user plays. Player terms are ambiguous (動劍 exists in 0.5測 and α only, though a request may say β), so match the term to code before editing, and say in the reply which mechanic you changed. Done when the request maps to one scenario folder.
 2. **Collect the facts**, each from the best source below. Sort every fact into *the fight* (goes in `*Scenario` or `*State`), *random* (rolled in `*State`) or *the strat* (goes in `*Ai`). Done when each time, spot and random choice has a source or the mark `UNVERIFIED`.
 3. **Write it.** Copy the nearest scenario of the same family. A plain `IScenario` with `SupportsMultiplayer => false` needs no replay messages. Add every player-visible string to `Localization/zh-TW.json` and `docs/zh-TW-inventory.tsv`.
 4. **Test headless** (below): a `NegativeRun` test for each deliberate mistake that must kill, a 600-seed soak, then the full suite. Done when each prints its summary line and every failure is explained.
@@ -24,7 +24,7 @@ New scenarios and strats go on the branch `tea-scenarios`, which is the one publ
 | --- | --- | --- |
 | The user's own ACT logs | Spots, timings, what their group really plays | `tools/parser.py <log> <territory>` lists pulls. Ability lines 21/22 carry the target's and the source's X/Z. Rotate clean pulls into one frame and take medians. Check how far their pulls got before promising anything. |
 | [Simulant](https://github.com/lancepokaiwang/Simulant) (仿生石), Traditional Chinese edition | Timings and paths from one Taiwan log | GPL-3.0: take numbers, never code, and credit it. One log cannot tell random from fixed. |
-| A clear video by a party playing that strat | Spots, waymarks, speeds, effects on screen | `yt-dlp`, then `scripts/video_sheet.py`. Bilibili refuses automated downloads. |
+| A clear video by a party playing that strat | Spots, waymarks, speeds, effects on screen | `yt-dlp`, then `scripts/video_sheet.py`. Bilibili works from yt-dlp 2026.12.12; an older one gets HTTP 567, so update it first. |
 | `ffxiv_bossmod` checkout, cactbot | Ids, cast order, hit shapes | Its own `TODO: verify` marks are guesses. |
 | Written guides | What is random, why the strat works | A player's blog is a claim: confirm it on video or in a log before stating it as fact. |
 | Taiwan game files | Official names, weathers, layout | Names: `scripts/tw_sheet_dump` in the home repo. |
