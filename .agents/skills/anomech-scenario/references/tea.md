@@ -17,6 +17,12 @@ Territory 887, duty 694, arena radius 20. Sources, timings and what is random ar
 | 小光 / 小暗, 無線 / 紅綠線 / 藍線 | the followers: `Untethered` / `Near` / `Far` |
 | 仿生石 | Simulant |
 
+## 魚子醬 (Caviar) in 斷絕
+
+[Caviar's Wormhole guide](https://www.bilibili.com/video/BV1PU4y1C7rp) has an overview and one part per number. Its diagrams put waymark C at the top, so up is south.
+
+- The last Enumerations (`TeaP3WormholeCaviarAi`): the user's group plays tanks north, healers south, the two marked D1 > D2 > D3 > D4 from north to south. The guide sends the tanks to Alexander's side, the south.
+
 ## 魚子醬 (Caviar) in P4
 
 The source is [Caviar's own P4 guide](https://www.bilibili.com/video/BV1DD4y1t7LZ), with top-down diagrams to scale: A and C are 13.9y and 13.7y from the centre.
