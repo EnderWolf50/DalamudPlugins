@@ -49,7 +49,7 @@ Not in AnoMech. Alexander is north, Brute Justice and Cruise Chaser west and eas
 
 ## 斷絕 in Taiwan: 34 固定
 
-Taiwan parties play [Nukemaru's 3 and 4 fixed](https://www.youtube.com/watch?v=3wtfeXognIY) (11:05), `TeaP3WormholeFixedThreeFourAi`: odd numbers west and even ones east whichever side Brute Justice takes, tanks north and healers south for the Enumerations. 24 pulls in the user's logs agree on the lanes.
+Taiwan parties play [Nukemaru's 3 and 4 fixed](https://www.youtube.com/watch?v=3wtfeXognIY) (11:05), `TeaP3WormholeFixedThreeFourAi`: odd numbers west and even ones east whichever side Brute Justice takes, tanks north and healers south for the Enumerations. The two marked DPS split north to south by D1 > D2 > D3 > D4; the guide's diagram (14:46) shows D4 north and D2 south, against that written order, and gives the spots. 24 pulls in the user's logs agree on the lanes.
 
 [kazenoyume's Taiwan diagrams](https://github.com/kazenoyume/ultimates) (`u4a-tw`) label their Wormhole 34 固定 but mirror the halves with Brute Justice, which is 雲玩家改.
 

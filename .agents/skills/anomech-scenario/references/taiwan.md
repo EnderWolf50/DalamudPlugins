@@ -11,7 +11,9 @@
 
 ## Strats
 
-- Where a scenario groups its strats by region, a strat Taiwan parties play goes in the `TW` region (`IScenarioAi.Group`).
+- A strat Taiwan parties play goes in the `TW` region (`IScenarioAi.Group`). Once one strat of a scenario has a region, give every strat of it one: the menu hides those without.
+- List `TW` strats last in `AiStrats`: the first region is the default, and the user wants upstream's own strat there.
+- `TW` offers one waymark layout and so shows no picker: `Caviar` in TEA, `JP · Mana` in FRU. A zone lists what each region offers, default first, in `OfferedWaymarks`; upstream's layouts stay with the other regions.
 - Put the strat most Taiwan parties play first: a region's first strat is its default. Each other strat they play gets its own entry after it.
 - The user's group plays 魚子醬 (`Caviar`) in TEA P4 and 1211 in Limit Cut. One group's choice does not show what most parties play.
 

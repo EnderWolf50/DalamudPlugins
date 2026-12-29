@@ -50,6 +50,7 @@ dotnet test tests/AnoMech.Tests/AnoMech.Tests.csproj "-p:DalamudLibPath=$DALAMUD
 ```
 
 - `run_tests.py` builds, splits the tests over processes, and ends with one summary line. A failure prints its message and the seed's replay line; each process's output is in `tests/AnoMech.Tests/TestResults/shards/<n>/`.
+- Keep spaces out of a `--filter` value: with one, every process stops at 0 passed. For one duty, `FullyQualifiedName~ScenarioCatalogTests&Name~Alexander`.
 - Check the passed count of a filtered run: a filter that matches too little still passes.
 - The suite rolls new seeds each time. Replay a failing seed on the base branch before calling it unrelated.
 - Write counts into the docs from the finished run.
@@ -64,5 +65,5 @@ dotnet test tests/AnoMech.Tests/AnoMech.Tests.csproj "-p:DalamudLibPath=$DALAMUD
 | Bots step forward to satisfy a "keep moving" check | Use `AiManager.Jump`. The player's own jump already counts (`SimPlayer.IsMoving`). |
 | A bot's jump hangs or looks clipped | The client treats each packet's height as a limit. Send the heights and times measured from real jumps (`SimulatedMotion.JumpStages`), not estimates. |
 | Jumping through a "keep moving" check sometimes fails | The check fell on the frames between landing and the next jump. Count movement in the last moments (`SimPlayer.HasMovedWithin`). |
-| Bots stand where another strat stands | The spots came from a guide for a different strat. Take them from a party that plays the requested one, and keep the old spots as another entry in `AiStrats`. |
+| Bots stand where another strat stands | The spots came from a guide for a different strat. Take them from the requested strat's own guide, and keep the old spots as another entry in `AiStrats`. Turning another author's diagram to fit is the same mistake. |
 | Mirrored pattern has the wrong role acting | One log shows one pattern. Mirror the roles together with the spots, and test both. |
