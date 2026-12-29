@@ -40,15 +40,16 @@ Coordinates are scenario-local: +X east, +Z south, the arena's centre at 0. Subt
 
 ## Tests
 
-Run from the AnoMech checkout with `"-p:DalamudLibPath=$DALAMUD_HOME/" --nologo`:
+Run from the AnoMech checkout:
 
 ```bash
-dotnet test tests/AnoMech.Tests/AnoMech.Tests.csproj <flags> --filter "Name~α|Name~β" -- 'TestRunParameters.Parameter(name="SunnySeeds", value="600")'
-dotnet test tests/AnoMech.Tests/AnoMech.Tests.csproj <flags> --filter "Name=ReplayFromParameters" -- 'TestRunParameters.Parameter(name="Scenario", value="<type full name>")' 'TestRunParameters.Parameter(name="Seed", value="<seed>")'
+python tools/run_tests.py --filter "Name~α|Name~β" --seeds 600   # soak, about 30s
+python tools/run_tests.py                                        # full suite, about 1 minute
+dotnet test tests/AnoMech.Tests/AnoMech.Tests.csproj "-p:DalamudLibPath=$DALAMUD_HOME/" --nologo --filter "Name=ReplayFromParameters" -- 'TestRunParameters.Parameter(name="Scenario", value="<type full name>")' 'TestRunParameters.Parameter(name="Seed", value="<seed>")'
 ```
 
-- The full suite takes about 5 minutes. Run it in the background.
-- Filter noise with `grep -v "^  Skipped"`. A bare `grep -v Skipped` also drops the summary line, which looks like a run without a result.
+- `run_tests.py` builds, splits the tests over processes, and ends with one summary line. A failure prints its message and the seed's replay line; each process's output is in `tests/AnoMech.Tests/TestResults/shards/<n>/`.
+- Check the passed count of a filtered run: a filter that matches too little still passes.
 - The suite rolls new seeds each time. Replay a failing seed on the base branch before calling it unrelated.
 - Write counts into the docs from the finished run.
 
