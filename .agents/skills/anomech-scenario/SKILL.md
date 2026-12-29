@@ -8,7 +8,8 @@ description: Write or correct an AnoMech practice scenario or strat for an FFXIV
 A scenario is C# in the AnoMech checkout, registered in `ScenarioCatalog`; there is no in-game editor. `AnoMech/AGENTS.md` holds the code rules (structure, timeline, comments, where strats live). Read it first, then the references that apply:
 
 - [`references/taiwan.md`](references/taiwan.md): every scenario or strat in the `EnderWolf50/AnoMech` fork, even when the request names no region. It holds the branch, the records, the `TW` region, the strings to translate and the 台服 sources.
-- [`references/tea.md`](references/tea.md): TEA work.
+- [`references/tea.md`](references/tea.md): TEA (絕亞) work.
+- [`references/fru.md`](references/fru.md): FRU (絕伊甸) work.
 
 ## Steps
 
