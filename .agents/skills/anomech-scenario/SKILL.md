@@ -26,13 +26,14 @@ A scenario is C# in the AnoMech checkout, registered in `ScenarioCatalog`; there
 | --- | --- | --- |
 | The user's own ACT logs | Spots, timings, what their group really plays | `tools/parser.py <log> <territory>` lists pulls. Ability lines 21/22 carry the target's and the source's X/Z. Rotate clean pulls into one frame and take medians. Check how far their pulls got before promising anything. |
 | Simulators and ACT trigger sets: cactbot, Triggernometry and Splatoon scripts | Spots per role, priorities, which options a strat has | Search GitHub for the duty. Clone into the scratchpad. The spots are the author's reading of a guide. |
-| A clear video by a party playing that strat, or the guide video the strat comes from (YouTube, Bilibili) | Spots, waymarks, speeds, effects on screen; a guide's diagram and captions settle what the strat is | `yt-dlp` (`--download-sections "*795-960"` for one part; retry a 403), then `scripts/video_sheet.py`. Bilibili works from yt-dlp 2026.12.12; an older one gets HTTP 567, so update it first. |
+| The guide video the strat comes from (YouTube, Bilibili) | What the strat is: spots, priorities and waymarks, from its diagrams, captions and per-number views | Work from this before any video of a real pull; a clear's description often links it. `yt-dlp` (`--download-sections "*795-960"` for one part; retry a 403), then `scripts/video_sheet.py`. Bilibili works from yt-dlp 2026.12.12; an older one gets HTTP 567, so update it first. |
+| A clear by a party playing that strat | Speeds and effects on screen, and what no guide settles | Real play is messy and hard to read positions from: take the macro on screen and the description first. |
 | `ffxiv_bossmod` checkout, cactbot | Ids, cast order, hit shapes | Its own `TODO: verify` marks are guesses. |
 | Written guides | What is random, why the strat works | A player's blog is a claim: confirm it on video or in a log before stating it as fact. |
 | The user's saved field markers | Their waymarks | `python scripts/field_markers.py <duty id>`, read-only. |
 | `ffxiv_dx11.exe` | How the client carries out a packet | `scripts/disasm.py` in the home repo. |
 
-A strat's spots need two independent sources, one of them the guide or a party on video. Where they differ, the guide the strat is named after wins.
+A strat's spots need two independent sources, the first of them its guide where one exists. Where they differ, the guide the strat is named after wins.
 
 Coordinates are scenario-local: +X east, +Z south, the arena's centre at 0. Subtract 100 from a log's X and Z.
 
