@@ -1,6 +1,6 @@
 # TEA (絕亞歷山大) facts
 
-Territory 887, duty 694, arena radius 20. Sources, timings and what is random are in `AnoMech/docs/TW_API13_CHANGES.md`, section "Branch `tea-scenarios`".
+Territory 887, duty 694, arena radius 20.
 
 ## Player terms
 
@@ -15,13 +15,10 @@ Territory 887, duty 694, arena radius 20. Sources, timings and what is random ar
 | 二測, 未來觀測β | `P4FateCalibrationBeta` |
 | 大光 / 大暗 | `LightBeacon` / `DarkBeacon` |
 | 小光 / 小暗, 無線 / 紅綠線 / 藍線 | the followers: `Untethered` / `Near` / `Far` |
-| 仿生石 | Simulant |
 
 ## 魚子醬 (Caviar) in 斷絕
 
-[Caviar's Wormhole guide](https://www.bilibili.com/video/BV1PU4y1C7rp) has an overview and one part per number. Its diagrams put waymark C at the top, so up is south.
-
-- The last Enumerations (`TeaP3WormholeCaviarAi`): the user's group plays tanks north, healers south, the two marked D1 > D2 > D3 > D4 from north to south. The guide sends the tanks to Alexander's side, the south.
+[Caviar's Wormhole guide](https://www.bilibili.com/video/BV1PU4y1C7rp) has an overview and one part per number. Its diagrams put waymark C at the top, so up is south. It sends the tanks to Alexander's side, the south; `TeaP3WormholeCaviarAi` sends them north.
 
 ## 魚子醬 (Caviar) in P4
 
@@ -30,7 +27,7 @@ The source is [Caviar's own P4 guide](https://www.bilibili.com/video/BV1DD4y1t7L
 - 0.5測: 大光 at the edge past A, 大暗 on C, the other six just inside C. 制導: tanks and healers north, DPS south.
 - α: 名譽罪 toward the safe image, everyone else across from it, 集團罪 on the east side and 加重罪 on the west. Tuufless swaps the two sides.
 - β before the march: 大光 at the edge just west of A, 大暗 at the edge on B, the untethered 小暗 just inside B, the far-tether 小暗 on 3, everyone else on 4. The guide's own 3 and 4 are swapped.
-- β after it: the five stack at the edge past A, then 44 with lights north and darks south, or a spread with H1 in the middle (the guide only says a healer; H1 is the user's choice).
+- β after it: the five stack at the edge past A, then 44 with lights north and darks south, or a spread with H1 in the middle (the guide only says a healer).
 
 ## Telling 大光 and 大暗 apart in β
 
