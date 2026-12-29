@@ -571,5 +571,23 @@
       "FileVersion=0.1.46"
     ],
     "twPatch": 2
+  },
+  {
+    "folder": "VanillaPlus",
+    "project": "VanillaPlus/VanillaPlus.csproj",
+    "internalName": "VanillaPlus",
+    "fork": "EnderWolf50/VanillaPlus",
+    "upstream": "MidoriKami/VanillaPlus",
+    "deployFolder": "VanillaPlus",
+    "twPatch": 1
+  },
+  {
+    "folder": "InventorySearchBar",
+    "project": "InventorySearchBar/InventorySearchBar.csproj",
+    "internalName": "InventorySearchBar",
+    "fork": "EnderWolf50/InventorySearchBar",
+    "upstream": "Tischel/InventorySearchBar",
+    "deployFolder": "InventorySearchBar",
+    "twPatch": 1
   }
 ]
