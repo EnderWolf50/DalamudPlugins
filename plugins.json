@@ -258,12 +258,12 @@
     "twPatch": 2
   },
   {
-    "folder": "CentralSearchBar",
-    "project": "CentralSearchBar/CentralSearchBar.csproj",
-    "internalName": "CentralSearchBar",
-    "fork": "EnderWolf50/CentralSearchBar",
+    "folder": "WheresMyItem",
+    "project": "WheresMyItem/WheresMyItem.csproj",
+    "internalName": "WheresMyItem",
+    "fork": "EnderWolf50/WheresMyItem",
     "upstream": null,
-    "deployFolder": "CentralSearchBar",
+    "deployFolder": "WheresMyItem",
     "twPatch": 1
   },
   {
