@@ -25,8 +25,8 @@ Territory 887, duty 694, arena radius 20.
 | P1 | 日野無視 | [video](https://www.youtube.com/watch?v=mxy_ZYEYwlE) |
 | P1.5 | 1211 | [Nukemaru](https://www.youtube.com/watch?v=AMdtMyvbPNs) at 24:13 |
 | P2 | sep改, D找TH | [Caviar](https://www.bilibili.com/video/BV1Hd4y1S7yg) |
-| P3 時間停止 | 時停腦死 | [video](https://www.bilibili.com/video/BV1hT411R7RF) |
-| P3 斷絕 | 34 固定 | [Nukemaru](https://www.youtube.com/watch?v=3wtfeXognIY) at 11:05 |
+| P3 時間停止 | 魚子醬 (時停腦死) | [Caviar](https://www.bilibili.com/video/BV1hT411R7RF) |
+| P3 斷絕 | ぬけまる (34 固定) | [Nukemaru](https://www.youtube.com/watch?v=3wtfeXognIY) at 11:05 |
 | P4 | 魚子醬 | [Caviar](https://www.bilibili.com/video/BV1DD4y1t7LZ) |
 
 - Few clears name 斷絕 KOM, 斷絕 雲玩家改, Tuufless or ぬけまる's P4. What KOM and ぬけまる's P4 do is not checked.
