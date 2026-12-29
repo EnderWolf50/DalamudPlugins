@@ -29,7 +29,7 @@
       "AssemblyVersion=0.0.0.278",
       "FileVersion=0.0.0.278"
     ],
-    "twPatch": 2
+    "twPatch": 3
   },
   {
     "folder": "AutoHook",
@@ -319,7 +319,7 @@
     "fork": "EnderWolf50/ffxiv-priceinsight",
     "upstream": "Kouzukii/ffxiv-priceinsight",
     "deployFolder": "PriceInsight",
-    "twPatch": 7
+    "twPatch": 8
   },
   {
     "folder": "Marketbuddy",
