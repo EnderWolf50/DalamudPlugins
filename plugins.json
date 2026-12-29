@@ -258,6 +258,15 @@
     "twPatch": 2
   },
   {
+    "folder": "CentralSearchBar",
+    "project": "CentralSearchBar/CentralSearchBar.csproj",
+    "internalName": "CentralSearchBar",
+    "fork": "EnderWolf50/CentralSearchBar",
+    "upstream": null,
+    "deployFolder": "CentralSearchBar",
+    "twPatch": 1
+  },
+  {
     "folder": "ChilledLeves",
     "project": "ChilledLeves/ChilledLeves.csproj",
     "internalName": "ChilledLeves",
