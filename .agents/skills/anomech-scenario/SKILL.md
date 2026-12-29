@@ -23,13 +23,16 @@ New scenarios and strats go on the branch `tea-scenarios`, which is the one publ
 | Source | Gives | Notes |
 | --- | --- | --- |
 | The user's own ACT logs | Spots, timings, what their group really plays | `tools/parser.py <log> <territory>` lists pulls. Ability lines 21/22 carry the target's and the source's X/Z. Rotate clean pulls into one frame and take medians. Check how far their pulls got before promising anything. |
-| [Simulant](https://github.com/lancepokaiwang/Simulant) (仿生石), Traditional Chinese edition | Timings and paths from one Taiwan log | GPL-3.0: take numbers, never code, and credit it. One log cannot tell random from fixed. |
-| A clear video by a party playing that strat | Spots, waymarks, speeds, effects on screen | `yt-dlp`, then `scripts/video_sheet.py`. Bilibili works from yt-dlp 2026.12.12; an older one gets HTTP 567, so update it first. |
+| [Simulant](https://github.com/lancepokaiwang/Simulant) (仿生石), an ACT plugin, Traditional Chinese edition | Whole mechanics with the party's answer: `Simulant/Content/<duty>/Presets`, and the choices Taiwan parties make (FRU: `FruStrategy.cs`, `docs/使用說明`) | Look here first for a strat. GPL-3.0: take numbers, never code, and credit it. Its docs mark each number's source; TEA's come from one log, which cannot tell random from fixed. [Upstream](https://github.com/MnFeN/Simulant)'s open pull requests hold more presets. |
+| Other simulators and ACT trigger sets: [FRU-Sim-zh-TW](https://github.com/jerrysimon/FRU-Sim-zh-TW), cactbot, Triggernometry and Splatoon scripts | Spots per role, priorities, which options a strat has | Search GitHub for the duty and 繁中 or 台服. Clone into the scratchpad. The spots are the author's reading of a guide. |
+| A clear video by a party playing that strat, or the guide video the strat comes from (YouTube, Bilibili) | Spots, waymarks, speeds, effects on screen; a guide's diagram and captions settle what the strat is | `yt-dlp` (`--download-sections "*795-960"` for one part; retry a 403), then `scripts/video_sheet.py`. Bilibili works from yt-dlp 2026.12.12; an older one gets HTTP 567, so update it first. |
 | `ffxiv_bossmod` checkout, cactbot | Ids, cast order, hit shapes | Its own `TODO: verify` marks are guesses. |
 | Written guides | What is random, why the strat works | A player's blog is a claim: confirm it on video or in a log before stating it as fact. |
 | Taiwan game files | Official names, weathers, layout | Names: `scripts/tw_sheet_dump` in the home repo. |
 | The user's saved field markers | Their waymarks | `python scripts/field_markers.py <duty id>`, read-only. |
 | `ffxiv_dx11.exe` | How the client carries out a packet | `scripts/disasm.py` in the home repo. |
+
+A strat's spots need two independent sources, one of them the guide or a party on video. Where they differ, the guide the strat is named after wins.
 
 Coordinates are scenario-local: +X east, +Z south, the arena's centre at 0. Subtract 100 from a log's X and Z.
 
