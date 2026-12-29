@@ -1370,6 +1370,7 @@
     "LoadSync": false,
     "CanUnloadAsync": false,
     "LoadPriority": 0,
+    "IconUrl": "https://raw.githubusercontent.com/EnderWolf50/WheresMyItem/api13/images/icon.png",
     "Punchline": "找不到東西嗎？",
     "Changelog": "",
     "AcceptsFeedback": true,
