@@ -16,9 +16,16 @@ Territory 887, duty 694, arena radius 20.
 | 大光 / 大暗 | `LightBeacon` / `DarkBeacon` |
 | 小光 / 小暗, 無線 / 紅綠線 / 藍線 | the followers: `Untethered` / `Near` / `Far` |
 
-## 魚子醬 (Caviar) in 斷絕
+## 斷絕 in Taiwan: 34 固定
 
-[Caviar's Wormhole guide](https://www.bilibili.com/video/BV1PU4y1C7rp) has an overview and one part per number. Its diagrams put waymark C at the top, so up is south. It sends the tanks to Alexander's side, the south; `TeaP3WormholeCaviarAi` sends them north.
+Taiwan parties play [Nukemaru's 3 and 4 fixed](https://www.youtube.com/watch?v=3wtfeXognIY) (11:05), `TeaP3WormholeFixedThreeFourAi`: odd numbers west and even ones east whichever side Brute Justice takes, tanks north and healers south for the Enumerations.
+
+## 魚子醬 (Caviar) in 斷絕, also 雲玩家改
+
+Not in AnoMech. The odd numbers take Brute Justice's side and the even ones the other, so the two halves mirror with him.
+
+
+[Caviar's Wormhole guide](https://www.bilibili.com/video/BV1PU4y1C7rp) has an overview and one part per number. Its diagrams put waymark C at the top, so up is south. It sends the tanks to Alexander's side, the south.
 
 ## 魚子醬 (Caviar) in P4
 
