@@ -30,11 +30,22 @@ Territory 887, duty 694, arena radius 20.
 | P4 | 魚子醬 | [Caviar](https://www.bilibili.com/video/BV1DD4y1t7LZ) |
 
 - Few clears name 斷絕 KOM, 斷絕 雲玩家改, Tuufless or ぬけまる's P4. What KOM and ぬけまる's P4 do is not checked.
-- 1256 is a North American choice ([a Primal guide](https://ultistrats.com/guides/tea/)). [Tuufless's guide](https://ffxiv.tuufless.com/elemental/tea/) is for Elemental, a Japanese data centre.
+- 1256 is a North American choice ([a Primal guide](https://ultistrats.com/guides/tea/)). NA's guides are on [NAUR's page](https://naurffxiv.com/ultimate/tea), a community and not a strat's name. [Tuufless's guide](https://ffxiv.tuufless.com/elemental/tea/) is for Elemental, a Japanese data centre.
 
 ## 1211 in P1.5
 
 Counting Hawk Blaster's explosions, each pair stops on one line: 1 and 2 on the second, 3 and 4 on the fourth, 5 and 6 on the sixth, 7 and 8 on the seventh.
+
+## 時間停止 (Temporal Stasis)
+
+Not in AnoMech. Alexander is north, Brute Justice and Cruise Chaser west and east in either order. [Caviar](https://www.bilibili.com/video/BV1hT411R7RF) (1:46 to 3:06) goes by side, [Nukemaru](https://www.youtube.com/watch?v=3wtfeXognIY) (1:04 to 2:00) by boss, so they agree with Brute Justice west and swap the first two rows with him east.
+
+| Debuff | 魚子醬 | ぬけまる |
+| --- | --- | --- |
+| none | the west boss: tank or healer north, DPS south | the same at Brute Justice |
+| 接近 | the east boss: tank or healer north, DPS south | the same at Cruise Chaser |
+| 禁止 | tank or healer west, DPS east; a little in on Cruise Chaser's side, at the edge on Brute Justice's | the same |
+| 加重罪 | the edge on Brute Justice's side | the same |
 
 ## 斷絕 in Taiwan: 34 固定
 
