@@ -16,14 +16,35 @@ Territory 887, duty 694, arena radius 20.
 | 大光 / 大暗 | `LightBeacon` / `DarkBeacon` |
 | 小光 / 小暗, 無線 / 紅綠線 / 藍線 | the followers: `Untethered` / `Near` / `Far` |
 
+## What Taiwan parties play
+
+[A Bahamut round-up of party finder strats](https://forum.gamer.com.tw/C.php?bsn=17608&snA=30348) and the descriptions of most Taiwan clears agree (checked 2026-12-30). [One clear](https://www.youtube.com/watch?v=Otsh-H4K2Kg) links the guide for every part and shows its macros on screen.
+
+| Part | Strat | Guide |
+| --- | --- | --- |
+| P1 | 日野無視 | [video](https://www.youtube.com/watch?v=mxy_ZYEYwlE) |
+| P1.5 | 1211 | [Nukemaru](https://www.youtube.com/watch?v=AMdtMyvbPNs) at 24:13 |
+| P2 | sep改, D找TH | [Caviar](https://www.bilibili.com/video/BV1Hd4y1S7yg) |
+| P3 時間停止 | 時停腦死 | [video](https://www.bilibili.com/video/BV1hT411R7RF) |
+| P3 斷絕 | 34 固定 | [Nukemaru](https://www.youtube.com/watch?v=3wtfeXognIY) at 11:05 |
+| P4 | 魚子醬 | [Caviar](https://www.bilibili.com/video/BV1DD4y1t7LZ) |
+
+- Few clears name 斷絕 KOM, 斷絕 雲玩家改, Tuufless or ぬけまる's P4. What KOM and ぬけまる's P4 do is not checked.
+- 1256 is a North American choice ([a Primal guide](https://ultistrats.com/guides/tea/)). [Tuufless's guide](https://ffxiv.tuufless.com/elemental/tea/) is for Elemental, a Japanese data centre.
+
+## 1211 in P1.5
+
+Counting Hawk Blaster's explosions, each pair stops on one line: 1 and 2 on the second, 3 and 4 on the fourth, 5 and 6 on the sixth, 7 and 8 on the seventh.
+
 ## 斷絕 in Taiwan: 34 固定
 
-Taiwan parties play [Nukemaru's 3 and 4 fixed](https://www.youtube.com/watch?v=3wtfeXognIY) (11:05), `TeaP3WormholeFixedThreeFourAi`: odd numbers west and even ones east whichever side Brute Justice takes, tanks north and healers south for the Enumerations.
+Taiwan parties play [Nukemaru's 3 and 4 fixed](https://www.youtube.com/watch?v=3wtfeXognIY) (11:05), `TeaP3WormholeFixedThreeFourAi`: odd numbers west and even ones east whichever side Brute Justice takes, tanks north and healers south for the Enumerations. 24 pulls in the user's logs agree on the lanes.
+
+[kazenoyume's Taiwan diagrams](https://github.com/kazenoyume/ultimates) (`u4a-tw`) label their Wormhole 34 固定 but mirror the halves with Brute Justice, which is 雲玩家改.
 
 ## 魚子醬 (Caviar) in 斷絕, also 雲玩家改
 
-Not in AnoMech. The odd numbers take Brute Justice's side and the even ones the other, so the two halves mirror with him.
-
+Not in AnoMech. The odd numbers take Brute Justice's side and the even ones the other, so the two halves mirror with him ([per-number notes](https://www.youtube.com/watch?v=5SKS9mPynfA)).
 
 [Caviar's Wormhole guide](https://www.bilibili.com/video/BV1PU4y1C7rp) has an overview and one part per number. Its diagrams put waymark C at the top, so up is south. It sends the tanks to Alexander's side, the south.
 
