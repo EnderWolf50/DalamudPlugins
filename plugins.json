@@ -538,7 +538,7 @@
     "fork": "EnderWolf50/AnoMech",
     "upstream": "anomek/AnoMech",
     "deployFolder": "AnoMech",
-    "twPatch": 10
+    "twPatch": 11
   },
   {
     "folder": "SquadronPlanner",
