@@ -4,7 +4,7 @@
 
 ## Branch and records
 
-- New scenarios and strats go on the branch `tw-fru-tea`, which is the one published. UCOB, UWU, DSR and TOP work goes on `other-ultimates`, a draft pull request on the fork; `api13` and `tea-scenarios` take no more changes.
+- New FRU and TEA scenarios and strats go on the branch `tw`, which is the one published. UCOB, UWU, DSR and TOP work goes on `other-ultimates`, a draft pull request on the fork that builds on `tw`. `api13` holds upstream's release and the API 13 port alone, so only a fix to the port goes there; merge it into `tw`, and `tw` into `other-ultimates`.
 - `AnoMech/docs/TW_API13_CHANGES.md`, section "Changes", holds what the fork already added and from which source. Read it before step 1, and record each new number's source there in step 5.
 - Add every player-visible string to `Localization/zh-TW.json` in step 3.
 - Replay a failing seed on the commit before your change in a temporary `git worktree` before calling it unrelated.

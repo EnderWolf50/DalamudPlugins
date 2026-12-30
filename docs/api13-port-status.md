@@ -14,7 +14,7 @@ Versions are the published `AssemblyVersion` (upstream version, last component t
 |---|---|---|---|
 | AllaganItemSearch | AllaganItemSearch | None | 1.0.0.201 (1.0.0.2) / 1.0.0.4 |
 | AllaganMarket | AllaganMarket | None. The reference's market price signature (`9c7a9c8`) is left out: it matches nothing in the current Taiwan executable, while upstream 1.2.0.5's pattern matches once | 1.2.0.501 (1.2.0.5) / 1.2.0.9 |
-| AnoMech | AnoMech | Our own backport of upstream v0.5.3.0 from API 15: .NET 9 and API 13 project, what the Taiwan ClientStructs lacks written out under upstream's names, signatures re-found, Dancing Mad scenarios unlisted (7.51 content) | 0.5.3.1 (0.5.3.0), from branch `tw-fru-tea` / none |
+| AnoMech | AnoMech | Our own backport of upstream v0.5.3.0 from API 15: .NET 9 and API 13 project, what the Taiwan ClientStructs lacks written out under upstream's names, signatures re-found, Dancing Mad scenarios unlisted (7.51 content) | 0.5.3.1 (0.5.3.0), from branch `tw` / none |
 | Artisan | Artisan | Expedience read as present or absent; Taiwan say-quest phrases | 4.0.4.801 (4.0.4.8) / 4.0.4.28 |
 | AutoRetainer | AutoRetainer | 6 Taiwan game-text matches | 4.5.4.1301 (4.5.4.13) / 4.5.1.30 |
 | BOCCHI | BOCCHI | Taiwan EXP chat pattern | 1.0.1.1 (1.0.1.0) / 1.0.1.2 |
