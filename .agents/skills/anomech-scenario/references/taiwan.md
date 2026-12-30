@@ -21,6 +21,6 @@
 
 | Source | Gives | Notes |
 | --- | --- | --- |
-| [Simulant](https://github.com/lancepokaiwang/Simulant) (仿生石), an ACT plugin, Traditional Chinese edition | Whole mechanics with the party's answer: `Simulant/Content/<duty>/Presets`, and the choices Taiwan parties make (FRU: `FruStrategy.cs`, `docs/使用說明`) | Look here first for a strat that the user's own logs do not show. GPL-3.0: take numbers, never code, and credit it. Its docs mark each number's source; TEA's come from one log, which cannot tell random from fixed. [Upstream](https://github.com/MnFeN/Simulant)'s open pull requests hold more presets. |
+| [Simulant](https://github.com/lancepokaiwang/Simulant) (仿生石), an ACT plugin, Traditional Chinese edition | Whole mechanics with the party's answer: `Simulant/Content/<duty>/Presets`, and the choices Taiwan parties make (FRU: `FruStrategy.cs`, `docs/使用說明`) | The first simulator to check a strat's guide against, and where to start when it has no guide. GPL-3.0: take numbers, never code, and credit it. Its docs mark each number's source; TEA's come from one log, which cannot tell random from fixed. [Upstream](https://github.com/MnFeN/Simulant)'s open pull requests hold more presets. |
 | [FRU-Sim-zh-TW](https://github.com/jerrysimon/FRU-Sim-zh-TW) and other Taiwan simulators | Spots per role, priorities, which options a strat has | Search GitHub for the duty and 繁中 or 台服. |
 | Taiwan game files | Official names, weathers, layout | Names: `scripts/tw_sheet_dump` in the home repo. |
