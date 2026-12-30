@@ -4,10 +4,10 @@
 
 ## Branch and records
 
-- New scenarios and strats go on the branch `tea-scenarios`, which is the one published. `api13` takes fixes only.
-- `AnoMech/docs/TW_API13_CHANGES.md`, section "Branch `tea-scenarios`", holds what the fork already added and from which source. Read it before step 1, and record each new number's source there in step 5.
-- Add every player-visible string to `Localization/zh-TW.json` and `docs/zh-TW-inventory.tsv` in step 3.
-- Replay a failing seed on `api13` in a temporary `git worktree` before calling it unrelated. FRU P3 Ultimate Relativity is known to fail on some seeds there too.
+- New scenarios and strats go on the branch `tw-fru-tea`, which is the one published. Our UCOB, UWU, DSR and TOP work is on the local `tw-rebuild`, TEA P2 on `tw-rebuild-tea`; `api13` and `tea-scenarios` take no more changes.
+- `AnoMech/docs/TW_API13_CHANGES.md`, section "Changes", holds what the fork already added and from which source. Read it before step 1, and record each new number's source there in step 5.
+- Add every player-visible string to `Localization/zh-TW.json` in step 3.
+- Replay a failing seed on the commit before your change in a temporary `git worktree` before calling it unrelated.
 
 ## Strats
 
